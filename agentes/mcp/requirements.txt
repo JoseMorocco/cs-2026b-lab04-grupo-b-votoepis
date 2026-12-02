@@ -1,0 +1,3 @@
+mcp==2.3.0
+pydantic==2.14.2
+-r ../../prompts/criterios/requirements.txt
