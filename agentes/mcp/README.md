@@ -1,0 +1,31 @@
+﻿# Laboratorio 11 - Servidor MCP de VotoEPIS
+
+## Objetivo
+
+Diseñar, implementar, probar, conectar y auditar un servidor
+Model Context Protocol (MCP) para el proyecto VotoEPIS.
+
+## Organización
+
+- `diseno/`: catálogo MCP y decisiones iniciales (E1).
+- `servidor_mcp/`: implementación del servidor (E2).
+- `pruebas/`: pruebas de contrato y evidencias de Inspector (E3).
+- `agente/`: adaptación del agente del Laboratorio 10 (E4).
+- `cliente/`: clientes de exploración, trazado y auditoría.
+- `trayectorias/`: recorridos de ejecución del agente (E4).
+- `trazas/`: tráfico JSON-RPC y evidencias del protocolo (E6).
+- `terceros/`: materiales de auditoría de servidores externos (E7).
+
+## Condiciones generales
+
+- SDK oficial de MCP y transporte stdio.
+- Exactamente una herramienta de escritura, limitada a crear registros.
+- Herramientas restantes de solo lectura.
+- Datos ficticios o anonimizados.
+- Validación de entradas y aprobación humana de las escrituras.
+- Sin credenciales ni secretos en el repositorio.
+
+## Estado
+
+Estructura inicial del Laboratorio 11.
+Los ejercicios E1-E8 se desarrollarán mediante commits independientes.
