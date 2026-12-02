@@ -1,0 +1,25 @@
+{
+  "operacion": "Eliminar espacios finales de presentación; códigos, aserciones y mensajes sin cambios.",
+  "archivos": {
+    "auditoria-pytest-completo.txt": {
+      "sha256_antes": "a8224a08cc89ba8e4e8473e891049ed69a0a8d05a8635c1d3e102f3207d3e8fd",
+      "sha256_despues": "7348ada5ccda60885ef32f9351497b129960c89f1d1dc44e7bde0eecca01f9fd"
+    },
+    "auditoria-test-actual.txt": {
+      "sha256_antes": "099ea0898fffd71a064e8e033ea2248eb131011555e9f1dc643342ad92360423",
+      "sha256_despues": "6de6e00bacb375f004d0284544c1987603b6e30b2e6577e2ba41b82fbe680118"
+    },
+    "auditoria-test-base.txt": {
+      "sha256_antes": "c0943a045b184bab4296e0736a8b0686cdffbf438c852a3502802bf3639e858c",
+      "sha256_despues": "b967c948f605d5ce0933e5c5a85d051633b11b6563ab4173e841b12c17e502a7"
+    },
+    "pytest-existente.txt": {
+      "sha256_antes": "33383942db3f2454cee4ce9405279e3f3e8f04280376577f1ccd92d2787a14b2",
+      "sha256_despues": "d89163143be9ac990bdf0bfd6e48f6eb3339537f5dd38e56b957de9c4851db2d"
+    },
+    "pytest-linea-base.txt": {
+      "sha256_antes": "8ac2e32c3bdbd5cda99401f07cb4e01395d5aa8a1043457d8e8254d22b7cc727",
+      "sha256_despues": "c9720dd22ed9dd4a767a651dedee6e75e60f19dbe34f3379526f24d8cd61832f"
+    }
+  }
+}

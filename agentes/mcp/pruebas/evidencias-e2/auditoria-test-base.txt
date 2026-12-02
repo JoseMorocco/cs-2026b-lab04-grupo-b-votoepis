@@ -1,0 +1,135 @@
+Presentación normalizada: se eliminaron espacios finales de las líneas; resultado y traceback conservados.
+Comando: python -m pytest -vv --tb=long agentes/reto_democratico/test_democracia.py::test_comparacion_real_preserva_fuentes_y_mismo_cambio
+Rutas privadas sustituidas por etiquetas; resultados y errores sin alterar.
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- [repositorio]\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: [copia-base]
+plugins: anyio-4.15.1, locust-2.47.0, platformdirs-4.13.5
+collecting ... collected 1 item
+
+agentes/reto_democratico/test_democracia.py::test_comparacion_real_preserva_fuentes_y_mismo_cambio FAILED [100%]
+
+================================== FAILURES ===================================
+____________ test_comparacion_real_preserva_fuentes_y_mismo_cambio ____________
+
+    def test_comparacion_real_preserva_fuentes_y_mismo_cambio():
+        rutas = {"agentes/demo/conteo.py", "issues/ISSUE-02.md", "tests/test_issue_02.py"}
+        antes = inventario(REPO, rutas)
+>       resultado = comparar(REPO)
+                    ^^^^^^^^^^^^^^
+
+agentes\reto_democratico\test_democracia.py:95:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+origen = WindowsPath('[copia-base]')
+
+    def comparar(origen):
+        rutas = ISSUE_CONFIG["ISSUE-02"]["lecturas"]
+        antes = inventario(origen, rutas)
+>       individual = medir(origen, "individual")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+agentes\reto_democratico\comparar.py:113:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+origen = WindowsPath('[copia-base]')
+modalidad = 'individual'
+
+    def medir(origen, modalidad):
+>       sandbox, inicial = preparar(origen)
+                           ^^^^^^^^^^^^^^^^
+
+agentes\reto_democratico\comparar.py:74:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+origen = WindowsPath('[copia-base]')
+
+    def preparar(origen):
+        sandbox = Sandbox(origen, issue="ISSUE-02")
+        try:
+            (sandbox.raiz / sandbox.editable).write_text(DEFECTO, encoding="utf-8")
+            sandbox.original = DEFECTO
+            inicial = inventario(sandbox.raiz, sandbox.lecturas)
+>           sandbox.editar_archivo(sandbox.editable, DEFECTO.strip(), CORRECCION.strip())
+
+agentes\reto_democratico\comparar.py:49:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <agentes.agente.herramientas.Sandbox object at 0x000001AB4FE62900>
+ruta = 'agentes/demo/conteo.py'
+anterior = 'def contar(votos):\n    return {"validos": len(votos), "blancos": votos.count(None)}'
+nuevo = 'def contar(votos):\n    validos = 0\n    blancos = 0\n    for voto in votos:\n        if voto is None:\n            blancos += 1\n        else:\n            validos += 1\n    return {"validos": validos, "blancos": blancos}'
+
+    def editar_archivo(self, ruta, anterior, nuevo):
+        if ruta != self.editable:
+            raise ValueError("Solo se permite editar el archivo permitido de esta copia.")
+        archivo = self._segura(ruta)
+        texto = archivo.read_text(encoding="utf-8")
+        if texto.count(anterior) != 1:
+            raise ValueError("El fragmento anterior debe aparecer exactamente una vez.")
+        texto = texto.replace(anterior, nuevo, 1)
+        if len(texto) > 12000:
+            raise ValueError("El archivo excede el tamaño permitido.")
+        validar_codigo(texto)
+>       if not self.aprobar_edicion(ruta, anterior, nuevo):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+agentes\agente\herramientas.py:70:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+ruta = 'agentes/demo/conteo.py'
+anterior = 'def contar(votos):\n    return {"validos": len(votos), "blancos": votos.count(None)}'
+nuevo = 'def contar(votos):\n    validos = 0\n    blancos = 0\n    for voto in votos:\n        if voto is None:\n            blancos += 1\n        else:\n            validos += 1\n    return {"validos": validos, "blancos": blancos}'
+input_fn = <built-in function input>
+
+    def aprobar_edicion(ruta, anterior, nuevo, input_fn=None):
+        """Solicita aprobación humana antes de aplicar una edición del agente."""
+        if input_fn is None:
+            input_fn = input
+
+        print(f"El agente solicita editar: {ruta}")
+        print("--- ANTES ---")
+        print(anterior)
+        print("--- DESPUÉS ---")
+        print(nuevo)
+
+        while True:
+            try:
+>               respuesta = input_fn("¿Apruebas esta edición? [s/n]: ")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+agentes\agente\politica.py:88:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <_pytest.capture.DontReadFromInput object at 0x000001AB4FDA60C0>
+size = -1
+
+    def read(self, size: int = -1) -> str:
+>       raise OSError(
+            "pytest: reading from stdin while output is captured!  Consider using `-s`."
+        )
+E       OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.
+
+[repositorio]\.venv\Lib\site-packages\_pytest\capture.py:229: OSError
+---------------------------- Captured stdout call -----------------------------
+El agente solicita editar: agentes/demo/conteo.py
+--- ANTES ---
+def contar(votos):
+    return {"validos": len(votos), "blancos": votos.count(None)}
+--- DESPUÉS ---
+def contar(votos):
+    validos = 0
+    blancos = 0
+    for voto in votos:
+        if voto is None:
+            blancos += 1
+        else:
+            validos += 1
+    return {"validos": validos, "blancos": blancos}
+¿Apruebas esta edición? [s/n]:
+=========================== short test summary info ===========================
+FAILED agentes/reto_democratico/test_democracia.py::test_comparacion_real_preserva_fuentes_y_mismo_cambio - OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.
+============================== 1 failed in 0.37s ==============================
+
+Codigo de salida: 1

@@ -1,0 +1,1 @@
+Verificación MCP stdio E2 aprobada. SDK 2.3.0

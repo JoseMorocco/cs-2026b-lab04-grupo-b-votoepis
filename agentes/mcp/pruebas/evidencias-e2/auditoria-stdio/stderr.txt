@@ -1,0 +1,3 @@
+Resource 'votoepis://adr/..%2F..%2Fsecreto' failed: 'Unknown resource: votoepis://adr/..%2F..%2Fsecreto'
+Resource 'votoepis://adr/004' failed: 'Número de ADR no permitido.'
+Resource 'votoepis://adr/000' failed: 'Número de ADR no permitido.'

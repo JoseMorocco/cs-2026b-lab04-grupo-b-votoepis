@@ -27,5 +27,7 @@ Model Context Protocol (MCP) para el proyecto VotoEPIS.
 
 ## Estado
 
-Estructura inicial del Laboratorio 11.
-Los ejercicios E1-E8 se desarrollarán mediante commits independientes.
+E1 define el [catálogo MCP](diseno/catalogo-mcp.md).
+E2 incorpora el servidor stdio, adaptadores inyectables y una verificación
+con cliente MCP real. Véanse los [comandos, resultados y limitaciones](servidor_mcp/README.md).
+Los ejercicios E1-E8 se desarrollan mediante commits independientes.

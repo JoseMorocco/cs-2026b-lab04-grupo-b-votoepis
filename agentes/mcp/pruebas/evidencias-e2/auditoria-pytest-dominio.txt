@@ -1,0 +1,7 @@
+Comando: python -m pytest -q tests prompts
+Rutas privadas sustituidas por etiquetas; resultados y errores sin alterar.
+........................................................................ [ 67%]
+..................................                                       [100%]
+106 passed in 3.92s
+
+Codigo de salida: 0
