@@ -30,4 +30,7 @@ Model Context Protocol (MCP) para el proyecto VotoEPIS.
 E1 define el [catálogo MCP](diseno/catalogo-mcp.md).
 E2 incorpora el servidor stdio, adaptadores inyectables y una verificación
 con cliente MCP real. Véanse los [comandos, resultados y limitaciones](servidor_mcp/README.md).
+E3 añade [pruebas de contrato y evidencias de Inspector](pruebas/inspector.md).
+E4 integra el [agente del Laboratorio 10 mediante MCP](trayectorias/e4.md).
+E5 acredita las [cinco consultas con Gemini CLI como host real](uso-en-host.md).
 Los ejercicios E1-E8 se desarrollan mediante commits independientes.

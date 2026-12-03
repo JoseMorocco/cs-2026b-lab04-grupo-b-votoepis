@@ -1,0 +1,71 @@
+{
+  "session_id": "053726b4-e9a7-4e4e-ac50-465ac44f516f",
+  "response": "PUBLICADA",
+  "stats": {
+    "models": {
+      "gemini-3.5-flash-lite": {
+        "api": {
+          "totalRequests": 2,
+          "totalErrors": 0,
+          "totalLatencyMs": 3144,
+          "errorsByType": {}
+        },
+        "tokens": {
+          "input": 15214,
+          "prompt": 23320,
+          "candidates": 64,
+          "total": 23975,
+          "cached": 8106,
+          "thoughts": 591,
+          "tool": 0
+        },
+        "roles": {
+          "main": {
+            "totalRequests": 2,
+            "totalErrors": 0,
+            "totalLatencyMs": 3144,
+            "tokens": {
+              "input": 15214,
+              "prompt": 23320,
+              "candidates": 64,
+              "total": 23975,
+              "cached": 8106,
+              "thoughts": 591,
+              "tool": 0
+            }
+          }
+        }
+      }
+    },
+    "tools": {
+      "totalCalls": 1,
+      "totalSuccess": 1,
+      "totalFail": 0,
+      "totalDurationMs": 24,
+      "totalDecisions": {
+        "accept": 1,
+        "reject": 0,
+        "modify": 0,
+        "auto_accept": 0
+      },
+      "byName": {
+        "mcp_votoepis_estado_eleccion": {
+          "count": 1,
+          "success": 1,
+          "fail": 0,
+          "durationMs": 24,
+          "decisions": {
+            "accept": 1,
+            "reject": 0,
+            "modify": 0,
+            "auto_accept": 0
+          }
+        }
+      }
+    },
+    "files": {
+      "totalLinesAdded": 0,
+      "totalLinesRemoved": 0
+    }
+  }
+}

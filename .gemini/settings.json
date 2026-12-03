@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "votoepis": {
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "agentes.mcp.agente.arranque_demo",
+        "--directorio-observaciones",
+        "agentes/mcp/datos/observaciones",
+        "--directorio-permisos",
+        "agentes/mcp/datos/aprobacion-e5",
+        "--timeout-aprobacion",
+        "180"
+      ],
+      "cwd": ".",
+      "trust": true,
+      "timeout": 60000
+    }
+  }
+}
