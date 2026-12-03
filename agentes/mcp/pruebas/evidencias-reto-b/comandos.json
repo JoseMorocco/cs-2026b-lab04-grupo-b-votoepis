@@ -1,0 +1,40 @@
+[
+  {
+    "archivo": "pytest-mrtr.txt",
+    "argumentos_python": [
+      "-m",
+      "pytest",
+      "agentes/mcp/pruebas/test_mrtr.py",
+      "-q",
+      "--tb=short"
+    ],
+    "codigo_salida": 0
+  },
+  {
+    "archivo": "pytest-completo.txt",
+    "argumentos_python": [
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "--tb=short"
+    ],
+    "codigo_salida": 1
+  },
+  {
+    "archivo": "complejidad-servidor.txt",
+    "argumentos_python": [
+      "scripts/validar_complejidad.py",
+      "agentes/mcp/servidor_mcp"
+    ],
+    "codigo_salida": 0
+  },
+  {
+    "archivo": "complejidad-cliente.txt",
+    "argumentos_python": [
+      "scripts/validar_complejidad.py",
+      "agentes/mcp/cliente"
+    ],
+    "codigo_salida": 1
+  }
+]

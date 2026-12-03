@@ -17,6 +17,7 @@ from mcp.shared.exceptions import MCPError
 
 from agentes.mcp.cliente.demostracion_e2 import ARGUMENTOS, IDS, SIN_ACTA, ALTERADA
 from agentes.mcp.cliente.comprobar_adaptadores_e2 import comprobar
+from agentes.mcp.cliente.demostracion_mrtr import aceptar_simulado
 from prompts.criterios.renderizar_iteraciones import prompt_v3
 
 
@@ -124,6 +125,7 @@ async def consultas(cliente, esquemas):
 
 async def verificar(carpeta):
     registro = {"sdk_mcp": version("mcp"), "python": sys.version.split()[0],
+                "confirmacion_mrtr": "callback SIMULADO de prueba; sin aprobación humana real",
                 "transporte": "stdio", "entorno": "sintético y controlado, sin host externo",
                 "fecha_utc": datetime.now(timezone.utc).isoformat()}
     LLAMADAS.set(registro.setdefault("llamadas_tools_call", []))
@@ -133,7 +135,8 @@ async def verificar(carpeta):
         esquemas = await descubrir(cliente)
         registro["sin_fuente"] = await llamar(cliente, esquemas, "estado_eleccion",
                                               {"eleccion_id": IDS["ABIERTA"]}, "FUENTE_NO_DISPONIBLE")
-    async with Client(fuente_parametros("-m", "agentes.mcp.cliente.demostracion_e2")) as cliente:
+    async with Client(fuente_parametros("-m", "agentes.mcp.cliente.demostracion_e2"),
+                      elicitation_callback=aceptar_simulado) as cliente:
         esquemas = await descubrir(cliente)
         registro["esquemas_salida"] = esquemas
         registro["descubrimiento"] = await recursos_y_prompt(cliente)
@@ -148,7 +151,7 @@ async def verificar(carpeta):
         datos = Path(temporal)
         parametros = fuente_parametros("-m", "agentes.mcp.cliente.demostracion_e2",
                                        "--autorizar-prueba", "--directorio", str(datos))
-        async with Client(parametros) as cliente:
+        async with Client(parametros, elicitation_callback=aceptar_simulado) as cliente:
             esquemas = await descubrir(cliente)
             await llamar(cliente, esquemas, "registrar_observacion",
                          ARGUMENTOS | {"detalle": "Otros argumentos ficticios no autorizados."}, "APROBACION_RECHAZADA")

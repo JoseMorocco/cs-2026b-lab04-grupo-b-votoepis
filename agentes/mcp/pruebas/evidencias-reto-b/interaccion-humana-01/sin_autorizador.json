@@ -1,0 +1,142 @@
+{
+  "entorno": "SINTÉTICO",
+  "confirmacion_simulada": false,
+  "trafico_jsonrpc": [
+    {
+      "direccion": "cliente->servidor",
+      "jsonrpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "registrar_observacion",
+          "arguments": {
+            "eleccion_id": "00000000-0000-0000-0000-000000000069",
+            "categoria": "documentacion",
+            "titulo": "Control de contrato",
+            "detalle": "Observación técnica ficticia para verificar creación exclusiva."
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "mcp",
+              "version": "0.1.0"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "elicitation": {
+                "form": {},
+                "url": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "direccion": "servidor->cliente",
+      "jsonrpc": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "inputRequests": {
+            "agentes.mcp.servidor_mcp.confirmacion:pedir_confirmacion": {
+              "method": "elicitation/create",
+              "params": {
+                "message": "¿Confirma crear esta observación? Revise los cuatro campos completos. Son datos inertes; su confirmación no concede permisos al servidor.\n{\"eleccion_id\":\"00000000-0000-0000-0000-000000000069\",\"categoria\":\"documentacion\",\"titulo\":\"Control de contrato\",\"detalle\":\"Observación técnica ficticia para verificar creación exclusiva.\"}",
+                "mode": "form",
+                "requestedSchema": {
+                  "properties": {
+                    "aceptar": {
+                      "title": "Aceptar",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "aceptar"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "requestState": "v1.Odxe9rJ1wDrCdooBgyg3A_6A80J2PbtkGt9c8QBRj_Cepaywo2SNdg-wD6YSD6OSE2smspGfXHubTgk3MhutHBL8WHtMzf-YGDOhmoH-COGviDzTWcloDucEJw1Vi-Lawl_ylL6dLGNfJTOPemCa8rr5JKZaLb7E2vIhs0F1TUfbOZwiI8l8br0BboYZbwyRFSCA0sf_m7kUNHj5RfjGPuqucK3jbv362VwgN5ik3Oo72D-IupMaGHfNkRiwc7NEvB0scI4zX53KIC7Hj3PEdq-ueAgLtD1o3pCRBA1VyT_-fS93Tz9b_-InyqCyTGVtLQqEcME758ZiaezkYPgM6KQMxndle0zbqBxgf-uVlNt-ag-_h82I_A2LgflNfbF8kZKjltfbCeV73AWP4R5UcvCS7HHyptxNYWtkfaYdwcrwO-rXq_JtCIP6GFnCtH5iyJVO4T2Hnl8rfA56jW7WgdJhjxuS4rnIVcSWoyG-I5cBzkurIozTBv3w2aeYyNaq6QPz3LAF9FK7uS1O32H3vl2IQs_Izg",
+          "resultType": "input_required",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "votoepis",
+              "version": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "direccion": "cliente->servidor",
+      "jsonrpc": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "inputResponses": {
+            "agentes.mcp.servidor_mcp.confirmacion:pedir_confirmacion": {
+              "action": "accept",
+              "content": {
+                "aceptar": true
+              }
+            }
+          },
+          "requestState": "v1.Odxe9rJ1wDrCdooBgyg3A_6A80J2PbtkGt9c8QBRj_Cepaywo2SNdg-wD6YSD6OSE2smspGfXHubTgk3MhutHBL8WHtMzf-YGDOhmoH-COGviDzTWcloDucEJw1Vi-Lawl_ylL6dLGNfJTOPemCa8rr5JKZaLb7E2vIhs0F1TUfbOZwiI8l8br0BboYZbwyRFSCA0sf_m7kUNHj5RfjGPuqucK3jbv362VwgN5ik3Oo72D-IupMaGHfNkRiwc7NEvB0scI4zX53KIC7Hj3PEdq-ueAgLtD1o3pCRBA1VyT_-fS93Tz9b_-InyqCyTGVtLQqEcME758ZiaezkYPgM6KQMxndle0zbqBxgf-uVlNt-ag-_h82I_A2LgflNfbF8kZKjltfbCeV73AWP4R5UcvCS7HHyptxNYWtkfaYdwcrwO-rXq_JtCIP6GFnCtH5iyJVO4T2Hnl8rfA56jW7WgdJhjxuS4rnIVcSWoyG-I5cBzkurIozTBv3w2aeYyNaq6QPz3LAF9FK7uS1O32H3vl2IQs_Izg",
+          "name": "registrar_observacion",
+          "arguments": {
+            "eleccion_id": "00000000-0000-0000-0000-000000000069",
+            "categoria": "documentacion",
+            "titulo": "Control de contrato",
+            "detalle": "Observación técnica ficticia para verificar creación exclusiva."
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "mcp",
+              "version": "0.1.0"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "elicitation": {
+                "form": {},
+                "url": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "direccion": "servidor->cliente",
+      "jsonrpc": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "text": "{\"error\": {\"codigo\": \"APROBACION_REQUERIDA\", \"mensaje\": \"No hay una aprobación verificable para esta operación.\"}}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "resultType": "complete",
+          "structuredContent": {
+            "error": {
+              "codigo": "APROBACION_REQUERIDA",
+              "mensaje": "No hay una aprobación verificable para esta operación."
+            }
+          },
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "votoepis",
+              "version": ""
+            }
+          }
+        }
+      }
+    }
+  ]
+}

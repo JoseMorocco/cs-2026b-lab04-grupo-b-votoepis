@@ -1,0 +1,145 @@
+{
+  "fecha_utc": "2026-12-03T05:34:31.862746+00:00",
+  "rama": "lab11-reto-opcional-b",
+  "metodo": "stdin heredado de consola; sin respuestas automatizadas",
+  "identidad_operador": "no solicitada ni acreditada criptográficamente",
+  "entorno": "SINTÉTICO",
+  "casos": [
+    {
+      "resultType_inicial": "input_required",
+      "accion_recibida": "accept",
+      "resultado": {
+        "content": [
+          {
+            "text": "{\n  \"eleccion_id\": \"00000000-0000-0000-0000-000000000069\",\n  \"observacion_id\": \"00000000-0000-0000-0000-0000000000c9\",\n  \"categoria\": \"documentacion\",\n  \"creada\": true,\n  \"registrada_en\": \"2026-12-03T05:34:49.996478Z\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "resultType": "complete",
+        "structuredContent": {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069",
+          "observacion_id": "00000000-0000-0000-0000-0000000000c9",
+          "categoria": "documentacion",
+          "creada": true,
+          "registrada_en": "2026-12-03T05:34:49.996478Z"
+        },
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "votoepis",
+            "version": ""
+          }
+        }
+      },
+      "mensajes_jsonrpc": 6,
+      "caso": "aceptacion",
+      "codigo_salida": 0,
+      "archivos_antes": 0,
+      "archivos_despues": 1,
+      "autorizador_demostracion": true,
+      "evidencia_sha256": "df8a6b6fd277580b41d6d7a93f1c4e3cc6d570f80a87d3df67fbafb97a2aae9a",
+      "registro_literal": "{\n  \"eleccion_id\": \"00000000-0000-0000-0000-000000000069\",\n  \"categoria\": \"documentacion\",\n  \"titulo\": \"Control de contrato\",\n  \"detalle\": \"Observación técnica ficticia para verificar creación exclusiva.\",\n  \"observacion_id\": \"00000000-0000-0000-0000-0000000000c9\",\n  \"creada\": true,\n  \"registrada_en\": \"2026-12-03T05:34:49.996478Z\"\n}\n",
+      "registro_sha256": "784d12c1922fafdc54068cefc4af0e4ffbaba8d0f82026d3a86ac01cb8a5699b"
+    },
+    {
+      "resultType_inicial": "input_required",
+      "accion_recibida": "decline",
+      "resultado": {
+        "content": [
+          {
+            "text": "{\"error\": {\"codigo\": \"CONFIRMACION_RECHAZADA\", \"mensaje\": \"No se registró la observación: confirmación rechazada o cancelada.\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete",
+        "structuredContent": {
+          "error": {
+            "codigo": "CONFIRMACION_RECHAZADA",
+            "mensaje": "No se registró la observación: confirmación rechazada o cancelada."
+          }
+        },
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "votoepis",
+            "version": ""
+          }
+        }
+      },
+      "mensajes_jsonrpc": 4,
+      "caso": "rechazo",
+      "codigo_salida": 0,
+      "archivos_antes": 0,
+      "archivos_despues": 0,
+      "autorizador_demostracion": true,
+      "evidencia_sha256": "3754b4d31ad6b8ba83a6dd0297ab3dfa8adaedadafa584567f388731d982a602"
+    },
+    {
+      "resultType_inicial": "input_required",
+      "accion_recibida": "cancel",
+      "resultado": {
+        "content": [
+          {
+            "text": "{\"error\": {\"codigo\": \"CONFIRMACION_RECHAZADA\", \"mensaje\": \"No se registró la observación: confirmación rechazada o cancelada.\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete",
+        "structuredContent": {
+          "error": {
+            "codigo": "CONFIRMACION_RECHAZADA",
+            "mensaje": "No se registró la observación: confirmación rechazada o cancelada."
+          }
+        },
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "votoepis",
+            "version": ""
+          }
+        }
+      },
+      "mensajes_jsonrpc": 4,
+      "caso": "cancelacion",
+      "codigo_salida": 0,
+      "archivos_antes": 0,
+      "archivos_despues": 0,
+      "autorizador_demostracion": true,
+      "evidencia_sha256": "9f845c2f74171f3a29a3e345a5485abdac061993d918186957a3d7d2036646ae"
+    },
+    {
+      "resultType_inicial": "input_required",
+      "accion_recibida": "accept",
+      "resultado": {
+        "content": [
+          {
+            "text": "{\"error\": {\"codigo\": \"APROBACION_REQUERIDA\", \"mensaje\": \"No hay una aprobación verificable para esta operación.\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete",
+        "structuredContent": {
+          "error": {
+            "codigo": "APROBACION_REQUERIDA",
+            "mensaje": "No hay una aprobación verificable para esta operación."
+          }
+        },
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "votoepis",
+            "version": ""
+          }
+        }
+      },
+      "mensajes_jsonrpc": 4,
+      "caso": "sin_autorizador",
+      "codigo_salida": 0,
+      "archivos_antes": 0,
+      "archivos_despues": 0,
+      "autorizador_demostracion": false,
+      "evidencia_sha256": "c082fdc5cc17bca561b46d59bfb463760662063834d7d555b10bbf915434fb6a"
+    }
+  ],
+  "validacion": "APROBADA"
+}
