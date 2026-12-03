@@ -40,6 +40,11 @@ class ServidorMCP(MCPServer):
         herramientas = await super().list_tools()
         for herramienta in herramientas:
             herramienta.input_schema = ENTRADAS[herramienta.name].model_json_schema()
+            # Los clientes con initialize (2025-11-25) exigen type="object" en la
+            # raíz de outputSchema; los esquemas de unión de Pydantic no lo emiten.
+            salida = dict(herramienta.output_schema or {})
+            salida["type"] = "object"
+            herramienta.output_schema = salida
         return herramientas
 
     async def call_tool(self, name, arguments, context=None):
