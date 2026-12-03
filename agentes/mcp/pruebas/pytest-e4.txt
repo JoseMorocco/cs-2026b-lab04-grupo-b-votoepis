@@ -1,0 +1,6 @@
+Comando: python -m pytest -q agentes/mcp/pruebas/test_agente_mcp.py
+Python: Python 3.12.16
+SDK mcp: 2.3.0
+
+........                                                                 [100%]
+8 passed in 17.44s

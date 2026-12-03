@@ -1,0 +1,2 @@
+{"ts": "2026-12-03T22:54:57.627161+00:00", "decision": "APROBADO", "huella": "9645ff71bf5588f7f8b767db4fbdc2cf43751eaefa63e8c22e1f9a8b5ca091cf", "nonce": "dd8f53e3602a78f44a99cec047cc13aa", "origen": "consola_operador_aprobacion_humana"}
+{"ts": "2026-12-03T22:55:06.262581+00:00", "decision": "CONSUMIDO", "huella": "9645ff71bf5588f7f8b767db4fbdc2cf43751eaefa63e8c22e1f9a8b5ca091cf", "nonce": "dd8f53e3602a78f44a99cec047cc13aa", "origen": "servidor"}

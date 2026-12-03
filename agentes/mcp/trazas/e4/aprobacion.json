@@ -1,0 +1,15 @@
+{
+  "fecha_utc": "2026-12-03T22:54:57.627644+00:00",
+  "interfaz": "confirmación humana interactiva fuera del modelo y del canal JSON-RPC",
+  "decision": "APROBADA",
+  "argumentos_exactos": {
+    "eleccion_id": "00000000-0000-0000-0000-000000000069",
+    "categoria": "documentacion",
+    "titulo": "Documentación de la elección sintética",
+    "detalle": "Observación técnica ficticia de E4: los totales publicados coinciden con la huella verificada."
+  },
+  "huella_solicitud": "9645ff71bf5588f7f8b767db4fbdc2cf43751eaefa63e8c22e1f9a8b5ca091cf",
+  "nonce": "dd8f53e3602a78f44a99cec047cc13aa",
+  "expira_en": "2026-12-03T22:56:57.581112+00:00",
+  "alcance": "un solo uso para estos argumentos exactos"
+}

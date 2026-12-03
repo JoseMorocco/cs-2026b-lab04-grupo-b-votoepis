@@ -1,0 +1,34 @@
+flowchart TD
+    n0["INICIO · objetivo"]
+    n1["DECIDIENDO · solicitud"]
+    n0 --> n1
+    n2["VALIDANDO · respuesta"]
+    n1 --> n2
+    n3["BLOQUEADO · herramienta · estado_eleccion"]
+    n2 --> n3
+    n4["DECIDIENDO · solicitud"]
+    n3 --> n4
+    n5["VALIDANDO · respuesta"]
+    n4 --> n5
+    n6["OBSERVANDO · herramienta · estado_eleccion"]
+    n5 --> n6
+    n7["DECIDIENDO · solicitud"]
+    n6 --> n7
+    n8["VALIDANDO · respuesta"]
+    n7 --> n8
+    n9["OBSERVANDO · herramienta · resultados_parciales"]
+    n8 --> n9
+    n10["DECIDIENDO · solicitud"]
+    n9 --> n10
+    n11["VALIDANDO · respuesta"]
+    n10 --> n11
+    n12["APROBADA · aprobacion · registrar_observacion"]
+    n11 --> n12
+    n13["OBSERVANDO · herramienta · registrar_observacion"]
+    n12 --> n13
+    n14["DECIDIENDO · solicitud"]
+    n13 --> n14
+    n15["VALIDANDO · respuesta"]
+    n14 --> n15
+    n16["FINAL · final"]
+    n15 --> n16

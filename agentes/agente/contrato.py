@@ -6,7 +6,8 @@ from pathlib import Path
 from jsonschema import Draft7Validator
 
 
-VALIDADOR = Draft7Validator(json.loads(Path(__file__).with_name("contrato.json").read_bytes()))
+ESQUEMA_LOCAL = json.loads(Path(__file__).with_name("contrato.json").read_bytes())
+VALIDADOR = Draft7Validator(ESQUEMA_LOCAL)
 ARGUMENTOS = {
     "leer_archivo": {"ruta"},
     "editar_archivo": {"ruta", "anterior", "nuevo"},
@@ -28,10 +29,12 @@ def objeto_sin_duplicados(pares):
     return resultado
 
 
-def validar(texto):
+def validar(texto, esquema=None, argumentos=None):
     decision = json.loads(texto, object_pairs_hook=objeto_sin_duplicados)
-    VALIDADOR.validate(decision)
-    if set(decision["args"]) != ARGUMENTOS[decision["accion"]]:
+    validador = VALIDADOR if esquema is None else Draft7Validator(esquema)
+    permitidos = ARGUMENTOS if argumentos is None else argumentos
+    validador.validate(decision)
+    if set(decision["args"]) != permitidos[decision["accion"]]:
         raise ValueError("Argumentos incorrectos para la acción.")
     if decision["accion"] == "final" and not decision["respuesta"].strip():
         raise ValueError("La decisión final requiere una respuesta.")

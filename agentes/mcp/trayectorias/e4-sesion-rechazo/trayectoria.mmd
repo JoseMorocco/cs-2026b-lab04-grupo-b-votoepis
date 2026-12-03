@@ -1,0 +1,16 @@
+flowchart TD
+    n0["INICIO · objetivo"]
+    n1["DECIDIENDO · solicitud"]
+    n0 --> n1
+    n2["VALIDANDO · respuesta"]
+    n1 --> n2
+    n3["RECHAZADA · aprobacion · registrar_observacion"]
+    n2 --> n3
+    n4["BLOQUEADO · herramienta · registrar_observacion"]
+    n3 --> n4
+    n5["DECIDIENDO · solicitud"]
+    n4 --> n5
+    n6["VALIDANDO · respuesta"]
+    n5 --> n6
+    n7["FINAL · final"]
+    n6 --> n7

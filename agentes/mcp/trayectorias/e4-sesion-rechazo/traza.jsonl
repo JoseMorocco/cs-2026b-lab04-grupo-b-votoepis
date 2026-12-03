@@ -1,0 +1,8 @@
+{"tipo": "objetivo", "estado": "INICIO", "texto": "Verifica el estado de la elección de demostración publicada, consulta sus totales autorizados y, si son coherentes, registra una observación técnica de documentación tras mi aprobación."}
+{"tipo": "solicitud", "estado": "DECIDIENDO", "paso": 1, "caracteres": 3964}
+{"tipo": "respuesta", "estado": "VALIDANDO", "paso": 1, "archivo": "decision-01.txt", "sha256": "9f6f27191d4e8b23c6b7967ce664c86d3f8326b55d8cc2b1b1b1b2ad50f7fbef"}
+{"tipo": "aprobacion", "estado": "RECHAZADA", "paso": 1, "accion": "registrar_observacion", "args": {"eleccion_id": "00000000-0000-0000-0000-000000000069", "categoria": "documentacion", "titulo": "Documentación de la elección sintética", "detalle": "Observación técnica ficticia de E4: los totales publicados coinciden con la huella verificada."}}
+{"tipo": "herramienta", "estado": "BLOQUEADO", "paso": 1, "accion": "registrar_observacion", "args": {"eleccion_id": "00000000-0000-0000-0000-000000000069", "categoria": "documentacion", "titulo": "Documentación de la elección sintética", "detalle": "Observación técnica ficticia de E4: los totales publicados coinciden con la huella verificada."}, "duracion_ms": 5028.583, "resultado": {"error": "No hay una aprobación humana vigente para estos argumentos exactos.", "aprobacion": "RECHAZADA"}}
+{"tipo": "solicitud", "estado": "DECIDIENDO", "paso": 2, "caracteres": 4620}
+{"tipo": "respuesta", "estado": "VALIDANDO", "paso": 2, "archivo": "decision-02.txt", "sha256": "6d1710a8723222eeb8180f0d71e1aa8c93aacfca6318296995a37513a1f3b137"}
+{"tipo": "final", "estado": "FINAL", "paso": 2, "respuesta": "No se registró la observación porque no hubo aprobación."}
