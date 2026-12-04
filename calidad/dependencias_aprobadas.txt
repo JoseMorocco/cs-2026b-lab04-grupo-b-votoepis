@@ -1,0 +1,3 @@
+# import raíz = distribución==versión; imports transitivos internos también se revisan.
+yaml=PyYAML==6.0.3
+jsonschema=jsonschema==4.25.1
