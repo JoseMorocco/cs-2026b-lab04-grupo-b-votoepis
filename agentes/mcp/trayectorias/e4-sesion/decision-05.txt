@@ -1,0 +1,1 @@
+{"motivo": "concluir", "accion": "final", "args": {}, "respuesta": "Estado PUBLICADA, totales coherentes y observación registrada con aprobación."}

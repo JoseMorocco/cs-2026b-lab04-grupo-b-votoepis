@@ -1,0 +1,1 @@
+{"motivo": "concluir", "accion": "final", "args": {}, "respuesta": "No se registró la observación porque no hubo aprobación."}

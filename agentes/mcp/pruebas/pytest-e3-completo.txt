@@ -1,0 +1,61 @@
+Comando: python -m pytest -q
+Python: Python 3.12.16
+
+...................................................................F.... [ 41%]
+........................................................................ [ 82%]
+..............................                                           [100%]
+=================================== FAILURES ===================================
+____________ test_comparacion_real_preserva_fuentes_y_mismo_cambio _____________
+
+    def test_comparacion_real_preserva_fuentes_y_mismo_cambio():
+        rutas = {"agentes/demo/conteo.py", "issues/ISSUE-02.md", "tests/test_issue_02.py"}
+        antes = inventario(REPO, rutas)
+>       resultado = comparar(REPO)
+                    ^^^^^^^^^^^^^^
+
+agentes/reto_democratico/test_democracia.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+agentes/reto_democratico/comparar.py:113: in comparar
+    individual = medir(origen, "individual")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+agentes/reto_democratico/comparar.py:74: in medir
+    sandbox, inicial = preparar(origen)
+                       ^^^^^^^^^^^^^^^^
+agentes/reto_democratico/comparar.py:49: in preparar
+    sandbox.editar_archivo(sandbox.editable, DEFECTO.strip(), CORRECCION.strip())
+agentes/agente/herramientas.py:70: in editar_archivo
+    if not self.aprobar_edicion(ruta, anterior, nuevo):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+agentes/agente/politica.py:88: in aprobar_edicion
+    respuesta = input_fn("¿Apruebas esta edición? [s/n]: ")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_pytest.capture.DontReadFromInput object at 0x7f84ccbe4110>, size = -1
+
+    def read(self, size: int = -1) -> str:
+>       raise OSError(
+            "pytest: reading from stdin while output is captured!  Consider using `-s`."
+        )
+E       OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.
+
+.venv/lib/python3.12/site-packages/_pytest/capture.py:229: OSError
+----------------------------- Captured stdout call -----------------------------
+El agente solicita editar: agentes/demo/conteo.py
+--- ANTES ---
+def contar(votos):
+    return {"validos": len(votos), "blancos": votos.count(None)}
+--- DESPUÉS ---
+def contar(votos):
+    validos = 0
+    blancos = 0
+    for voto in votos:
+        if voto is None:
+            blancos += 1
+        else:
+            validos += 1
+    return {"validos": validos, "blancos": blancos}
+¿Apruebas esta edición? [s/n]: 
+=========================== short test summary info ============================
+FAILED agentes/reto_democratico/test_democracia.py::test_comparacion_real_preserva_fuentes_y_mismo_cambio
+1 failed, 173 passed in 6.32s

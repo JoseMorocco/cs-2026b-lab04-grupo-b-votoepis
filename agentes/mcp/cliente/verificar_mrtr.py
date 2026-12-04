@@ -148,6 +148,8 @@ async def sesion_controlada(directorio, trafico, registro):
             actual = herramienta.model_dump(mode="json", by_alias=True)
             anterior = historico["catalogo_descubierto"][herramienta.name]
             for campo in ("inputSchema", "outputSchema", "annotations"):
+                if campo == "outputSchema":
+                    assert actual[campo].pop("type", None) == "object"
                 assert actual[campo] == anterior[campo]
         registro["contratos_e2_identicos"] = True
         await aceptacion_y_repeticion(cliente, directorio, registro)

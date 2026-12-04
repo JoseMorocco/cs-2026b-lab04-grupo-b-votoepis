@@ -1,0 +1,16 @@
+{
+  "fecha_utc": "2026-12-03T23:39:39.587805+00:00",
+  "host": "Gemini CLI 0.72.0",
+  "interfaz": "confirmación humana interactiva fuera del host y del canal JSON-RPC",
+  "decision": "APROBADA",
+  "argumentos_exactos": {
+    "eleccion_id": "00000000-0000-0000-0000-000000000069",
+    "categoria": "documentacion",
+    "titulo": "Observación E5 desde Gemini CLI",
+    "detalle": "Registro ficticio creado desde un host MCP real tras aprobación humana de laboratorio."
+  },
+  "huella_solicitud": "9026bb50084c931b161813b212ca1a0c94f5e56c5ae167f4b91fe7d05729c605",
+  "nonce": "d4a86942d97764a67c0f9256596ee642",
+  "expira_en": "2026-12-03T23:44:39.514599+00:00",
+  "alcance": "un solo uso para estos argumentos exactos"
+}

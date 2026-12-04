@@ -29,16 +29,19 @@ def observar(sandbox, decision):
         return {"error": str(error)}
 
 
-def ejecutar(modelo, sandbox, sesion, max_pasos=12):
+def ejecutar(modelo, sandbox, sesion, max_pasos=12, objetivo=None,
+             catalogo=None, contrato=None, argumentos=None):
     if not 1 <= max_pasos <= 12:
         raise ValueError("El máximo de pasos debe estar entre 1 y 12.")
     sesion.mkdir(parents=True, exist_ok=False)
     eventos = []
-    historial = [{"rol": "objetivo", "texto": sandbox.leer_archivo(sandbox.issue_file)}]
+    texto_objetivo = objetivo if objetivo is not None else sandbox.leer_archivo(sandbox.issue_file)
+    historial = [{"rol": "objetivo", "texto": texto_objetivo}]
+    ajustes = {"catalogo": catalogo, "contrato": contrato, "argumentos": argumentos}
     with (sesion / "traza.jsonl").open("x", encoding="utf-8", newline="\n") as traza:
         registrar(traza, eventos, "objetivo", "INICIO", texto=historial[0]["texto"])
         try:
-            resultado = iterar(modelo, sandbox, sesion, max_pasos, historial, traza, eventos)
+            resultado = iterar(modelo, sandbox, sesion, max_pasos, historial, traza, eventos, ajustes)
         except (EOFError, KeyboardInterrupt):
             registrar(traza, eventos, "interrupcion", "DETENIDO")
             resultado = "Sesión interrumpida por el operador."
@@ -48,9 +51,9 @@ def ejecutar(modelo, sandbox, sesion, max_pasos=12):
     return resultado
 
 
-def iterar(modelo, sandbox, sesion, max_pasos, historial, traza, eventos):
+def iterar(modelo, sandbox, sesion, max_pasos, historial, traza, eventos, ajustes):
     for paso in range(1, max_pasos + 1):
-        texto = contexto(historial)
+        texto = contexto(historial, ajustes["catalogo"], ajustes["contrato"])
         if len(texto) > 100000:
             registrar(traza, eventos, "limite_contexto", "DETENIDO", paso=paso)
             return "Límite de contexto alcanzado."
@@ -62,7 +65,8 @@ def iterar(modelo, sandbox, sesion, max_pasos, historial, traza, eventos):
         (sesion / nombre).write_bytes(bruto)
         registrar(traza, eventos, "respuesta", "VALIDANDO", paso=paso, archivo=nombre,
                   sha256=sha256(bruto).hexdigest())
-        procesar = procesar_decision(respuesta, sandbox, traza, eventos, paso)
+        procesar = procesar_decision(respuesta, sandbox, traza, eventos, paso,
+                                     ajustes["argumentos"], ajustes["contrato"])
         historial.append({"rol": "decision", "texto": respuesta[:12000]})
         historial.append({"rol": "observacion", "resultado": procesar})
         if procesar.get("final"):
@@ -71,11 +75,12 @@ def iterar(modelo, sandbox, sesion, max_pasos, historial, traza, eventos):
     return "Límite de pasos alcanzado."
 
 
-def procesar_decision(respuesta, sandbox, traza, eventos, paso):
+def procesar_decision(respuesta, sandbox, traza, eventos, paso, argumentos=None,
+                      contrato=None):
     try:
         if len(respuesta) > 16000:
             raise ValueError("Respuesta demasiado grande.")
-        decision = validar(respuesta)
+        decision = validar(respuesta, esquema=contrato, argumentos=argumentos)
     except (ValueError, ValidationError) as error:
         resultado = {"rechazo_contrato": str(error)[:2000]}
         registrar(traza, eventos, "rechazo", "BLOQUEADO", paso=paso, resultado=resultado)
@@ -85,14 +90,15 @@ def procesar_decision(respuesta, sandbox, traza, eventos, paso):
         return {"final": True, "respuesta": decision["respuesta"]}
     inicio = perf_counter()
     resultado = observar(sandbox, decision)
-    if isinstance(resultado, dict) and resultado.get("aprobacion") == "RECHAZADA":
+    aprobacion = resultado.get("aprobacion") if isinstance(resultado, dict) else None
+    if aprobacion == "RECHAZADA":
         registrar(traza, eventos, "aprobacion", "RECHAZADA", paso=paso,
-                  accion=decision["accion"], ruta=decision["args"].get("ruta"))
-    elif decision["accion"] == "editar_archivo" and not (
+                  accion=decision["accion"], args=decision["args"])
+    elif aprobacion == "APROBADA" or (decision["accion"] == "editar_archivo" and not (
         isinstance(resultado, dict) and "error" in resultado
-    ):
+    )):
         registrar(traza, eventos, "aprobacion", "APROBADA", paso=paso,
-                  accion=decision["accion"], ruta=decision["args"].get("ruta"))
+                  accion=decision["accion"], args=decision["args"])
     estado = "BLOQUEADO" if isinstance(resultado, dict) and "error" in resultado else "OBSERVANDO"
     registrar(traza, eventos, "herramienta", estado, paso=paso,
               accion=decision["accion"], args=decision["args"],

@@ -1,0 +1,21 @@
+{
+  "servers": {
+    "votoepis": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "agentes.mcp.agente.arranque_demo",
+        "--directorio-observaciones",
+        "${workspaceFolder}/agentes/mcp/datos/observaciones",
+        "--directorio-permisos",
+        "${workspaceFolder}/agentes/mcp/datos/aprobacion-e5",
+        "--timeout-aprobacion",
+        "120"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
