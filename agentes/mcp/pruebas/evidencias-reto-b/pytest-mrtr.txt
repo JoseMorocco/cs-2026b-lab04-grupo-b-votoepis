@@ -1,0 +1,6 @@
+Ejecucion real; rutas privadas sustituidas por etiquetas; espacios finales de presentacion retirados.
+Comando: python -m pytest agentes/mcp/pruebas/test_mrtr.py -q --tb=short
+Codigo de salida: 0
+
+..........                                                               [100%]
+10 passed in 17.64s

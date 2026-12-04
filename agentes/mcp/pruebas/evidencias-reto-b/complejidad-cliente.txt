@@ -1,0 +1,49 @@
+Ejecucion real; rutas privadas sustituidas por etiquetas; espacios finales de presentacion retirados.
+Comando: python scripts/validar_complejidad.py agentes/mcp/cliente
+Codigo de salida: 1
+
+comprobar_adaptadores_e2.py:21 exigir_error -> CC=3
+comprobar_adaptadores_e2.py:30 comprobar -> CC=9
+comprobar_adaptadores_e2.py:91 comprobar_enlaces -> CC=5
+comprobar_adaptadores_e2.py:123 crear_enlace -> CC=2
+comprobar_adaptadores_e2.py:131 comprobar_adr_enlazado -> CC=3
+comprobar_adaptadores_e2.py:17 AutorizacionControlada.autorizar -> CC=2
+demostracion_e2.py:29 fuente_sintetica -> CC=7
+demostracion_e2.py:63 main -> CC=3
+demostracion_e2.py:53 AutorizadorPrueba.__init__ -> CC=1
+demostracion_e2.py:57 AutorizadorPrueba.autorizar -> CC=3
+demostracion_mrtr.py:25 aceptar_simulado -> CC=1
+demostracion_mrtr.py:30 confirmar_persona -> CC=3
+demostracion_mrtr.py:38 parametros_servidor -> CC=2
+demostracion_mrtr.py:46 reenviar -> CC=3
+demostracion_mrtr.py:56 stdio_observado -> CC=1
+demostracion_mrtr.py:70 demostrar -> CC=4
+demostracion_mrtr.py:86 main -> CC=6
+verificar_e2.py:29 huella -> CC=1
+verificar_e2.py:33 fuente_parametros -> CC=1
+verificar_e2.py:38 llamar -> CC=5
+verificar_e2.py:52 descubrir -> CC=12
+verificar_e2.py:70 recursos_y_prompt -> CC=15
+verificar_e2.py:99 consultas -> CC=9
+verificar_e2.py:126 verificar -> CC=6
+verificar_e2.py:179 main -> CC=1
+verificar_mrtr.py:28 primera -> CC=8
+verificar_mrtr.py:42 instantanea -> CC=2
+verificar_mrtr.py:46 continuar -> CC=1
+verificar_mrtr.py:54 error_herramienta -> CC=3
+verificar_mrtr.py:59 error_rpc -> CC=4
+verificar_mrtr.py:69 aceptacion_y_repeticion -> CC=6
+verificar_mrtr.py:90 rechazos -> CC=4
+verificar_mrtr.py:110 estados_invalidos -> CC=7
+verificar_mrtr.py:140 sesion_controlada -> CC=4
+verificar_mrtr.py:158 sesiones_sin_permiso -> CC=2
+verificar_mrtr.py:173 caducidad_y_reinicio -> CC=2
+verificar_mrtr.py:185 verificar -> CC=3
+verificar_mrtr.py:205 main -> CC=1
+
+Elementos analizados: 38
+Límite permitido: 10
+
+FALLO: complejidad máxima superada.
+  verificar_e2.py::descubrir: CC=12 > 10
+  verificar_e2.py::recursos_y_prompt: CC=15 > 10
