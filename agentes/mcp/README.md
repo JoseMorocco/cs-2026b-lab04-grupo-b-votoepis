@@ -33,4 +33,7 @@ con cliente MCP real. Véanse los [comandos, resultados y limitaciones](servidor
 E3 añade [pruebas de contrato y evidencias de Inspector](pruebas/inspector.md).
 E4 integra el [agente del Laboratorio 10 mediante MCP](trayectorias/e4.md).
 E5 acredita las [cinco consultas con Gemini CLI como host real](uso-en-host.md).
+E6 documenta [tráfico, secuencia y costo de catálogo](protocolo.md), incluida una comprobación puntual de selección posterior a la optimización.
+E7 reúne la [auditoría segura de catálogos](pruebas/auditoria-e7.md), la [lista de seguridad](seguridad.md) y la [bitácora de IA](bitacora-ia.md).
+E8 registra la decisión en [ADR-011](../../docs/architecture/adr/011-exposicion-mcp-votoepis.md) y el resumen de conexión en el [README principal](../../README.md#servidor-mcp-lab-11).
 Los ejercicios E1-E8 se desarrollan mediante commits independientes.

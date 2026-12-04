@@ -89,7 +89,14 @@ def test_sandbox_rechaza_tests_e_importaciones_y_preserva_origen():
     assert origen.read_bytes() == original
 
 
-def test_comparacion_real_preserva_fuentes_y_mismo_cambio():
+def test_comparacion_real_preserva_fuentes_y_mismo_cambio(monkeypatch):
+    # Approve the fixed demonstration edit explicitly; production still prompts.
+    monkeypatch.setattr(
+        "agentes.reto_democratico.comparar.Sandbox",
+        lambda *args, **kwargs: Sandbox(
+            *args, **kwargs, aprobar_edicion=lambda _ruta, _antes, _nuevo: True
+        ),
+    )
     rutas = {"agentes/demo/conteo.py", "issues/ISSUE-02.md", "tests/test_issue_02.py"}
     antes = inventario(REPO, rutas)
     resultado = comparar(REPO)

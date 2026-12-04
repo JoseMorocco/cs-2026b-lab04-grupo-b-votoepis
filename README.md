@@ -300,3 +300,65 @@ Las métricas se calcularon desde eventos JSONL: pasos incluyen la decisión fin
 | ISSUE-03 — [sesión 01](agentes/trazas/issue-03-sesion-01/traza.jsonl) | 9 | No aplica: agente único | `leer_archivo` ×2; `editar_archivo` ×1; `ejecutar_pruebas` ×1; `mapa_repo` ×1; `anotar` ×1; `leer_notas` ×1; `ver_cambios` ×1 (8) | 0 | 0 | 8199 caracteres |
 
 La [observación E7](agentes/observacion.md) documenta el método de conteo y la discrepancia de línea base de ISSUE-01; la [bitácora de IA](agentes/bitacora-ia.md) registra seis interacciones, incluido el EOFError detectado durante revisión y su regresión corregida.
+
+## Servidor MCP (Lab 11)
+
+VotoEPIS expone consultas electorales acotadas, contexto técnico y una creación de observaciones con aprobación humana mediante un servidor MCP local por stdio. La decisión y sus límites están en [ADR-011](docs/architecture/adr/011-exposicion-mcp-votoepis.md).
+
+### Catálogo
+
+| Primitiva | Nombre o URI | Alcance |
+|---|---|---|
+| Tool | `estado_eleccion` | Estado de una elección UUID, sin datos de votantes. |
+| Tool | `resultados_parciales` | Totales verificados solo en `PUBLICADA`. |
+| Tool | `registrar_observacion` | Crea un registro nuevo con permiso humano de un solo uso; no modifica votos. |
+| Resource | `votoepis://arquitectura/decisiones` | Proyección técnica de ADR seleccionados. |
+| Resource | `votoepis://elecciones/estados` | Estados y transiciones del dominio. |
+| Resource template | `votoepis://adr/{numero}` | ADR de una lista permitida, sin lectura arbitraria. |
+| Prompt | `criterios_aceptacion_v3` | Plantilla del Lab 09, sin invocar un modelo. |
+
+El [catálogo detallado](agentes/mcp/diseno/catalogo-mcp.md) describe entradas, salidas y errores. El servidor predeterminado deniega escrituras y no tiene fuente electoral configurada; las consultas con datos sintéticos usan el arranque de demostración. No se expone padrón, votos individuales ni resultados previos a publicación.
+
+### Conexión a un host
+
+Desde la raíz del repositorio, con Python 3.12:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r agentes/mcp/requirements.txt
+```
+
+La configuración incluida de [Gemini CLI](.gemini/settings.json) inicia `agentes.mcp.agente.arranque_demo` por stdio. La de [VS Code](.vscode/mcp.json) ofrece el mismo arranque. En ambos casos el directorio de trabajo debe ser la raíz del repositorio y el intérprete debe apuntar a `.venv`. En Windows, cambie la ruta por `.venv\Scripts\python.exe`. La autenticación del host se configura fuera del repositorio; no guarde claves aquí. Gemini CLI E5 se conectó y realizó cinco consultas con datos ficticios, según [uso-en-host.md](agentes/mcp/uso-en-host.md). Para usar el servidor sin fuente ni escritura, inicie `agentes.mcp.servidor_mcp.votoepis_mcp` en lugar del arranque de demostración.
+
+La aprobación de una observación ocurre por un canal externo al JSON-RPC y debe coincidir con los argumentos exactos. No confunda el permiso del host para llamar una herramienta con el permiso del servidor para persistir. El [checklist E7](agentes/mcp/seguridad.md) y la [auditoría](agentes/mcp/pruebas/auditoria-e7.md) explican los controles. No conecte `terceros/clima_mcp.py` a un host: contiene una instrucción maliciosa de ejemplo.
+
+### Trayectoria observada
+
+El diagrama se generó de la [traza E4](agentes/mcp/trazas/e4/mcp_trafico.jsonl) con `python -m agentes.mcp.cliente.traza_mcp`. La primera consulta falla con `ELECCION_NO_ENCONTRADA`; el agente corrige el UUID antes de continuar. La aprobación humana de la escritura está en una traza aparte y no se representa como mensaje MCP. [Métricas y límites de la medición](agentes/mcp/protocolo.md).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as Agente/cliente
+    participant S as Servidor MCP
+    A->>S: server/discover
+    S-->>A: resultado de server/discover
+    A->>S: tools/list
+    S-->>A: resultado de tools/list
+    A->>S: resources/list
+    S-->>A: resultado de resources/list
+    A->>S: resources/templates/list
+    S-->>A: resultado de resources/templates/list
+    A->>S: prompts/list
+    S-->>A: resultado de prompts/list
+    A->>S: tools/call (estado_eleccion)
+    S-->>A: error de tools/call
+    A->>S: tools/call (estado_eleccion)
+    S-->>A: resultado de tools/call
+    A->>S: tools/call (resultados_parciales)
+    S-->>A: resultado de tools/call
+    A->>S: tools/call (registrar_observacion)
+    S-->>A: resultado de tools/call
+```
+
+[Fuente del diagrama](agentes/mcp/trazas/e4/secuencia.mmd) · [PNG](agentes/mcp/trazas/e4/secuencia.png)
