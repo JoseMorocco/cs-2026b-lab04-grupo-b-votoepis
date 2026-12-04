@@ -1,0 +1,79 @@
+{
+  "trafico": {
+    "mensajes": 18,
+    "solicitudes": 9,
+    "respuestas": 9,
+    "bytes_reconstruidos": 12098,
+    "errores": 1,
+    "metodos": {
+      "prompts/list": {
+        "llamadas": 1,
+        "latencias_ms": [
+          2.007
+        ],
+        "promedio_ms": 2.007
+      },
+      "resources/list": {
+        "llamadas": 1,
+        "latencias_ms": [
+          1.45
+        ],
+        "promedio_ms": 1.45
+      },
+      "resources/templates/list": {
+        "llamadas": 1,
+        "latencias_ms": [
+          1.816
+        ],
+        "promedio_ms": 1.816
+      },
+      "server/discover": {
+        "llamadas": 1,
+        "latencias_ms": [
+          1016.345
+        ],
+        "promedio_ms": 1016.345
+      },
+      "tools/call": {
+        "llamadas": 4,
+        "latencias_ms": [
+          2.59,
+          2.17,
+          2.192,
+          49.962
+        ],
+        "promedio_ms": 14.229
+      },
+      "tools/list": {
+        "llamadas": 1,
+        "latencias_ms": [
+          3.069
+        ],
+        "promedio_ms": 3.069
+      }
+    }
+  },
+  "catalogo": {
+    "nombres": [
+      "estado_eleccion",
+      "resultados_parciales",
+      "registrar_observacion"
+    ],
+    "descripciones_antes": {
+      "estado_eleccion": "Consulta la fase actual de una elección UUID sin divulgar datos de votantes.",
+      "resultados_parciales": "Devuelve solo totales publicados y verificados; deniega cualquier elección no PUBLICADA.",
+      "registrar_observacion": "Crea una observación nueva solo con autorización externa vinculada a estos argumentos."
+    },
+    "descripciones_despues": {
+      "estado_eleccion": "Consulta el estado de una elección UUID; no revela datos de votantes.",
+      "resultados_parciales": "Consulta totales verificados solo si la elección está PUBLICADA.",
+      "registrar_observacion": "Crea una observación tras aprobar sus argumentos; no altera votos."
+    },
+    "contrato_identico": true,
+    "metodo_tokens": "estimación: caracteres Unicode de JSON compacto / 4, redondeo superior",
+    "tokens_estimados_antes": 1295,
+    "tokens_estimados_despues": 1282,
+    "reduccion_tokens_estimada": 13,
+    "reduccion_porcentaje": 1.0
+  }
+}

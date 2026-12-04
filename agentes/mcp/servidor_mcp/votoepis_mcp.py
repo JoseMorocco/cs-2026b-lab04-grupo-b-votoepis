@@ -76,7 +76,7 @@ def crear_servidor(fuente=None, observaciones=None):
 
     @servidor.tool(annotations=lectura)
     def estado_eleccion(eleccion_id: str) -> SalidaEstado:
-        """Consulta la fase actual de una elección UUID sin divulgar datos de votantes."""
+        """Consulta el estado de una elección UUID; no revela datos de votantes."""
         def operar():
             vista = consultar(fuente, eleccion_id)
             return Estado(eleccion_id=eleccion_id, estado=vista.eleccion.verificar_estado().value)
@@ -84,12 +84,12 @@ def crear_servidor(fuente=None, observaciones=None):
 
     @servidor.tool(annotations=lectura)
     def resultados_parciales(eleccion_id: str) -> SalidaResultados:
-        """Devuelve solo totales publicados y verificados; deniega cualquier elección no PUBLICADA."""
+        """Consulta totales verificados solo si la elección está PUBLICADA."""
         return atender(lambda: resultados_publicados(consultar(fuente, eleccion_id)))
 
     @servidor.tool(annotations=escritura)
     def registrar_observacion(eleccion_id: str, categoria: str, titulo: str, detalle: str) -> SalidaCreada:
-        """Crea una observación nueva solo con autorización externa vinculada a estos argumentos."""
+        """Crea una observación tras aprobar sus argumentos; no altera votos."""
         def operar():
             solicitud = Observacion(eleccion_id=eleccion_id, categoria=categoria, titulo=titulo, detalle=detalle)
             consultar(fuente, eleccion_id)

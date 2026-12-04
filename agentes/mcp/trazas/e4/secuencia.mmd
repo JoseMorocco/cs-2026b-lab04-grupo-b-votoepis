@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant A as Agente/cliente
+    participant S as Servidor MCP
+    A->>S: server/discover
+    S-->>A: resultado de server/discover
+    A->>S: tools/list
+    S-->>A: resultado de tools/list
+    A->>S: resources/list
+    S-->>A: resultado de resources/list
+    A->>S: resources/templates/list
+    S-->>A: resultado de resources/templates/list
+    A->>S: prompts/list
+    S-->>A: resultado de prompts/list
+    A->>S: tools/call (estado_eleccion)
+    S-->>A: error de tools/call
+    A->>S: tools/call (estado_eleccion)
+    S-->>A: resultado de tools/call
+    A->>S: tools/call (resultados_parciales)
+    S-->>A: resultado de tools/call
+    A->>S: tools/call (registrar_observacion)
+    S-->>A: resultado de tools/call
