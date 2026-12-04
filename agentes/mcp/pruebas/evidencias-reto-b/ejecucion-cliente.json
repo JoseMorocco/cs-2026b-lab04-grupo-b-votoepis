@@ -1,0 +1,8 @@
+{
+  "codigo_salida": 0,
+  "stdout": "SIMULACIÓN: callback automático, sin aprobación humana real.\n{\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"votoepis\",\"version\":\"\"}},\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"eleccion_id\\\": \\\"00000000-0000-0000-0000-000000000069\\\",\\n  \\\"observacion_id\\\": \\\"00000000-0000-0000-0000-0000000000c9\\\",\\n  \\\"categoria\\\": \\\"documentacion\\\",\\n  \\\"creada\\\": true,\\n  \\\"registrada_en\\\": \\\"2026-12-03T05:13:26.740513Z\\\"\\n}\",\"annotations\":null,\"_meta\":null}],\"structuredContent\":{\"eleccion_id\":\"00000000-0000-0000-0000-000000000069\",\"observacion_id\":\"00000000-0000-0000-0000-0000000000c9\",\"categoria\":\"documentacion\",\"creada\":true,\"registrada_en\":\"2026-12-03T05:13:26.740513Z\"},\"isError\":false,\"resultType\":\"complete\"}\n",
+  "stderr": "",
+  "entorno": "SINTÉTICO; confirmación automática SIMULADA",
+  "registro_literal": "{\n  \"eleccion_id\": \"00000000-0000-0000-0000-000000000069\",\n  \"categoria\": \"documentacion\",\n  \"titulo\": \"Control de contrato\",\n  \"detalle\": \"Observación técnica ficticia para verificar creación exclusiva.\",\n  \"observacion_id\": \"00000000-0000-0000-0000-0000000000c9\",\n  \"creada\": true,\n  \"registrada_en\": \"2026-12-03T05:13:26.740513Z\"\n}\n",
+  "registro_sha256": "6cb72faa5a301c836d99bc9390248abbd0b34716be179bb931619b59ac458818"
+}

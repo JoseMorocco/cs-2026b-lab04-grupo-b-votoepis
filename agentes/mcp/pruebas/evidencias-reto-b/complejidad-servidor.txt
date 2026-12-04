@@ -1,0 +1,41 @@
+Ejecucion real; rutas privadas sustituidas por etiquetas; espacios finales de presentacion retirados.
+Comando: python scripts/validar_complejidad.py agentes/mcp/servidor_mcp
+Codigo de salida: 0
+
+confirmacion.py:23 pedir_confirmacion -> CC=1
+confirmacion.py:33 denegar_intercambio -> CC=1
+confirmacion.py:48 IntercambiosUnicos.__init__ -> CC=1
+confirmacion.py:52 IntercambiosUnicos.consumir -> CC=5
+confirmacion.py:62 IntercambiosUnicos.emitir -> CC=7
+confirmacion.py:79 IntercambiosUnicos.__call__ -> CC=7
+contexto.py:29 leer_documento -> CC=7
+contexto.py:44 adr -> CC=6
+contexto.py:57 secciones_tecnicas -> CC=6
+contexto.py:69 estados -> CC=8
+contexto.py:94 criterios -> CC=8
+contratos.py:14 uuid_canonico -> CC=2
+contratos.py:34 Observacion.texto_visible -> CC=4
+contratos.py:87 ErrorOperacion.__init__ -> CC=1
+fuentes.py:56 consultar -> CC=4
+fuentes.py:65 resultados_publicados -> CC=4
+fuentes.py:76 validar_publicacion -> CC=5
+fuentes.py:91 comprobar_formato -> CC=7
+fuentes.py:28 FuenteElectoral.leer -> CC=1
+fuentes.py:32 FuenteNoConfigurada.leer -> CC=1
+fuentes.py:39 FuenteAlmacen.__init__ -> CC=3
+fuentes.py:44 FuenteAlmacen.leer -> CC=3
+observaciones.py:24 comprobar_directorio -> CC=7
+observaciones.py:14 Autorizador.autorizar -> CC=1
+observaciones.py:20 DenegarEscritura.autorizar -> CC=1
+observaciones.py:39 AlmacenObservaciones.__init__ -> CC=2
+observaciones.py:44 AlmacenObservaciones.crear -> CC=4
+votoepis_mcp.py:34 resultado_error -> CC=1
+votoepis_mcp.py:65 atender -> CC=3
+votoepis_mcp.py:75 crear_servidor -> CC=2
+votoepis_mcp.py:45 ServidorMCP.list_tools -> CC=2
+votoepis_mcp.py:51 ServidorMCP.call_tool -> CC=5
+
+Elementos analizados: 32
+Límite permitido: 10
+
+OK: ninguna función o método supera el límite.

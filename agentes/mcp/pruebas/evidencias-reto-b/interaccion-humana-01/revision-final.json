@@ -1,0 +1,32 @@
+{
+  "fecha_utc": "2026-12-03T05:37:20.937138+00:00",
+  "validacion_humana": "APROBADA en entorno sintético",
+  "declaracion_usuario": "El operador confirmó en el chat: Validación: APROBADA",
+  "mensajes_jsonrpc_humanos": 18,
+  "pytest_posterior": {
+    "aprobadas": 10,
+    "duracion_segundos": 12.42,
+    "codigo_salida": 0
+  },
+  "archivos_existentes_modificados_desde_inicio": [
+    "agentes/mcp/reto-b-mrtr.md"
+  ],
+  "historicos_preservados_por_sha256": true,
+  "cliente_original_servidor_y_autorizador_sin_cambios": true,
+  "privacidad_y_espacios_revisados": true,
+  "enlaces_locales_validos": true,
+  "cc_max_lanzador": 8,
+  "fuentes_y_evidencias_sha256": {
+    "agentes/mcp/reto-b-mrtr.md": "b76406c22701689e09d4771da0e27764c028d2b4f2ff0584ce87aaef17ba5c22",
+    "agentes/mcp/cliente/validar_interaccion_humana.py": "5338704f82ff199600b79caeb33b20183f53d45f943a8f035a4f1da48a0d25d4",
+    "agentes/mcp/pruebas/evidencias-reto-b/interaccion-humana-01/aceptacion.json": "df8a6b6fd277580b41d6d7a93f1c4e3cc6d570f80a87d3df67fbafb97a2aae9a",
+    "agentes/mcp/pruebas/evidencias-reto-b/interaccion-humana-01/cancelacion.json": "9f845c2f74171f3a29a3e345a5485abdac061993d918186957a3d7d2036646ae",
+    "agentes/mcp/pruebas/evidencias-reto-b/interaccion-humana-01/pytest-mrtr.txt": "3aaf5f110b3648e70b76fca2a22cf970617f32aa1f2ecd5ee086b545567ed9b0",
+    "agentes/mcp/pruebas/evidencias-reto-b/interaccion-humana-01/rechazo.json": "3754b4d31ad6b8ba83a6dd0297ab3dfa8adaedadafa584567f388731d982a602",
+    "agentes/mcp/pruebas/evidencias-reto-b/interaccion-humana-01/resumen.json": "3232812ad4228cdcd6d2e8d2df89be49452cf6e03121ff9478b510d3d39d3be2",
+    "agentes/mcp/pruebas/evidencias-reto-b/interaccion-humana-01/sin_autorizador.json": "c082fdc5cc17bca561b46d59bfb463760662063834d7d555b10bbf915434fb6a"
+  },
+  "git_diff_check": "sin errores",
+  "git_status_sb": "## lab11-reto-opcional-b...origin/lab11-reto-opcional-b\n M agentes/mcp/cliente/verificar_e2.py\n M agentes/mcp/servidor_mcp/votoepis_mcp.py\n?? agentes/mcp/cliente/demostracion_mrtr.py\n?? agentes/mcp/cliente/validar_interaccion_humana.py\n?? agentes/mcp/cliente/verificar_mrtr.py\n?? agentes/mcp/pruebas/evidencias-reto-b/\n?? agentes/mcp/pruebas/test_mrtr.py\n?? agentes/mcp/reto-b-mrtr.md\n?? agentes/mcp/servidor_mcp/confirmacion.py\n",
+  "indice_vacio": true
+}

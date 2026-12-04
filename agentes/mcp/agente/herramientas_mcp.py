@@ -10,10 +10,23 @@ import asyncio
 from concurrent.futures import TimeoutError as FuturoTimeout
 import json
 import re
+import sys
 from threading import Event, Thread
 
 from jsonschema import Draft202012Validator, ValidationError
 from mcp import Client, StdioServerParameters
+from mcp.types import ElicitResult
+
+
+async def confirmar_solicitud(_contexto, solicitud):
+    print(solicitud.params.message, file=sys.stderr)
+    try:
+        respuesta = await asyncio.to_thread(input, "¿Confirmas esta solicitud MCP? [s/n]: ")
+    except (EOFError, OSError):
+        return ElicitResult(action="decline")
+    if respuesta.strip().casefold() == "s":
+        return ElicitResult(action="accept", content={"aceptar": True})
+    return ElicitResult(action="decline")
 
 
 class ErrorAdaptadorMCP(RuntimeError):
@@ -38,12 +51,14 @@ def resumen_herramienta(herramienta):
 class HerramientasMCP:
     """Sandbox ReAct que despacha exclusivamente herramientas MCP publicadas."""
 
-    def __init__(self, comando, cwd, uris_permitidas=None, timeout=30):
+    def __init__(self, comando, cwd, uris_permitidas=None, timeout=30,
+                 elicitation_callback=confirmar_solicitud):
         if not comando:
             raise ValueError("Se requiere el comando del servidor MCP.")
         self.comando = list(comando)
         self.cwd = cwd
         self.timeout = timeout
+        self.elicitation_callback = elicitation_callback
         self.uris_permitidas = set(uris_permitidas or ())
         self._listo = Event()
         self._parar = Event()
@@ -67,7 +82,7 @@ class HerramientasMCP:
         self._bucle = asyncio.get_running_loop()
         parametros = StdioServerParameters(command=self.comando[0], args=self.comando[1:],
                                            cwd=self.cwd)
-        async with Client(parametros) as cliente:
+        async with Client(parametros, elicitation_callback=self.elicitation_callback) as cliente:
             self._cliente = cliente
             await self._descubrir(cliente)
             self._listo.set()
@@ -136,7 +151,7 @@ class HerramientasMCP:
             detalle = datos.get("error", {}) if isinstance(datos, dict) else {}
             codigo = detalle.get("codigo", "ERROR_MCP")
             mensaje = detalle.get("mensaje", "La herramienta MCP devolvió un error.")
-            if codigo.startswith("APROBACION_"):
+            if codigo.startswith(("APROBACION_", "CONFIRMACION_")):
                 from agentes.agente.herramientas import AprobacionRechazada
                 raise AprobacionRechazada(mensaje)
             return {"error": mensaje, "codigo": codigo, "resultado": datos}
