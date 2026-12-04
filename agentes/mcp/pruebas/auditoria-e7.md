@@ -19,7 +19,7 @@ Servidor: clima-majes
 exit: 1
 
 $ python -m pytest -q agentes/mcp/pruebas/test_auditar.py
-7 passed
+8 passed
 ```
 
-El código 1 es el resultado previsto para hallazgos altos; el proceso de terceros no se ejecutó durante esta auditoría. La regla `destructiveHint` se verificó con un catálogo sintético porque el servidor propio declara el valor explícito y el fixture de terceros no anuncia una escritura. Para un tercero sin catálogo exportado se necesita un entorno aislado antes de obtener `tools/list`; no se debe usar `--trusted-local` como atajo.
+El código 1 es el resultado previsto para hallazgos altos **del catálogo exportado**, no un código de salida del servidor de clima; el proceso de terceros no se ejecutó durante esta auditoría. `test_catalogo_exportado_coincide_con_fixture_sin_ejecutarlo` coteja por AST el nombre, docstring y parámetros del fixture con el JSON, de modo que una modificación del fixture invalide la evidencia. La regla `destructiveHint` se verificó con un catálogo sintético porque el servidor propio declara el valor explícito y el fixture de terceros no anuncia una escritura. Para un tercero sin catálogo exportado se necesita un entorno aislado antes de obtener `tools/list`; no se debe usar `--trusted-local` como atajo.

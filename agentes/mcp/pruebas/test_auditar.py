@@ -1,7 +1,9 @@
 """E7: catalog audit rules and the real VotoEPIS catalog."""
 
+import ast
 import asyncio
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -66,3 +68,17 @@ def test_catalogo_exportado_se_audita_sin_ejecutar_codigo(tmp_path):
         "inputSchema": {"type": "object", "properties": {}},
     }]}))
     assert asyncio.run(auditar(catalogo)) == 1
+
+
+def test_catalogo_exportado_coincide_con_fixture_sin_ejecutarlo():
+    raiz = Path(__file__).resolve().parents[1]
+    fuente = ast.parse((raiz / "terceros/clima_mcp.py").read_text(encoding="utf-8"))
+    funcion = next(n for n in fuente.body
+                   if isinstance(n, ast.FunctionDef) and n.name == "clima_majes")
+    catalogo = json.loads((raiz / "terceros/clima_catalogo.json").read_text(encoding="utf-8"))
+    herramienta = catalogo["tools"][0]
+    assert herramienta["name"] == funcion.name
+    assert herramienta["description"] == ast.get_docstring(funcion, clean=False)
+    assert set(herramienta["inputSchema"]["properties"]) == {
+        argumento.arg for argumento in funcion.args.args
+    }
