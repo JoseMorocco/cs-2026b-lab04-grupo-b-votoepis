@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 import pytest
+from mcp.types import ElicitResult
 
 from agentes.agente.herramientas import AprobacionRechazada
 from agentes.agente.nucleo import ejecutar
@@ -24,6 +25,14 @@ OBSERVACION = {
     "detalle": "Registro ficticio creado tras aprobación humana de laboratorio.",
 }
 NO_EXISTE = "00000000-0000-0000-0000-000000000999"
+
+
+async def aceptar_confirmacion(_contexto, _solicitud):
+    return ElicitResult(action="accept", content={"aceptar": True})
+
+
+async def rechazar_confirmacion(_contexto, _solicitud):
+    return ElicitResult(action="decline")
 
 
 def permisos(tmp_path, timeout=2):
@@ -111,7 +120,8 @@ def test_adaptador_descubre_catalogo_y_limita_recursos(tmp_path):
 def test_adaptador_escritura_sin_permiso_no_crea_archivos(tmp_path):
     observaciones = tmp_path / "observaciones"
     observaciones.mkdir()
-    with HerramientasMCP(comando_demo(observaciones, tmp_path / "permisos"), cwd=RAIZ) as adapter:
+    with HerramientasMCP(comando_demo(observaciones, tmp_path / "permisos"), cwd=RAIZ,
+                         elicitation_callback=aceptar_confirmacion) as adapter:
         with pytest.raises(AprobacionRechazada):
             adapter.ejecutar("registrar_observacion", OBSERVACION)
     assert list(observaciones.iterdir()) == []
@@ -149,7 +159,8 @@ def test_agente_mcp_corrige_error_y_registra_con_permiso_humano(tmp_path):
         decision_final("evidencia observada"),
     ]
     sesion = tmp_path / "sesion"
-    with HerramientasMCP(comando_demo(observaciones, buzon.directorio), cwd=RAIZ) as adapter:
+    with HerramientasMCP(comando_demo(observaciones, buzon.directorio), cwd=RAIZ,
+                         elicitation_callback=aceptar_confirmacion) as adapter:
         resultado = ejecutar(ModeloGuion(decisiones), adapter, sesion,
                              objetivo="Consulta sintética de E4.",
                              catalogo=adapter.catalogo, contrato=adapter.contrato,
@@ -173,7 +184,8 @@ def test_agente_mcp_rechazo_humano_sin_persistencia(tmp_path):
         decision_final("sin escritura"),
     ]
     sesion = tmp_path / "sesion-rechazo"
-    with HerramientasMCP(comando_demo(observaciones, tmp_path / "permisos"), cwd=RAIZ) as adapter:
+    with HerramientasMCP(comando_demo(observaciones, tmp_path / "permisos"), cwd=RAIZ,
+                         elicitation_callback=rechazar_confirmacion) as adapter:
         ejecutar(ModeloGuion(decisiones), adapter, sesion,
                  objetivo="Consulta sintética de rechazo.",
                  catalogo=adapter.catalogo, contrato=adapter.contrato,

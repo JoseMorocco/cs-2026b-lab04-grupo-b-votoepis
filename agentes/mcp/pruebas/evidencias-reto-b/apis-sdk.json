@@ -1,0 +1,11 @@
+{
+  "mcp": "2.3.0",
+  "pydantic": "2.14.2",
+  "apis": {
+    "Resolve": "(fn: 'Callable[..., Any]') -> 'None'",
+    "Elicit": "(message: 'str', schema: 'type[T]') -> 'None'",
+    "RequestStateSecurity.ephemeral": "(*, ttl: 'float' = 600.0, audience: 'str | None' = None) -> 'RequestStateSecurity'",
+    "ClientSession.call_tool": "(self, name: 'str', arguments: 'dict[str, Any] | None' = None, read_timeout_seconds: 'float | None' = None, progress_callback: 'ProgressFnT | None' = None, *, input_responses: 'types.InputResponses | None' = None, request_state: 'str | None' = None, meta: 'RequestParamsMeta | None' = None, allow_input_required: 'bool' = False, allow_claimed: 'bool' = False) -> 'types.CallToolResult | types.InputRequiredResult | types.Result'",
+    "MCPServer": "(name: 'str | None' = None, title: 'str | None' = None, description: 'str | None' = None, instructions: 'str | None' = None, website_url: 'str | None' = None, icons: 'list[Icon] | None' = None, version: 'str' = '', auth_server_provider: 'OAuthAuthorizationServerProvider[Any, Any, Any] | None' = None, token_verifier: 'TokenVerifier | None' = None, *, tools: 'list[Tool] | None' = None, resources: 'list[Resource] | None' = None, extensions: 'Sequence[Extension] | None' = None, debug: 'bool' = False, log_level: \"Literal['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL']\" = 'INFO', warn_on_duplicate_resources: 'bool' = True, warn_on_duplicate_tools: 'bool' = True, warn_on_duplicate_prompts: 'bool' = True, dependencies: 'list[str] | None' = None, lifespan: 'Callable[[MCPServer[LifespanResultT]], AbstractAsyncContextManager[LifespanResultT]] | None' = None, auth: 'AuthSettings | None' = None, resource_security: 'ResourceSecurity' = ResourceSecurity(reject_path_traversal=True, reject_absolute_paths=True, reject_null_bytes=True, exempt_params=frozenset()), request_state_security: 'RequestStateSecurity | None' = None, cache_hints: 'Mapping[CacheableMethod, CacheHint] | None' = None, subscriptions: 'SubscriptionBus | Literal[False] | None' = None, middleware: 'Sequence[ServerMiddleware[Any]] | None' = None)"
+  }
+}

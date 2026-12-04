@@ -1,0 +1,298 @@
+{
+  "limite": 10,
+  "maximo_reto": 9,
+  "funciones": {
+    "agentes/mcp/servidor_mcp/confirmacion.py": [
+      {
+        "nombre": "pedir_confirmacion",
+        "linea": 23,
+        "cc": 1
+      },
+      {
+        "nombre": "denegar_intercambio",
+        "linea": 33,
+        "cc": 1
+      },
+      {
+        "nombre": "IntercambiosUnicos.__init__",
+        "linea": 48,
+        "cc": 1
+      },
+      {
+        "nombre": "IntercambiosUnicos.consumir",
+        "linea": 52,
+        "cc": 5
+      },
+      {
+        "nombre": "IntercambiosUnicos.emitir",
+        "linea": 62,
+        "cc": 7
+      },
+      {
+        "nombre": "IntercambiosUnicos.__call__",
+        "linea": 79,
+        "cc": 7
+      },
+      {
+        "nombre": "__init__",
+        "linea": 48,
+        "cc": 1
+      },
+      {
+        "nombre": "consumir",
+        "linea": 52,
+        "cc": 5
+      },
+      {
+        "nombre": "emitir",
+        "linea": 62,
+        "cc": 7
+      },
+      {
+        "nombre": "__call__",
+        "linea": 79,
+        "cc": 7
+      }
+    ],
+    "agentes/mcp/servidor_mcp/votoepis_mcp.py": [
+      {
+        "nombre": "resultado_error",
+        "linea": 34,
+        "cc": 1
+      },
+      {
+        "nombre": "atender",
+        "linea": 65,
+        "cc": 3
+      },
+      {
+        "nombre": "crear_servidor",
+        "linea": 75,
+        "cc": 2
+      },
+      {
+        "nombre": "crear_servidor.estado_eleccion",
+        "linea": 88,
+        "cc": 1
+      },
+      {
+        "nombre": "crear_servidor.estado_eleccion.operar",
+        "linea": 90,
+        "cc": 1
+      },
+      {
+        "nombre": "crear_servidor.resultados_parciales",
+        "linea": 96,
+        "cc": 1
+      },
+      {
+        "nombre": "crear_servidor.registrar_observacion",
+        "linea": 101,
+        "cc": 1
+      },
+      {
+        "nombre": "crear_servidor.registrar_observacion.operar",
+        "linea": 106,
+        "cc": 4
+      },
+      {
+        "nombre": "crear_servidor.decisiones",
+        "linea": 117,
+        "cc": 2
+      },
+      {
+        "nombre": "crear_servidor.estados",
+        "linea": 121,
+        "cc": 1
+      },
+      {
+        "nombre": "crear_servidor.adr",
+        "linea": 125,
+        "cc": 1
+      },
+      {
+        "nombre": "crear_servidor.criterios_aceptacion_v3",
+        "linea": 129,
+        "cc": 1
+      },
+      {
+        "nombre": "ServidorMCP.list_tools",
+        "linea": 45,
+        "cc": 2
+      },
+      {
+        "nombre": "ServidorMCP.call_tool",
+        "linea": 51,
+        "cc": 5
+      },
+      {
+        "nombre": "list_tools",
+        "linea": 45,
+        "cc": 2
+      },
+      {
+        "nombre": "call_tool",
+        "linea": 51,
+        "cc": 5
+      }
+    ],
+    "agentes/mcp/cliente/demostracion_mrtr.py": [
+      {
+        "nombre": "aceptar_simulado",
+        "linea": 25,
+        "cc": 1
+      },
+      {
+        "nombre": "confirmar_persona",
+        "linea": 30,
+        "cc": 3
+      },
+      {
+        "nombre": "parametros_servidor",
+        "linea": 38,
+        "cc": 2
+      },
+      {
+        "nombre": "reenviar",
+        "linea": 46,
+        "cc": 3
+      },
+      {
+        "nombre": "stdio_observado",
+        "linea": 56,
+        "cc": 1
+      },
+      {
+        "nombre": "demostrar",
+        "linea": 70,
+        "cc": 4
+      },
+      {
+        "nombre": "main",
+        "linea": 86,
+        "cc": 6
+      }
+    ],
+    "agentes/mcp/cliente/verificar_mrtr.py": [
+      {
+        "nombre": "primera",
+        "linea": 28,
+        "cc": 8
+      },
+      {
+        "nombre": "instantanea",
+        "linea": 42,
+        "cc": 2
+      },
+      {
+        "nombre": "continuar",
+        "linea": 46,
+        "cc": 1
+      },
+      {
+        "nombre": "error_herramienta",
+        "linea": 54,
+        "cc": 3
+      },
+      {
+        "nombre": "error_rpc",
+        "linea": 59,
+        "cc": 4
+      },
+      {
+        "nombre": "aceptacion_y_repeticion",
+        "linea": 69,
+        "cc": 6
+      },
+      {
+        "nombre": "rechazos",
+        "linea": 90,
+        "cc": 4
+      },
+      {
+        "nombre": "estados_invalidos",
+        "linea": 110,
+        "cc": 7
+      },
+      {
+        "nombre": "sesion_controlada",
+        "linea": 140,
+        "cc": 4
+      },
+      {
+        "nombre": "sesiones_sin_permiso",
+        "linea": 158,
+        "cc": 2
+      },
+      {
+        "nombre": "caducidad_y_reinicio",
+        "linea": 173,
+        "cc": 2
+      },
+      {
+        "nombre": "verificar",
+        "linea": 185,
+        "cc": 3
+      },
+      {
+        "nombre": "main",
+        "linea": 205,
+        "cc": 1
+      }
+    ],
+    "agentes/mcp/pruebas/test_mrtr.py": [
+      {
+        "nombre": "test_mrtr_real_por_stdio_conserva_evidencias_historicas",
+        "linea": 16,
+        "cc": 9
+      },
+      {
+        "nombre": "test_confirmacion_rechaza_conversiones_de_tipo",
+        "linea": 31,
+        "cc": 1
+      },
+      {
+        "nombre": "test_confirmacion_rechaza_campos_extra",
+        "linea": 36,
+        "cc": 1
+      },
+      {
+        "nombre": "resultado_sdk",
+        "linea": 41,
+        "cc": 1
+      },
+      {
+        "nombre": "test_tabla_acotada_y_caducidad_sin_renovar_estado",
+        "linea": 46,
+        "cc": 2
+      },
+      {
+        "nombre": "test_sobre_conserva_estado_sdk_y_solo_permite_una_continuacion",
+        "linea": 61,
+        "cc": 2
+      },
+      {
+        "nombre": "test_controles_no_interceptan_herramientas_de_lectura",
+        "linea": 72,
+        "cc": 3
+      },
+      {
+        "nombre": "test_controles_no_interceptan_herramientas_de_lectura.siguiente",
+        "linea": 76,
+        "cc": 2
+      }
+    ]
+  },
+  "excesos_cliente_heredados_HEAD": [
+    {
+      "nombre": "descubrir",
+      "linea": 51,
+      "cc": 12
+    },
+    {
+      "nombre": "recursos_y_prompt",
+      "linea": 69,
+      "cc": 15
+    }
+  ]
+}

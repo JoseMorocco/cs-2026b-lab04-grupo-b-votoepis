@@ -16,6 +16,7 @@ from mcp import Client
 from mcp.shared.exceptions import MCPError
 
 from agentes.mcp.cliente.demostracion_e2 import IDS, fuente_sintetica
+from agentes.mcp.cliente.demostracion_mrtr import aceptar_simulado
 from agentes.mcp.servidor_mcp.contratos import ErrorOperacion, Observacion
 from agentes.mcp.servidor_mcp.observaciones import AlmacenObservaciones
 from agentes.mcp.servidor_mcp.votoepis_mcp import crear_servidor
@@ -253,7 +254,8 @@ def test_escritura_sin_autorizacion_denegada_sin_archivos(tmp_path):
     almacen = AlmacenObservaciones(tmp_path)
 
     async def caso():
-        async with Client(crear_servidor(fuente_sintetica(), almacen)) as cliente:
+        async with Client(crear_servidor(fuente_sintetica(), almacen),
+                          elicitation_callback=aceptar_simulado) as cliente:
             resultado = await llamar(cliente, "registrar_observacion", OBSERVACION)
             assert resultado.is_error is True
             assert resultado.structured_content["error"] == {
@@ -284,7 +286,8 @@ def test_escritura_con_autorizador_explicito_creacion_exclusiva(tmp_path):
                                    lambda: identificador)
 
     async def caso():
-        async with Client(crear_servidor(fuente_sintetica(), almacen)) as cliente:
+        async with Client(crear_servidor(fuente_sintetica(), almacen),
+                          elicitation_callback=aceptar_simulado) as cliente:
             cambiada = await llamar(cliente, "registrar_observacion",
                                     OBSERVACION | {"detalle": "Otros argumentos ficticios."})
             assert cambiada.is_error is True
