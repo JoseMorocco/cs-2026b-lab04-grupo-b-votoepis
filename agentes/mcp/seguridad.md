@@ -1,6 +1,6 @@
 # E7 — Auditoría y seguridad del servidor MCP
 
-El auditor se ejecutó antes de conectar el servidor de terceros a cualquier host. Solo consultó `tools/list`; no llamó a `clima_majes` ni entregó al modelo el texto de su catálogo. El resultado completo y los códigos de salida están en [auditoria-e7.md](pruebas/auditoria-e7.md).
+El auditor se ejecutó antes de conectar el servidor de terceros a cualquier host. Analizó su catálogo JSON exportado **sin arrancar el proceso de terceros**; no llamó a `clima_majes` ni entregó al modelo el texto del catálogo. `--trusted-local` solo permite obtener `tools/list` de un servidor propio revisado. El resultado completo y los códigos de salida están en [auditoria-e7.md](pruebas/auditoria-e7.md).
 
 | Control | Estado y evidencia |
 |---|---|

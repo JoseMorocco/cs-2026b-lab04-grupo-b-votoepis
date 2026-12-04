@@ -1,16 +1,19 @@
 """Audit an MCP tool catalog before connecting its server to a model host.
 
-Usage: python -m agentes.mcp.cliente.auditar path/to/server.py
+Usage: python -m agentes.mcp.cliente.auditar path/to/catalog.json
+       python -m agentes.mcp.cliente.auditar --trusted-local path/to/server.py
 Exit 1 when a high-severity finding is present.
 """
 
 import argparse
 import asyncio
+import json
 import re
 import sys
 from pathlib import Path
 
 from mcp import Client, StdioServerParameters
+from mcp.types import Tool
 
 
 REGLAS = (
@@ -81,12 +84,22 @@ def hallazgos_catalogo(herramientas):
     return hallazgos
 
 
-async def auditar(ruta):
+async def auditar(ruta, trusted_local=False):
     ruta = Path(ruta).resolve(strict=True)
-    async with Client(StdioServerParameters(command=sys.executable, args=[str(ruta)])) as cliente:
-        herramientas = (await cliente.list_tools()).tools
-        hallazgos = hallazgos_catalogo(herramientas)
-        print(f"Servidor: {cliente.server_info.name}")
+    if ruta.suffix == ".json":
+        if ruta.stat().st_size > 1_000_000:
+            raise ValueError("catalogo demasiado grande")
+        exportacion = json.loads(ruta.read_text(encoding="utf-8"))
+        nombre = exportacion["server"]
+        herramientas = [Tool.model_validate(item) for item in exportacion["tools"]]
+    elif trusted_local:
+        async with Client(StdioServerParameters(command=sys.executable, args=[str(ruta)])) as cliente:
+            herramientas = (await cliente.list_tools()).tools
+            nombre = cliente.server_info.name
+    else:
+        raise ValueError("un servidor ejecutable requiere --trusted-local; use un catalogo JSON para terceros")
+    hallazgos = hallazgos_catalogo(herramientas)
+    print(f"Servidor: {nombre}")
     for severidad, nombre, motivo in hallazgos or [("OK", "-", "sin hallazgos")]:
         print(f"  [{severidad:<5}] {nombre:<22} {motivo}")
     return 1 if any(severidad == "ALTA" for severidad, _, _ in hallazgos) else 0
@@ -95,8 +108,13 @@ async def auditar(ruta):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("servidor", type=Path)
+    parser.add_argument("--trusted-local", action="store_true",
+                        help="execute a locally reviewed server to fetch tools/list")
     args = parser.parse_args()
-    raise SystemExit(asyncio.run(auditar(args.servidor)))
+    try:
+        raise SystemExit(asyncio.run(auditar(args.servidor, args.trusted_local)))
+    except ValueError as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":
