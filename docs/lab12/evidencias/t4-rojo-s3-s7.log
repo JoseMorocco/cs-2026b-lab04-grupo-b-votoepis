@@ -1,0 +1,32 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________________ test_s3_s7_alias_repeticion_concurrente ____________________
+
+    def test_s3_s7_alias_repeticion_concurrente():
+        _, s = fixture()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            resultados = list(pool.map(lambda _: publicar(s), range(8)))
+>       assert len(set(resultados)) == 1
+E       AssertionError: assert 8 == 1
+E        +  where 8 = len({PublicacionMesa(id=UUID('ee4b536f-992e-4337-ab0e-940d45472a63'), eleccion=UUID('00000000-0000-0000-0000-000000000001'...0c30e22ff1da0', evidencia='9aec722aa86980d32eb5b580080da80b105b02211e3d60297ed8bd3a23325fc7', estado='PUBLICADA'), ...})
+E        +    where {PublicacionMesa(id=UUID('ee4b536f-992e-4337-ab0e-940d45472a63'), eleccion=UUID('00000000-0000-0000-0000-000000000001'...0c30e22ff1da0', evidencia='9aec722aa86980d32eb5b580080da80b105b02211e3d60297ed8bd3a23325fc7', estado='PUBLICADA'), ...} = set([PublicacionMesa(id=UUID('cd922133-e981-4698-8dbb-2ac2e0779eb7'), eleccion=UUID('00000000-0000-0000-0000-000000000001'...0c30e22ff1da0', evidencia='9aec722aa86980d32eb5b580080da80b105b02211e3d60297ed8bd3a23325fc7', estado='PUBLICADA'), ...])
+
+tests/test_resultados_mesa.py:63: AssertionError
+______________________________ test_s7_conflicto _______________________________
+
+    def test_s7_conflicto():
+        f, s = fixture()
+        p = publicar(s)
+        nuevas = (replace(FILAS[0], mesa='mesa-a02'),) + FILAS[1:]
+        nueva_fuente, nuevo = fixture(filas=nuevas, testigo=evidencia(E, f.mesas, nuevas))
+        s.fuente, s.autorizar = nueva_fuente, nuevo.autorizar
+>       with pytest.raises(ErrorMesa, match='CONFLICTO_PUBLICACION'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ErrorMesa
+
+tests/test_resultados_mesa.py:101: Failed
+=========================== short test summary info ============================
+FAILED tests/test_resultados_mesa.py::test_s3_s7_alias_repeticion_concurrente
+FAILED tests/test_resultados_mesa.py::test_s7_conflicto - Failed: DID NOT RAI...
+2 failed, 18 deselected in 0.04s
+T4_S3S7_RED_EXIT=1

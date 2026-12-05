@@ -129,3 +129,37 @@ Implementa solo ${input:tarea}. Ejecuta primero la prueba roja relevante y luego
   (`No module named 'src.votacion.resultados_mesa'`, tarea T4 pendiente; no regresión);
   exit 1. Log `docs/lab12/evidencias/t3-verificar.log`.
 - **Commit:** `E3: agregados sintéticos verificables por mesa`.
+
+### T4 — Publicación con autorización y acta (modificación temporal T4)
+
+- **Prompt exacto aplicado:** `.github/prompts/implementar-tarea.prompt.md` con
+  `hu=hu-l12-resultados-mesa`, `tarea=T4`.
+- **Respuesta del asistente (resumen):** crear `src/votacion/resultados_mesa.py`
+  a partir del bloque final, **exclusivamente** con la modificación temporal T4:
+  en `publicar`, eliminar el bloque desde `anterior = self._publicaciones.get((e, m))`
+  hasta `return anterior` inclusive; así cada publicación válida reemplaza la anterior.
+  `PublicacionMesa` inmutable; `ServicioMesas` con `RLock`, snapshot defensivo
+  (`MappingProxyType`); validación de sintaxis primero (`ENTRADA_INVALIDA`), luego
+  fuente/estado/acta (`FUENTE_NO_DISPONIBLE`, `ELECCION_NO_ENCONTRADA`,
+  `RESULTADOS_NO_PUBLICADOS`, `ACTA_NO_DISPONIBLE`, `DATOS_INCONSISTENTES`), luego
+  autorización inyectada denegación-por-defecto ligada a elección/mesa/huella/testigo
+  (`APROBACION_REQUERIDA`), `resolver` (`MESA_NO_ENCONTRADA`), proyección;
+  `consultar` exige `PUBLICADA`+acta+procedencia y publicación propia revalidada
+  (`MESA_NO_PUBLICADA`, `DATOS_INCONSISTENTES`); ningún error devuelve conteos ni muta.
+- **Decisión del equipo:** pendiente. Incremento **únicamente local y sintético, nunca
+  desplegado**; la modificación T4 es temporal y se restaura en T5.
+- **Motivo:** TDD; comprobar publicación/consulta/seguridad antes de atomicidad;
+  no aceptar autorización del solicitante; conservar autorización exigida también en repetición.
+- **Comandos/salidas reales:**
+  - `python -m pytest -q tests/test_resultados_mesa.py -k 'not s3_s7 and not s7_conflicto'`
+    → **18 passed, 2 deselected**, exit 0 (S1,S2,S4,S5,S6,S8,S9,S10 verdes).
+    Log `docs/lab12/evidencias/t4-verde.log`.
+  - Rojo T5 pendiente registrado:
+    `python -m pytest -q tests/test_resultados_mesa.py -k 's3_s7 or s7_conflicto'`
+    → **2 failed**, exit 1: `test_s3_s7_alias_repeticion_concurrente`
+    (`len(set(resultados))==1` → 8 distintos; ids regenerados) y `test_s7_conflicto`
+    (`CONFLICTO_PUBLICACION` no lanzado; se sobrescribe). Log `docs/lab12/evidencias/t4-rojo-s3-s7.log`.
+- **Siete compuertas (`python calidad/verificar.py --salida docs/lab12/evidencias/t4.json`):**
+  cobertura APROBADA; **pytest FALLIDA** (S3/S7 rojas por modificación temporal T4);
+  dependencias/Ruff/Bandit/Radon/secretos APROBADA; exit 1. Log `docs/lab12/evidencias/t4-verificar.log`.
+- **Commit:** `E3: publicacion de mesas con autorizacion y acta`.

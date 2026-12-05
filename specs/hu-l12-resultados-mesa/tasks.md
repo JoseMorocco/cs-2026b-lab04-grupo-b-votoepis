@@ -71,3 +71,10 @@ de equipo declarada). Revisión humana ante integración pendiente. Sin push/mer
   sumas/partición reconciliada; testigo independiente; mesa vacía registrada;
   `resultados_mesa.py` no copiado; siete compuertas ejecutadas (`t3.json`; pytest/
   cobertura FALLIDA solo por T4 pendiente). Commit `E3: agregados sintéticos verificables por mesa`.
+- **T4 — verde (con modificación temporal T4):** `src/votacion/resultados_mesa.py`
+  (sin bloque `anterior … return anterior` en `publicar`, solo local/sintético);
+  `python -m pytest -q tests/test_resultados_mesa.py -k 'not s3_s7 and not s7_conflicto'`
+  → 18 passed, 2 deselected; S1/S2/S4/S5/S6/S8/S9/S10 verdes; **rojo T5 registrado**
+  `-k 's3_s7 or s7_conflicto'` → 2 failed (S3/S7); siete compuertas (`t4.json`;
+  pytest FALLIDA por S3/S7; cobertura y resto APROBADA). Commit
+  `E3: publicacion de mesas con autorizacion y acta`.

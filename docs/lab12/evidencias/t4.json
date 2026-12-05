@@ -1,0 +1,98 @@
+{
+  "objetivo": "src/votacion (todos los .py, incluidos antes/)",
+  "pruebas": [
+    "tests",
+    "prompts"
+  ],
+  "python": "3.12.16",
+  "versiones": {
+    "pytest": "9.1.1",
+    "pytest-cov": "7.0.0",
+    "ruff": "0.14.10",
+    "bandit": "1.9.2",
+    "radon": "6.0.1"
+  },
+  "compuertas": {
+    "dependencias": {
+      "aprobada": true,
+      "imports": {
+        "src.votacion.dominio": "interno",
+        "abc": "stdlib",
+        "dataclasses": "stdlib",
+        "datetime": "stdlib",
+        "enum": "stdlib",
+        "uuid": "stdlib",
+        "src.votacion.estados": "interno",
+        "json": "stdlib",
+        "collections": "stdlib",
+        "hashlib": "stdlib",
+        "src.votacion.mesas": "interno",
+        "re": "stdlib",
+        "threading": "stdlib",
+        "types": "stdlib",
+        "prompts.criterios.aserciones": "interno",
+        "prompts.criterios.renderizar_iteraciones": "interno",
+        "prompts.criterios.renderizar_prompt": "interno",
+        "pathlib": "stdlib",
+        "jsonschema": "jsonschema==4.25.1",
+        "src.votacion.decoradores": "interno",
+        "src.votacion.elegibilidad": "interno",
+        "src.votacion.eventos": "interno"
+      },
+      "errores": []
+    },
+    "pytest": {
+      "aprobada": false,
+      "codigo": 1,
+      "comando": "python -m pytest -q tests prompts --tb=short --cov=src/votacion --cov-report=term --cov-report=json:<TEMP>/coverage.json --cov-fail-under=0",
+      "salida": "........................................................................ [ 46%]\n.................................F............F......................... [ 93%]\n..........                                                               [100%]\n=================================== FAILURES ===================================\n___________________ test_s3_s7_alias_repeticion_concurrente ____________________\ntests/test_resultados_mesa.py:63: in test_s3_s7_alias_repeticion_concurrente\n    assert len(set(resultados)) == 1\nE   AssertionError: assert 8 == 1\nE    +  where 8 = len({PublicacionMesa(id=UUID('0eb6e35e-4375-444d-966e-fd4be0d1c5b5'), eleccion=UUID('00000000-0000-0000-0000-000000000001'...0c30e22ff1da0', evidencia='9aec722aa86980d32eb5b580080da80b105b02211e3d60297ed8bd3a23325fc7', estado='PUBLICADA'), ...})\nE    +    where {PublicacionMesa(id=UUID('0eb6e35e-4375-444d-966e-fd4be0d1c5b5'), eleccion=UUID('00000000-0000-0000-0000-000000000001'...0c30e22ff1da0', evidencia='9aec722aa86980d32eb5b580080da80b105b02211e3d60297ed8bd3a23325fc7', estado='PUBLICADA'), ...} = set([PublicacionMesa(id=UUID('189ccd3f-edea-47d4-bd01-b46e5aee595f'), eleccion=UUID('00000000-0000-0000-0000-000000000001'...0c30e22ff1da0', evidencia='9aec722aa86980d32eb5b580080da80b105b02211e3d60297ed8bd3a23325fc7', estado='PUBLICADA'), ...])\n______________________________ test_s7_conflicto _______________________________\ntests/test_resultados_mesa.py:101: in test_s7_conflicto\n    with pytest.raises(ErrorMesa, match='CONFLICTO_PUBLICACION'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE ErrorMesa\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                  Stmts   Miss   Cover   Missing\n--------------------------------------------------------------------\nsrc/votacion/__init__.py                  0      0 100.00%\nsrc/votacion/antes/__init__.py            0      0 100.00%\nsrc/votacion/antes/servicio.py           52      0 100.00%\nsrc/votacion/decoradores.py              15      2  86.67%   8, 19\nsrc/votacion/dominio.py                  82      8  90.24%   22, 38, 69, 78, 89, 93, 97, 137\nsrc/votacion/elegibilidad.py             24      0 100.00%\nsrc/votacion/estados.py                  37      5  86.49%   12, 18, 23, 47, 58\nsrc/votacion/eventos.py                  21      0 100.00%\nsrc/votacion/externos.py                 49      2  95.92%   26, 65\nsrc/votacion/fuentes_mesa.py             75      6  92.00%   45, 58, 66-67, 69, 87\nsrc/votacion/generador_criterios.py      19      0 100.00%\nsrc/votacion/ia.py                       49      1  97.96%   67\nsrc/votacion/mesas.py                    27      1  96.30%   31\nsrc/votacion/resultados_mesa.py          59      2  96.61%   46, 73\nsrc/votacion/servicio.py                 48      2  95.83%   82-86\n--------------------------------------------------------------------\nTOTAL                                   557     29  94.79%\nCoverage JSON written to file <RUTA_LOCAL>/votoepis-calidad-89grvyxc/coverage.json\n=========================== short test summary info ============================\nFAILED tests/test_resultados_mesa.py::test_s3_s7_alias_repeticion_concurrente\nFAILED tests/test_resultados_mesa.py::test_s7_conflicto - Failed: DID NOT RAI...\n2 failed, 152 passed in 2.60s"
+    },
+    "cobertura": {
+      "aprobada": true,
+      "porcentaje": 94.7935368043088,
+      "umbral": 85,
+      "archivos": [
+        "src/votacion/__init__.py",
+        "src/votacion/antes/__init__.py",
+        "src/votacion/antes/servicio.py",
+        "src/votacion/decoradores.py",
+        "src/votacion/dominio.py",
+        "src/votacion/elegibilidad.py",
+        "src/votacion/estados.py",
+        "src/votacion/eventos.py",
+        "src/votacion/externos.py",
+        "src/votacion/fuentes_mesa.py",
+        "src/votacion/generador_criterios.py",
+        "src/votacion/ia.py",
+        "src/votacion/mesas.py",
+        "src/votacion/resultados_mesa.py",
+        "src/votacion/servicio.py"
+      ]
+    },
+    "ruff": {
+      "aprobada": true,
+      "codigo": 0,
+      "hallazgos": [],
+      "error": ""
+    },
+    "bandit": {
+      "aprobada": true,
+      "codigo": 0,
+      "hallazgos": [],
+      "errores": [],
+      "diagnostico": "[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None"
+    },
+    "radon": {
+      "aprobada": true,
+      "maximo": 10,
+      "limite": 10,
+      "funciones": 104,
+      "excesos": []
+    },
+    "secretos": {
+      "aprobada": true,
+      "hallazgos_sin_valores": [],
+      "limite": "Heurística de patrones; no acredita ausencia absoluta de secretos."
+    }
+  }
+}
