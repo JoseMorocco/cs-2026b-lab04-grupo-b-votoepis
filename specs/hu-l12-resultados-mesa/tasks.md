@@ -84,3 +84,8 @@ de equipo declarada). Revisión humana ante integración pendiente. Sin push/mer
   idempotencia con alias, ID conservado, conflicto sin sobrescritura, atomicidad bajo
   `RLock`, sin duplicados concurrentes; sin persistencia prometida. Commit
   `E3: publicacion atomica sin duplicados`.
+- **T6 — verde:** específico 38 passed; general `python -m pytest -q` → **254 passed**;
+  siete compuertas **7/7 APROBADA** (`t6.json`); cobertura 94.84%; Radon máx 10;
+  privacidad e integración revisadas; S1–S10 verdes; regresiones intactas; ninguna prueba
+  debilitada; sin refactorización adicional; sesión `docs/lab12/sesion-ia.md`; README E3;
+  revisión humana ante integración pendiente. Commit `E3: evidencia TDD y regresion por mesa`.

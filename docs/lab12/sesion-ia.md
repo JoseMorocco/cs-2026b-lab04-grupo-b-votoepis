@@ -190,3 +190,41 @@ Implementa solo ${input:tarea}. Ejecuta primero la prueba roja relevante y luego
 - **Siete compuertas (`python calidad/verificar.py --salida docs/lab12/evidencias/t5.json`):**
   **7/7 APROBADA, Resumen: APROBADO**, exit 0. Log `docs/lab12/evidencias/t5-verificar.log`.
 - **Commit:** `E3: publicacion atomica sin duplicados`.
+
+### T6 — Integración, privacidad, regresión y evidencias
+
+- **Prompt exacto aplicado:** `.github/prompts/implementar-tarea.prompt.md` con
+  `hu=hu-l12-resultados-mesa`, `tarea=T6`.
+- **Respuesta del asistente (resumen):** ejecutar suite específica, general y siete
+  compuertas; revisión de privacidad/integración/diff; completar sesión; nota breve E3
+  en README (no E8); estados reales en tasks.md; incluir evidencias; **sin séptimo commit**;
+  **sin refactorización adicional** (no hay mejora concreta justificada; se conserva verde).
+- **Revisión de privacidad e integración (verificada, no inventada):**
+  `PublicacionMesa` no contiene `filas`, `estudiantes`, identidades ni votos individuales
+  (S1); sin totales antes de PUBLICADA ni sin acta válida (S4,S9); sin divulgación en
+  errores; conteos por candidato UUID ordenados, enteros estrictos; mesa registrada sin
+  votos → total 0 vs ausencia `MESA_NO_ENCONTRADA`/`MESA_NO_PUBLICADA`/`DATOS_INCONSISTENTES`;
+  autorización inyectada ligada a elección+mesa+huella+testigo, denegación por defecto,
+  sin aceptar aprobación del solicitante (S8); P6 conteos pequeños pendiente; procedencia
+  real/canal confiable pendiente; no se afirma TOCTOU resuelto en producción ni persistencia.
+- **Integridad de pruebas:** pruebas obligatorias copiadas verbatim; ninguna prueba
+  preexistente modificada/eliminada/omitida/xfail; sin bajar umbrales; sin nuevas
+  dependencias; sin cambios en emisión de votos, estados, actas, MCP, `antes/`, `fitness`,
+  grabaciones, huellas ni trazas; no se toca `q`. `git diff` revisado.
+- **Decisión del equipo:** pendiente (revisión humana ante integración; P1–P6 sin
+  aprobación declarada; PR remoto/CI remota no existen por no hacer push).
+- **Motivo:** cerrar E3 con evidencia real reproducible; límites explícitos.
+- **Comandos/salidas reales:**
+  - `python -m pytest -q tests/test_mesas.py tests/test_fuentes_mesa.py tests/test_resultados_mesa.py`
+    → **38 passed**, exit 0. Log `docs/lab12/evidencias/t6-especifico.log`.
+  - `python -m pytest -q` → **254 passed in 30.70s**, exit 0 (base 216 + 38 nuevas;
+    ninguna preexistente rota). Log `docs/lab12/evidencias/t6-general.log`.
+  - `python calidad/verificar.py --salida docs/lab12/evidencias/t6.json` → **7/7 APROBADA**,
+    exit 0. Log `docs/lab12/evidencias/t6-verificar.log`.
+- **Métricas reales:** cobertura sentencias **94.84%** (≥85); Radon máximo **10** (≤B);
+  Ruff 0; Bandit 0; secretos 0; dependencias sin cambios; Python 3.12.16.
+- **Riesgos restantes:** memoria no durable; concurrencia solo por `RLock` en una
+  instancia; fuente mutable solo simula corrupción; no TOCTOU en producción; canal
+  confiable/instantánea coherente/persistencia futuros; P6 conteos pequeños; sin
+  prueba en Python 3.13; sin CI remota verificada.
+- **Commit:** `E3: evidencia TDD y regresion por mesa`. Conteo BASE..HEAD = 6 (verificado).
