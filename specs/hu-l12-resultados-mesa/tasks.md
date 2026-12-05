@@ -45,3 +45,19 @@ Los escenarios de tareas posteriores pueden seguir rojos; T6 exige todos verdes.
 No se exige ocultar fallos iniciales de Ruff/Radon ni se habilita un merge con
 compuertas fallidas por esta planificación. El equipo resolverá su tratamiento
 en el ejercicio autorizado correspondiente, sin alterar E1 durante E2.
+
+## Estados reales (E3, rama `feature/lab12-e3-e5`, BASE `d0a22f2cb200068d250cbe011217d9de256f85ab`)
+
+Requisitos sin alterar; se registra solo el estado verificado real. P1–P6 siguen
+pendientes de validación del equipo (operador confirmó hipótesis local; sin aprobación
+de equipo declarada). Revisión humana ante integración pendiente. Sin push/merge/PR.
+
+- **Línea base:** `python -m pytest -q` → 216 passed; siete compuertas 7/7 APROBADA
+  (`docs/lab12/evidencias/base.json`, `base-pytest.log`, `base-verificar.log`).
+- **T1 — rojo verificado:** pruebas escritas antes del código; 3 errores de colección
+  por módulos ausentes (`src.votacion.mesas`, `src.votacion.fuentes_mesa`,
+  `src.votacion.resultados_mesa`), no por fixture mal formada ni dependencia faltante.
+  `docs/lab12/evidencias/t1-rojo.log`; siete compuertas ejecutadas con `t1.json`
+  (pytest/cobertura FALLIDA por rojo T1; resto APROBADA). Prompt reutilizable
+  `.github/prompts/implementar-tarea.prompt.md`. Sesión `docs/lab12/sesion-ia.md`.
+  Commit `E3: contratos rojos de resultados por mesa`.
