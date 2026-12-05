@@ -1,0 +1,25 @@
+name: Calidad Lab 12 E1
+'on':
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compuertas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias fijadas
+        run: python -m pip install -r calidad/requirements.txt
+      - name: Ejecutar las siete compuertas
+        run: python calidad/verificar.py --salida calidad-resultados.json
+      - name: Conservar diagnóstico incluso con fallos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: calidad-e1
+          path: calidad-resultados.json
+          if-no-files-found: warn

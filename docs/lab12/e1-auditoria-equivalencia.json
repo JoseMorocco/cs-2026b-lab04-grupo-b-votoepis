@@ -1,0 +1,16 @@
+{
+  "combinaciones": 1260,
+  "diferencias": 0,
+  "comparacion": [
+    "retorno",
+    "tipo y mensaje de excepcion",
+    "orden de accesos y llamadas",
+    "eventos de seguridad",
+    "votos",
+    "participaciones",
+    "correo"
+  ],
+  "limite": "Comparación finita de entradas sintéticas, no prueba formal universal.",
+  "original_sha256": "28132e65a13c0994e8a2559e91b85471d2a6ae82b22888829b361c2ab0ed4301",
+  "propuesta_sha256": "20803dcf3157ca255692fa0c28c17a01d375e4f5b7e85fd8935cf98e6399987c"
+}

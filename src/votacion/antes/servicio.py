@@ -29,35 +29,9 @@ class ServicioVotacion:
         if candidato_id not in [c.id for c in eleccion.candidatos]:
             return False
 
-        habilitado = False
-
-        if fuente == "LOCAL":
-            for intento in range(3):
-                try:
-                    habilitado = self.padron_local.esta_habilitado(
-                        estudiante_id, eleccion_id
-                    )
-                    break
-                except TimeoutError:
-                    if intento == 2:
-                        return False
-
-        elif fuente == "ACADEMICO":
-            for intento in range(3):
-                try:
-                    respuesta = self.sistema_academico.consultar_condicion(
-                        estudiante.codigo, eleccion_id
-                    )
-                    habilitado = respuesta["situacion"] == "HABILITADO"
-                    break
-                except TimeoutError:
-                    if intento == 2:
-                        return False
-
-        else:
-            raise ValueError(
-                f"Fuente de habilitación no soportada: {fuente}"
-            )
+        habilitado = self._consultar_habilitacion(
+            estudiante, estudiante_id, eleccion_id, fuente
+        )
 
         if not habilitado:
             return False
@@ -92,3 +66,29 @@ class ServicioVotacion:
             )
 
         return True
+
+    def _consultar_habilitacion(self, estudiante, estudiante_id, eleccion_id, fuente):
+        if fuente == "LOCAL":
+            return self._habilitacion_local(estudiante_id, eleccion_id)
+        if fuente == "ACADEMICO":
+            return self._habilitacion_academica(estudiante, eleccion_id)
+        raise ValueError(f"Fuente de habilitación no soportada: {fuente}")
+
+    def _habilitacion_local(self, estudiante_id, eleccion_id):
+        for intento in range(3):
+            try:
+                return self.padron_local.esta_habilitado(estudiante_id, eleccion_id)
+            except TimeoutError:
+                if intento == 2:
+                    return False
+
+    def _habilitacion_academica(self, estudiante, eleccion_id):
+        for intento in range(3):
+            try:
+                respuesta = self.sistema_academico.consultar_condicion(
+                    estudiante.codigo, eleccion_id
+                )
+                return respuesta["situacion"] == "HABILITADO"
+            except TimeoutError:
+                if intento == 2:
+                    return False

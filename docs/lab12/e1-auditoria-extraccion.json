@@ -1,0 +1,13 @@
+{
+  "firma_publica_igual": true,
+  "constructor_igual": true,
+  "validaciones_previas_ast_iguales": true,
+  "auditoria_duplicados_guardado_correo_ast_iguales": true,
+  "metodos_extraidos": [
+    "_consultar_habilitacion",
+    "_habilitacion_academica",
+    "_habilitacion_local"
+  ],
+  "sha256_test_propuesta": "d9a1f9fb5c5c0521e374a8b8a96f2c6553f8cc41b56fc20da9aac7fc80da6295",
+  "sha256_fixture": "28132e65a13c0994e8a2559e91b85471d2a6ae82b22888829b361c2ab0ed4301"
+}

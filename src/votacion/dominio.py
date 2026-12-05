@@ -1,8 +1,9 @@
-from dataclasses import dataclass, field
-from enum import Enum
-from datetime import datetime
-from uuid import UUID, uuid4
 from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from datetime import datetime
+from enum import Enum
+from uuid import UUID
+
 
 class EstadoEleccion(Enum):
     CONFIGURADA = "CONFIGURADA"

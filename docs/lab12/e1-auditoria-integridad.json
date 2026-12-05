@@ -1,0 +1,24 @@
+{
+  "fixture_en_rama": false,
+  "original_sha256": "28132e65a13c0994e8a2559e91b85471d2a6ae82b22888829b361c2ab0ed4301",
+  "fixture_previa_sha256": "28132e65a13c0994e8a2559e91b85471d2a6ae82b22888829b361c2ab0ed4301",
+  "original_bytes": 2999,
+  "fixture_previa_bytes": 2999,
+  "original_crlf": 94,
+  "fixture_previa_crlf": 94,
+  "texto_igual_normalizando_crlf": true,
+  "primera_diferencia_offset": null,
+  "fixture_corregida_sha256": "28132e65a13c0994e8a2559e91b85471d2a6ae82b22888829b361c2ab0ed4301",
+  "igualdad_byte_a_byte_final": true,
+  "cc_fixture": [
+    {
+      "metodo": "__init__",
+      "cc": 1
+    },
+    {
+      "metodo": "emitir_voto",
+      "cc": 18
+    }
+  ],
+  "codificacion": "Mojibake corregido solo en docstring de la propuesta; AST funcional idéntico. Test de rama ya correcto."
+}
