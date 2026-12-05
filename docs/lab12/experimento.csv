@@ -1,0 +1,7 @@
+tarea,integrante,modo,herramienta,minutos,iteraciones_con_ia,compuertas_aprobadas_primer_intento,defectos_en_revision,comprende_todo_el_codigo,origen_datos
+T-A,Morocco Saico Jose Manuel,con_ia,Copilot (modo agente),38,4,6/8,2,si,simulado_ia
+T-A,Luque Guevara Fernando Gerson,sin_ia,-,41,0,7/8,1,si,simulado_humano
+T-A,Hilacondo Begazo Emanuel David,con_ia,Gemini CLI,35,3,7/8,1,si,simulado_ia
+T-B,Morocco Saico Jose Manuel,sin_ia,-,34,0,7/8,1,si,simulado_humano
+T-B,Luque Guevara Fernando Gerson,con_ia,Claude Code,46,5,6/8,2,parcial,simulado_ia
+T-B,Hilacondo Begazo Emanuel David,sin_ia,-,36,0,8/8,0,si,simulado_humano
