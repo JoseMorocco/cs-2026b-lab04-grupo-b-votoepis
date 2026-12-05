@@ -1,0 +1,61 @@
+[
+  {
+    "nombre": "ejecucion-e2",
+    "argumentos_python": [
+      "-m",
+      "evaluacion.evals.evaluar"
+    ],
+    "codigo_salida": 0
+  },
+  {
+    "nombre": "pytest-evaluador",
+    "argumentos_python": [
+      "-m",
+      "pytest",
+      "-q",
+      "evaluacion/pruebas",
+      "--tb=short"
+    ],
+    "codigo_salida": 0
+  },
+  {
+    "nombre": "calidad-existente",
+    "argumentos_python": [
+      "calidad/verificar.py",
+      "--salida",
+      "evaluacion/reportes/calidad-existente.json"
+    ],
+    "codigo_salida": 0
+  },
+  {
+    "nombre": "ruff",
+    "argumentos_python": [
+      "-m",
+      "ruff",
+      "check",
+      "evaluacion"
+    ],
+    "codigo_salida": 0
+  },
+  {
+    "nombre": "radon",
+    "argumentos_python": [
+      "-m",
+      "radon",
+      "cc",
+      "evaluacion",
+      "-s"
+    ],
+    "codigo_salida": 0
+  },
+  {
+    "nombre": "pytest-general",
+    "argumentos_python": [
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short"
+    ],
+    "codigo_salida": 1
+  }
+]

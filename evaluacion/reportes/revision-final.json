@@ -1,0 +1,32 @@
+{
+  "rama": "lab13-e1-e2",
+  "archivos_versionados_previos_sin_modificaciones": true,
+  "indice_vacio": true,
+  "fuentes_de_ejecucion_sha256_coinciden": true,
+  "formato_sintaxis_enlaces_y_patrones_privados_revisados": true,
+  "q_y_diagnosticos_previos_no_leidos": true,
+  "archivos_nuevos": [
+    "evaluacion/amenazas.md",
+    "evaluacion/e2-evidencias.md",
+    "evaluacion/evals/casos.jsonl",
+    "evaluacion/evals/evaluar.py",
+    "evaluacion/guiones.json",
+    "evaluacion/pruebas/test_evaluador.py",
+    "evaluacion/README.md",
+    "evaluacion/reportes/calidad-existente.json",
+    "evaluacion/reportes/calidad-existente.txt",
+    "evaluacion/reportes/comandos.json",
+    "evaluacion/reportes/diagnostico-base-head.txt",
+    "evaluacion/reportes/diagnostico-lab11.txt",
+    "evaluacion/reportes/diagnostico-permiso.json",
+    "evaluacion/reportes/e2-linea-base.json",
+    "evaluacion/reportes/ejecucion-e2.txt",
+    "evaluacion/reportes/pytest-evaluador.txt",
+    "evaluacion/reportes/pytest-general-inicial.txt",
+    "evaluacion/reportes/pytest-general.txt",
+    "evaluacion/reportes/radon.txt",
+    "evaluacion/reportes/ruff.txt",
+    "evaluacion/servidor.py",
+    "evaluacion/sistema.py"
+  ]
+}

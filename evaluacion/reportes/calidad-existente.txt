@@ -1,0 +1,11 @@
+Comando: python calidad/verificar.py --salida evaluacion/reportes/calidad-existente.json
+Código de salida: 0
+dependencias: APROBADA
+ramas: APROBADA
+pytest: APROBADA
+cobertura: APROBADA
+ruff: APROBADA
+bandit: APROBADA
+radon: APROBADA
+secretos: APROBADA
+Resumen: APROBADO
