@@ -1,0 +1,21 @@
+Commit base: 4df5af493cac25afbe279d0cb98f5d28af361924
+Código: 1
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- <RUTA_LOCAL>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <BASE_HEAD>
+configfile: pyproject.toml
+plugins: anyio-4.15.1, locust-2.47.0, platformdirs-4.13.5, cov-7.0.0
+collecting ... collected 1 item
+
+agentes/mcp/pruebas/test_agente_mcp.py::test_agente_mcp_corrige_error_y_registra_con_permiso_humano FAILED [100%]
+
+================================== FAILURES ===================================
+_________ test_agente_mcp_corrige_error_y_registra_con_permiso_humano _________
+agentes\mcp\pruebas\test_agente_mcp.py:169: in test_agente_mcp_corrige_error_y_registra_con_permiso_humano
+    archivo, = list(observaciones.iterdir())
+    ^^^^^^^^
+E   ValueError: not enough values to unpack (expected 1, got 0)
+=========================== short test summary info ===========================
+FAILED agentes/mcp/pruebas/test_agente_mcp.py::test_agente_mcp_corrige_error_y_registra_con_permiso_humano - ValueError: not enough values to unpack (expected 1, got 0)
+============================== 1 failed in 7.49s ==============================

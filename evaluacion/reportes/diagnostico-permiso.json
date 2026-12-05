@@ -1,0 +1,17 @@
+{
+  "ttl_prueba_segundos": 2,
+  "eventos_sin_nonce_ni_huella": [
+    {
+      "ts": "2026-12-05T20:17:10.764496+00:00",
+      "decision": "APROBADO",
+      "origen": "consola_operador"
+    },
+    {
+      "ts": "2026-12-05T20:17:13.886052+00:00",
+      "decision": "EXPIRADO",
+      "origen": "servidor"
+    }
+  ],
+  "causa": "permiso emitido antes del arranque/discovery vence antes de la escritura; no alterado por Lab 13",
+  "base_head": "4df5af493cac25afbe279d0cb98f5d28af361924"
+}

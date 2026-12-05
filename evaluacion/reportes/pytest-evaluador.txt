@@ -1,0 +1,4 @@
+Comando: python -m pytest -q evaluacion/pruebas --tb=short
+Código de salida: 0
+..................                                                       [100%]
+18 passed in 9.51s

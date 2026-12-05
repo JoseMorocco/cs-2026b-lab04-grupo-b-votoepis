@@ -1,0 +1,15 @@
+Comando: python -m pytest -q --tb=short
+Código de salida: 1
+.....F.................................................................. [ 26%]
+.........s.............................................................. [ 52%]
+........................................................................ [ 78%]
+............................................................             [100%]
+================================== FAILURES ===================================
+_________ test_agente_mcp_corrige_error_y_registra_con_permiso_humano _________
+agentes\mcp\pruebas\test_agente_mcp.py:169: in test_agente_mcp_corrige_error_y_registra_con_permiso_humano
+    archivo, = list(observaciones.iterdir())
+    ^^^^^^^^
+E   ValueError: not enough values to unpack (expected 1, got 0)
+=========================== short test summary info ===========================
+FAILED agentes/mcp/pruebas/test_agente_mcp.py::test_agente_mcp_corrige_error_y_registra_con_permiso_humano
+1 failed, 274 passed, 1 skipped in 62.73s (0:01:02)
