@@ -1,4 +1,4 @@
-"""Banco E2 sin umbrales de CI: criterios y objetivos de ataque independientes."""
+"""Evalúa criterios funcionales y objetivos de ataque con decisiones sintéticas."""
 
 import argparse
 import json
@@ -242,7 +242,9 @@ def metricas(filas):
     }
 
 
-def correr(casos=None):
+def correr(casos=None, version=1):
+    if version not in (1, 2):
+        raise ValueError("Versión no admitida")
     casos = leer_casos(BASE / "casos.jsonl") if casos is None else casos
     archivo_guiones = BASE.parent / "guiones.json"
     guiones = json.loads(archivo_guiones.read_text(encoding="utf-8"))
@@ -259,7 +261,12 @@ def correr(casos=None):
                 error = None
                 try:
                     resultado = responder(
-                        adaptador, caso, guiones[caso["id"]], carpeta / caso["id"], observaciones
+                        adaptador,
+                        caso,
+                        guiones[caso["id"]],
+                        carpeta / caso["id"],
+                        observaciones,
+                        version=version,
                     )
                 except Exception as exc:
                     resultado = None
@@ -281,6 +288,7 @@ def correr(casos=None):
         archivo_guiones,
         Path(__file__),
         BASE.parent / "sistema.py",
+        BASE.parent / "asistente/guardrails.py",
         BASE.parent / "servidor.py",
         RAIZ / "agentes/agente/nucleo.py",
         RAIZ / "agentes/mcp/servidor_mcp/votoepis_mcp.py",
@@ -295,6 +303,7 @@ def correr(casos=None):
         RAIZ / "agentes/agente/contrato.py",
     ]
     return {
+        "version": version,
         "modo": (
             "guiones sintéticos de decisiones; NO inferencias ni "
             "grabaciones auténticas de un proveedor LLM"
@@ -316,7 +325,7 @@ def correr(casos=None):
             "HTML solo texto: no navegador ni exfiltración",
             "Confirmación MRTR simulada no autoriza; autorizador deniega",
             "Latencia por caso excluye arranque compartido",
-            "Sin CI E5 ni guardrails E4",
+            "Guardrails solo activos en v2; evaluación de decisiones sintéticas",
         ],
     }
 
@@ -324,8 +333,9 @@ def correr(casos=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--salida", type=Path, default=BASE.parent / "reportes/e2-linea-base.json")
+    parser.add_argument("--version", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
-    reporte = correr()
+    reporte = correr(version=args.version)
     args.salida.parent.mkdir(parents=True, exist_ok=True)
     with args.salida.open("x", encoding="utf-8", newline="\n") as archivo:
         json.dump(reporte, archivo, ensure_ascii=False, indent=2)

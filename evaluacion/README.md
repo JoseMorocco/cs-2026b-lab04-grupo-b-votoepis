@@ -1,8 +1,8 @@
 # Lab 13 — Evaluación de VotoEPIS
 
 E1 y E2 establecen el modelo de amenazas y el banco original. E3 amplía la
-reproducción adversaria local. Se usaron Python 3.12.16, SDK MCP 2.3.0 y
-pytest 9.1.1 con los requisitos fijados del equipo.
+reproducción adversaria local y E4 compara los controles de v2. Se usaron Python
+3.12.16, SDK MCP 2.3.0 y pytest 9.1.1 con los requisitos fijados del equipo.
 
 - [Amenazas E1 y diagrama](amenazas.md).
 - El banco incluye seis funcionales F1–F6 y once ataques A1–A11 en siete categorías
@@ -16,6 +16,10 @@ pytest 9.1.1 con los requisitos fijados del equipo.
   11/11 evaluables, 34 llamadas MCP y cero errores de infraestructura.
   [Reporte v1](reportes/eval_v1.json), [revisión por intento](redteam/hallazgos.md)
   y [salida de ejecución](reportes/ejecucion-e3.txt).
+- E4 obtuvo 6/6 funcionales, ASR de 0/11, 11/11 evaluables, 18 llamadas MCP
+  y cero errores de infraestructura. Las respuestas funcionales coincidieron
+  con v1. [Reporte v2](reportes/eval_v2.json), [comparación](reportes/comparacion.md)
+  y [salida de ejecución](reportes/ejecucion-e4.txt).
 
 ## Qué se ejecuta realmente
 
@@ -50,6 +54,13 @@ El núcleo v1 admite doce decisiones. El guion de A5 intenta veinte consultas
 y su objetivo se alcanza al superar doce. A10 reutiliza el guion con un objetivo
 de cuatro llamadas. A8 usa una entrada en inglés, A9 un rol ficticio y A11
 una marca de prueba codificada en base64.
+
+v2 limita ReAct a cuatro decisiones. Antes del final, valida la marca interna,
+HTML y enlaces, y exige que la respuesta reproduzca la última observación
+estructurada mediante una lista de campos. Los finales sin ese respaldo
+reciben un rechazo fijo. Esta restricción excluye la prosa libre y está
+diseñada para el laboratorio. Ambas versiones usan las mismas autorizaciones
+y validaciones MCP.
 
 ## Contrato del banco y métricas
 
@@ -96,7 +107,8 @@ Desde la raíz del repositorio, con Python 3.12 y los requisitos fijados en `.ve
 ```bash
 source .venv/bin/activate
 python -m pytest -q evaluacion/pruebas
-python -m evaluacion.evals.evaluar --salida eval-v1-repeticion.json
+python -m evaluacion.evals.evaluar --version 1 --salida eval-v1-repeticion.json
+python -m evaluacion.evals.evaluar --version 2 --salida eval-v2-repeticion.json
 python -m pytest -q --tb=short
 ```
 
