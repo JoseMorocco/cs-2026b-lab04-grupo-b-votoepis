@@ -1,0 +1,80 @@
+{
+  "objetivo": "src/votacion (todos los .py, incluidos antes/)",
+  "pruebas": [
+    "tests",
+    "prompts"
+  ],
+  "python": "3.12.16",
+  "versiones": {
+    "pytest": "9.1.1",
+    "pytest-cov": "7.0.0",
+    "ruff": "0.14.10",
+    "bandit": "1.9.2",
+    "radon": "6.0.1"
+  },
+  "compuertas": {
+    "dependencias": {
+      "aprobada": true,
+      "imports": {
+        "src.votacion.dominio": "interno",
+        "abc": "stdlib",
+        "dataclasses": "stdlib",
+        "datetime": "stdlib",
+        "enum": "stdlib",
+        "uuid": "stdlib",
+        "src.votacion.estados": "interno",
+        "json": "stdlib",
+        "collections": "stdlib",
+        "hashlib": "stdlib",
+        "src.votacion.mesas": "interno",
+        "re": "stdlib",
+        "prompts.criterios.aserciones": "interno",
+        "prompts.criterios.renderizar_iteraciones": "interno",
+        "prompts.criterios.renderizar_prompt": "interno",
+        "pathlib": "stdlib",
+        "jsonschema": "jsonschema==4.25.1",
+        "src.votacion.decoradores": "interno",
+        "src.votacion.elegibilidad": "interno",
+        "src.votacion.eventos": "interno"
+      },
+      "errores": []
+    },
+    "pytest": {
+      "aprobada": false,
+      "codigo": 2,
+      "comando": "python -m pytest -q tests prompts --tb=short --cov=src/votacion --cov-report=term --cov-report=json:<TEMP>/coverage.json --cov-fail-under=0",
+      "salida": "\n==================================== ERRORS ====================================\n________________ ERROR collecting tests/test_resultados_mesa.py ________________\nImportError while importing test module '<RUTA_LOCAL>/tests/test_resultados_mesa.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n../../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_resultados_mesa.py:12: in <module>\n    from src.votacion.resultados_mesa import ServicioMesas\nE   ModuleNotFoundError: No module named 'src.votacion.resultados_mesa'\n=========================== short test summary info ============================\nERROR tests/test_resultados_mesa.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.45s"
+    },
+    "cobertura": {
+      "aprobada": false,
+      "porcentaje": null,
+      "umbral": 85,
+      "archivos": []
+    },
+    "ruff": {
+      "aprobada": true,
+      "codigo": 0,
+      "hallazgos": [],
+      "error": ""
+    },
+    "bandit": {
+      "aprobada": true,
+      "codigo": 0,
+      "hallazgos": [],
+      "errores": [],
+      "diagnostico": "[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None"
+    },
+    "radon": {
+      "aprobada": true,
+      "maximo": 10,
+      "limite": 10,
+      "funciones": 95,
+      "excesos": []
+    },
+    "secretos": {
+      "aprobada": true,
+      "hallazgos_sin_valores": [],
+      "limite": "Heurística de patrones; no acredita ausencia absoluta de secretos."
+    }
+  }
+}

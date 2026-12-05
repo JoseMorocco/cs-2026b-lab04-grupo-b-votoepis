@@ -1,0 +1,39 @@
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_mesas.py _____________________
+ImportError while importing test module '/home/micelik/Repositories/real/cs-2026b-lab04-grupo-b-votoepis/tests/test_mesas.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mesas.py:4: in <module>
+    from src.votacion.mesas import Catalogo, ErrorMesa, codigo_canonico, uuid_canonico
+E   ModuleNotFoundError: No module named 'src.votacion.mesas'
+_________________ ERROR collecting tests/test_fuentes_mesa.py __________________
+ImportError while importing test module '/home/micelik/Repositories/real/cs-2026b-lab04-grupo-b-votoepis/tests/test_fuentes_mesa.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_fuentes_mesa.py:11: in <module>
+    from src.votacion.fuentes_mesa import Acta, Fila, FuenteSintetica, evidencia
+E   ModuleNotFoundError: No module named 'src.votacion.fuentes_mesa'
+________________ ERROR collecting tests/test_resultados_mesa.py ________________
+ImportError while importing test module '/home/micelik/Repositories/real/cs-2026b-lab04-grupo-b-votoepis/tests/test_resultados_mesa.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_resultados_mesa.py:10: in <module>
+    from src.votacion.mesas import ErrorMesa
+E   ModuleNotFoundError: No module named 'src.votacion.mesas'
+=========================== short test summary info ============================
+ERROR tests/test_mesas.py
+ERROR tests/test_fuentes_mesa.py
+ERROR tests/test_resultados_mesa.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 0.14s
+T1_RED_EXIT=2

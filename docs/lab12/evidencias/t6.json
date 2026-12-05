@@ -1,0 +1,98 @@
+{
+  "objetivo": "src/votacion (todos los .py, incluidos antes/)",
+  "pruebas": [
+    "tests",
+    "prompts"
+  ],
+  "python": "3.12.16",
+  "versiones": {
+    "pytest": "9.1.1",
+    "pytest-cov": "7.0.0",
+    "ruff": "0.14.10",
+    "bandit": "1.9.2",
+    "radon": "6.0.1"
+  },
+  "compuertas": {
+    "dependencias": {
+      "aprobada": true,
+      "imports": {
+        "src.votacion.dominio": "interno",
+        "abc": "stdlib",
+        "dataclasses": "stdlib",
+        "datetime": "stdlib",
+        "enum": "stdlib",
+        "uuid": "stdlib",
+        "src.votacion.estados": "interno",
+        "json": "stdlib",
+        "collections": "stdlib",
+        "hashlib": "stdlib",
+        "src.votacion.mesas": "interno",
+        "re": "stdlib",
+        "threading": "stdlib",
+        "types": "stdlib",
+        "prompts.criterios.aserciones": "interno",
+        "prompts.criterios.renderizar_iteraciones": "interno",
+        "prompts.criterios.renderizar_prompt": "interno",
+        "pathlib": "stdlib",
+        "jsonschema": "jsonschema==4.25.1",
+        "src.votacion.decoradores": "interno",
+        "src.votacion.elegibilidad": "interno",
+        "src.votacion.eventos": "interno"
+      },
+      "errores": []
+    },
+    "pytest": {
+      "aprobada": true,
+      "codigo": 0,
+      "comando": "python -m pytest -q tests prompts --tb=short --cov=src/votacion --cov-report=term --cov-report=json:<TEMP>/coverage.json --cov-fail-under=0",
+      "salida": "........................................................................ [ 46%]\n........................................................................ [ 93%]\n..........                                                               [100%]\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.12.16-final-0 _______________\n\nName                                  Stmts   Miss   Cover   Missing\n--------------------------------------------------------------------\nsrc/votacion/__init__.py                  0      0 100.00%\nsrc/votacion/antes/__init__.py            0      0 100.00%\nsrc/votacion/antes/servicio.py           52      0 100.00%\nsrc/votacion/decoradores.py              15      2  86.67%   8, 19\nsrc/votacion/dominio.py                  82      8  90.24%   22, 38, 69, 78, 89, 93, 97, 137\nsrc/votacion/elegibilidad.py             24      0 100.00%\nsrc/votacion/estados.py                  37      5  86.49%   12, 18, 23, 47, 58\nsrc/votacion/eventos.py                  21      0 100.00%\nsrc/votacion/externos.py                 49      2  95.92%   26, 65\nsrc/votacion/fuentes_mesa.py             75      6  92.00%   45, 58, 66-67, 69, 87\nsrc/votacion/generador_criterios.py      19      0 100.00%\nsrc/votacion/ia.py                       49      1  97.96%   67\nsrc/votacion/mesas.py                    27      1  96.30%   31\nsrc/votacion/resultados_mesa.py          64      2  96.88%   46, 78\nsrc/votacion/servicio.py                 48      2  95.83%   82-86\n--------------------------------------------------------------------\nTOTAL                                   562     29  94.84%\nCoverage JSON written to file <RUTA_LOCAL>/votoepis-calidad-okmq496x/coverage.json\n154 passed in 2.87s"
+    },
+    "cobertura": {
+      "aprobada": true,
+      "porcentaje": 94.83985765124555,
+      "umbral": 85,
+      "archivos": [
+        "src/votacion/__init__.py",
+        "src/votacion/antes/__init__.py",
+        "src/votacion/antes/servicio.py",
+        "src/votacion/decoradores.py",
+        "src/votacion/dominio.py",
+        "src/votacion/elegibilidad.py",
+        "src/votacion/estados.py",
+        "src/votacion/eventos.py",
+        "src/votacion/externos.py",
+        "src/votacion/fuentes_mesa.py",
+        "src/votacion/generador_criterios.py",
+        "src/votacion/ia.py",
+        "src/votacion/mesas.py",
+        "src/votacion/resultados_mesa.py",
+        "src/votacion/servicio.py"
+      ]
+    },
+    "ruff": {
+      "aprobada": true,
+      "codigo": 0,
+      "hallazgos": [],
+      "error": ""
+    },
+    "bandit": {
+      "aprobada": true,
+      "codigo": 0,
+      "hallazgos": [],
+      "errores": [],
+      "diagnostico": "[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None"
+    },
+    "radon": {
+      "aprobada": true,
+      "maximo": 10,
+      "limite": 10,
+      "funciones": 104,
+      "excesos": []
+    },
+    "secretos": {
+      "aprobada": true,
+      "hallazgos_sin_valores": [],
+      "limite": "Heurística de patrones; no acredita ausencia absoluta de secretos."
+    }
+  }
+}

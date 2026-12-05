@@ -45,3 +45,47 @@ Los escenarios de tareas posteriores pueden seguir rojos; T6 exige todos verdes.
 No se exige ocultar fallos iniciales de Ruff/Radon ni se habilita un merge con
 compuertas fallidas por esta planificación. El equipo resolverá su tratamiento
 en el ejercicio autorizado correspondiente, sin alterar E1 durante E2.
+
+## Estados reales (E3, rama `feature/lab12-e3-e5`, BASE `d0a22f2cb200068d250cbe011217d9de256f85ab`)
+
+Requisitos sin alterar; se registra solo el estado verificado real. P1–P6 siguen
+pendientes de validación del equipo (operador confirmó hipótesis local; sin aprobación
+de equipo declarada). Revisión humana ante integración pendiente. Sin push/merge/PR.
+
+- **Línea base:** `python -m pytest -q` → 216 passed; siete compuertas 7/7 APROBADA
+  (`docs/lab12/evidencias/base.json`, `base-pytest.log`, `base-verificar.log`).
+- **T1 — rojo verificado:** pruebas escritas antes del código; 3 errores de colección
+  por módulos ausentes (`src.votacion.mesas`, `src.votacion.fuentes_mesa`,
+  `src.votacion.resultados_mesa`), no por fixture mal formada ni dependencia faltante.
+  `docs/lab12/evidencias/t1-rojo.log`; siete compuertas ejecutadas con `t1.json`
+  (pytest/cobertura FALLIDA por rojo T1; resto APROBADA). Prompt reutilizable
+  `.github/prompts/implementar-tarea.prompt.md`. Sesión `docs/lab12/sesion-ia.md`.
+  Commit `E3: contratos rojos de resultados por mesa`.
+- **T2 — verde:** `src/votacion/mesas.py`; `python -m pytest -q tests/test_mesas.py`
+  → 8 passed; UUID canónico, ASCII+casefold, clave por elección, colisión sin fusión,
+  ceros iniciales; restantes rojos conservados; siete compuertas ejecutadas (`t2.json`;
+  pytest/cobertura FALLIDA solo por tareas posteriores pendientes). Commit
+  `E3: identidad de mesas sin colisiones`.
+- **T3 — verde:** `src/votacion/fuentes_mesa.py`; `python -m pytest -q tests/test_fuentes_mesa.py`
+  → 10 passed; cero explícito vs ausencia; candidatos válidos; enteros estrictos;
+  sumas/partición reconciliada; testigo independiente; mesa vacía registrada;
+  `resultados_mesa.py` no copiado; siete compuertas ejecutadas (`t3.json`; pytest/
+  cobertura FALLIDA solo por T4 pendiente). Commit `E3: agregados sintéticos verificables por mesa`.
+- **T4 — verde (con modificación temporal T4):** `src/votacion/resultados_mesa.py`
+  (sin bloque `anterior … return anterior` en `publicar`, solo local/sintético);
+  `python -m pytest -q tests/test_resultados_mesa.py -k 'not s3_s7 and not s7_conflicto'`
+  → 18 passed, 2 deselected; S1/S2/S4/S5/S6/S8/S9/S10 verdes; **rojo T5 registrado**
+  `-k 's3_s7 or s7_conflicto'` → 2 failed (S3/S7); siete compuertas (`t4.json`;
+  pytest FALLIDA por S3/S7; cobertura y resto APROBADA). Commit
+  `E3: publicacion de mesas con autorizacion y acta`.
+- **T5 — verde:** `resultados_mesa.py` bloque final restaurado exacto;
+  `-k 's3_s7 or s7_conflicto'` → 2 passed; `tests/test_mesas.py tests/test_fuentes_mesa.py
+  tests/test_resultados_mesa.py` → 38 passed; siete compuertas **7/7 APROBADA** (`t5.json`);
+  idempotencia con alias, ID conservado, conflicto sin sobrescritura, atomicidad bajo
+  `RLock`, sin duplicados concurrentes; sin persistencia prometida. Commit
+  `E3: publicacion atomica sin duplicados`.
+- **T6 — verde:** específico 38 passed; general `python -m pytest -q` → **254 passed**;
+  siete compuertas **7/7 APROBADA** (`t6.json`); cobertura 94.84%; Radon máx 10;
+  privacidad e integración revisadas; S1–S10 verdes; regresiones intactas; ninguna prueba
+  debilitada; sin refactorización adicional; sesión `docs/lab12/sesion-ia.md`; README E3;
+  revisión humana ante integración pendiente. Commit `E3: evidencia TDD y regresion por mesa`.

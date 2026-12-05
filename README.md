@@ -362,3 +362,10 @@ sequenceDiagram
 ```
 
 [Fuente del diagrama](agentes/mcp/trazas/e4/secuencia.mmd) · [PNG](agentes/mcp/trazas/e4/secuencia.png)
+
+## Desarrollo asistido por IA (Laboratorio 12, E3)
+
+E3 (HU-L12-01, resultados parciales por mesa) se desarrolló con **asistencia de IA
+automatizada en modo agente** (no humana), por TDD con seis commits locales en
+`feature/lab12-e3-e5`. No hay push/PR; revisión humana ante integración pendiente y
+P1–P6 siguen pendientes de validación del equipo. No se completa E8.

@@ -1,0 +1,27 @@
+Implementando la publicación de resultados parciales por mesa — primero exploro el proyecto para ubicar dónde va.
+El directorio está vacío; el repo base está en un directorio hermano. Reconstruyo la base E1/E2 y leo la especificación E3 antes de implementar.
+Hay un diff de referencia en el directorio padre; reviso qué módulos define para alinear la API, sin copiar la implementación.
+Ya tengo el contrato de las pruebas de referencia. Reviso también la API de la implementación previa para no perder compatibilidad con posibles pruebas adicionales.
+Detecté diferencias de nombres entre la referencia y la implementación previa (p. ej. `voto`/`voto_id`, `PublicacionMesa`/`Publicacion`). Diseñaré con los nombres de la referencia y alias compatibles.
+Escribo primero las pruebas (rojo TDD) para los tres módulos nuevos.
+Rojo confirmado (módulos ausentes). Ahora implemento el código mínimo.
+Mis 76 pruebas pasan. Verifico también contra las pruebas de referencia derivadas de la spec, para asegurar compatibilidad de API.
+Las pruebas de referencia también pasan (38/38). Ejecuto la suite completa y las siete compuertas de calidad.
+Puertas 7/7 y cobertura 95%+; agrego pruebas para las ramas defensivas restantes y elimino una rama muerta tras la validación.
+Una prueba nueva chocaba con el helper al calcular el testigo; la corrijo asignando tras construir la fuente.
+Ambas suites en verde. Registro la evidencia y el estado en la documentación del laboratorio.
+Ejecuto la verificación final completa con los conteos actualizados.
+Implementada la publicación de resultados parciales por mesa (HU-L12-01 / E3) en `/tmp/opencode/lab12-draft-clean2`, sobre la base E1/E2 `d0a22f2` (el directorio de sesión estaba vacío; lo reconstruí por clonación local sin tocar el repo de origen). Sin commit/push, según `AGENTS.md`; el diff queda listo para revisión en la rama `feature/lab12-resultados-mesa`.
+
+**Módulos nuevos**
+- `src/votacion/mesas.py` (T2): `codigo_canonico()` ASCII estricto + `casefold`, `uuid_canonico()` solo canónico en minúsculas, `MesaElectoral` inmutable y `Catalogo` por `(elección, código)` sin fusionar alias (`MESA-A01` ≠ `MESA-A1`).
+- `src/votacion/fuentes_mesa.py` (T3): `Fila`, `Acta`, `evidencia()` SHA-256 de la partición completa y `FuenteSintetica` con `comprobar_acta()`, `resolver()` y `desglose()`. Valida enteros estrictos, candidatos de la elección, voto único y conciliación mesa ↔ acta global; cero explícito ≠ ausencia.
+- `src/votacion/resultados_mesa.py` (T4/T5): `ServicioMesas.publicar/consultar` y `PublicacionMesa` inmutable (sin filas ni identidades). Orden: sintaxis → fuente/elección → `PUBLICADA` → acta verificada → autorización inyectada denegada por defecto → mesa → integridad → creación atómica con `RLock`. Repetir el mismo contenido devuelve el registro original; contenido distinto ⇒ `CONFLICTO_PUBLICACION`; al consultar se revalida y no se devuelve una publicación obsoleta.
+
+**Pruebas (TDD: rojo por módulos ausentes → verde)**
+- Nuevas: `tests/test_mesas.py`, `tests/test_fuentes_mesa.py`, `tests/test_resultados_mesa.py` — escenarios S1–S10, concurrencia (8 publicaciones simultáneas = 1 registro) y ramas corruptas defensivas.
+- Específicas: **80 passed** · General: **296 passed** · `python calidad/verificar.py`: **7/7 APROBADA** (cobertura total 97.21 %, módulos nuevos al 100 %, Radon máx. 10).
+
+**Evidencia/estado:** `docs/lab12/sesion-ia.md`, estado E3 en `specs/hu-l12-resultados-mesa/tasks.md` y nota en `README.md`.
+
+Límites: es un incremento sintético en memoria (sin persistencia, sin emisión de votos por mesa, sin cambios a estados/MCP); P1–P6 y la revisión humana siguen pendientes.
