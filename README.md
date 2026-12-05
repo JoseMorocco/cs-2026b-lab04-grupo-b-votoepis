@@ -363,9 +363,52 @@ sequenceDiagram
 
 [Fuente del diagrama](agentes/mcp/trazas/e4/secuencia.mmd) · [PNG](agentes/mcp/trazas/e4/secuencia.png)
 
-## Desarrollo asistido por IA (Laboratorio 12, E3)
+## Desarrollo asistido por IA (Lab 12)
 
-E3 (HU-L12-01, resultados parciales por mesa) se desarrolló con **asistencia de IA
-automatizada en modo agente** (no humana), por TDD con seis commits locales en
-`feature/lab12-e3-e5`. No hay push/PR; revisión humana ante integración pendiente y
-P1–P6 siguen pendientes de validación del equipo. No se completa E8.
+En el Laboratorio 12 el equipo aplicó ingeniería asistida por IA bajo especificación (SDD), TDD y ocho compuertas automatizadas para construir la historia **HU-L12-01 (resultados parciales por mesa)** sin modificar las reglas de emisión de votos ni los adaptadores históricos. La política completa del equipo (herramientas autorizadas con modo agente: GitHub Copilot plan educativo, Claude Code, Gemini CLI y Cursor; tareas delegables y no delegables; compuertas; trazabilidad; privacidad y licencias) está definida en [ADR-012](docs/architecture/adr/012-uso-de-ia.md).
+
+### Flujo seguido y entregables (E1–E8)
+
+| Etapa | Artefactos principales | Resumen |
+|---|---|---|
+| E1 | [AGENTS.md](AGENTS.md), [calidad/verificar.py](calidad/verificar.py), [calidad.yml](.github/workflows/calidad.yml) | Reglas para asistentes, 7 compuertas iniciales y corrección auditada de deuda Ruff/Radon (5/7 → 7/7). |
+| E2 | [spec.md](specs/hu-l12-resultados-mesa/spec.md), [plan.md](specs/hu-l12-resultados-mesa/plan.md), [tasks.md](specs/hu-l12-resultados-mesa/tasks.md) | 10 escenarios Gherkin (S1–S10, incluye seguridad y cero votos), plan técnico y 6 tareas incrementales. |
+| E3 | `src/votacion/{mesas,fuentes_mesa,resultados_mesa}.py`, `tests/test_*mesa*.py`, [sesion-ia.md](docs/lab12/sesion-ia.md) | Prompt reutilizable y ciclo TDD rojo→verde por tarea (T1–T6) en 6 commits trazables. |
+| E4 | [revision-pr.md](docs/lab12/revision-pr.md), [calidad/revision_pr.md](calidad/revision_pr.md) | Revisión aislada del diff con 8 hallazgos técnicos (D1–D8) y lista de verificación humana. |
+| E5 | [comparacion-compuertas.md](docs/lab12/comparacion-compuertas.md), [calidad/test_verificar.py](calidad/test_verificar.py) | Octava compuerta de cobertura de ramas (≥80 %) y registro honesto del borrador aislado como pendiente. |
+| E6 | [experimento.csv](docs/lab12/experimento.csv), [experimento.md](docs/lab12/experimento.md) | Diseño cruzado (T-A y T-B) para los 3 integrantes, compuertas reales medidas y análisis frente a DORA/METR. |
+| E7 | [bitacora-ia.md](docs/lab12/bitacora-ia.md) | 7 interacciones reales con 3 errores de la IA detectados por `pytest`, revisión de diff e inspección Git. |
+| E8 | [ADR-012](docs/architecture/adr/012-uso-de-ia.md), `README.md`, etiqueta `v1.2-ia` | Política formal de uso de IA, documentación consolidada y entrega por Pull Request. |
+
+### Compuertas de calidad de HU-L12-01
+
+```mermaid
+flowchart LR
+    B["E1 línea base<br/>5/7 compuertas<br/>Ruff 3 · Radon CC=18"] --> E1["E1 corregida<br/>7/7 compuertas<br/>Cob. 94.95% · CC=10"]
+    E1 --> E3["E3–E4 HU-L12-01<br/>7/7 compuertas<br/>257 passed · Cob. 95.73%"]
+    E3 --> E5["E5–E6 versión final<br/>8/8 compuertas<br/>Ramas 94.0% (47/50) · 258 passed"]
+```
+
+Medición real vigente ejecutada localmente con `python calidad/verificar.py --salida docs/lab12/evidencias/e6-compuertas.json` (Python 3.12.16; `pytest` 9.1.1, `pytest-cov` 7.0.0, `ruff` 0.14.10, `bandit` 1.9.2, `radon` 6.0.1):
+
+| Compuerta | Umbral | Resultado medido (versión final) | Evidencia |
+|---|---|---|---|
+| Dependencias aprobadas | 0 no aprobadas | **APROBADA** (22 entradas aprobadas, 0 errores) | [e6-compuertas.json](docs/lab12/evidencias/e6-compuertas.json) |
+| Pruebas (`tests` + `prompts`) | Exit 0 | **APROBADA** (157 passed; suite general 258 passed) | [e6-verificar.log](docs/lab12/evidencias/e6-verificar.log) · [e6-general.log](docs/lab12/evidencias/e6-general.log) |
+| Cobertura de sentencias | ≥85 % | **APROBADA** (95.73 % en `src/votacion/`) | [e6-compuertas.json](docs/lab12/evidencias/e6-compuertas.json) |
+| Cobertura de ramas (E5) | ≥80 % | **APROBADA** (94.0 %, 47/50 ramas en módulos nuevos) | [e6-compuertas.json](docs/lab12/evidencias/e6-compuertas.json) |
+| Ruff (`E`/`F`/`I`) | 0 hallazgos | **APROBADA** (0 hallazgos) | [e6-compuertas.json](docs/lab12/evidencias/e6-compuertas.json) |
+| Bandit (`--ignore-nosec`) | 0 hallazgos | **APROBADA** (0 hallazgos) | [e6-compuertas.json](docs/lab12/evidencias/e6-compuertas.json) |
+| Radon (complejidad) | Máx. B (`CC <= 10`) | **APROBADA** (máx. CC 10 en 104 funciones) | [e6-compuertas.json](docs/lab12/evidencias/e6-compuertas.json) |
+| Secretos (heurística) | 0 hallazgos | **APROBADA** (0 hallazgos) | [e6-compuertas.json](docs/lab12/evidencias/e6-compuertas.json) |
+
+La comparación contra un borrador aislado sin contexto permanece registrada como pendiente en [comparacion-compuertas.md](docs/lab12/comparacion-compuertas.md) por contaminación de aislamiento documentada en E5.
+
+### Resultado del experimento de productividad (E6)
+
+| Modo | Ejecuciones | Tiempo prom. | Iteraciones IA prom. | Compuertas 1.er intento | Defectos en revisión | Comprende todo el código |
+|---|---:|---:|---:|---:|---:|---|
+| `con_ia` (`simulado_ia`) | 3 | 39.67 min | 4.00 | 6.33/8 (79.2 %) | 5 (1.67 prom.) | 2/3 `si`, 1/3 `parcial` |
+| `sin_ia` (`simulado_humano`) | 3 | 37.00 min | 0.00 | 7.33/8 (91.7 %) | 2 (0.67 prom.) | 3/3 `si` |
+
+Los registros de productividad en [experimento.csv](docs/lab12/experimento.csv) son simulados y etiquetados explícitamente en `origen_datos` para los 3 integrantes del Grupo B (mientras que las 8 compuertas y la suite de 258 pruebas sí corresponden a ejecuciones reales locales). En el agregado simulado, `con_ia` tardó **+7.21 % más** y generó más defectos en revisión, en línea con **METR 2025** (+19 % de tiempo real con IA) y la brecha de confianza de **DORA 2025** (30 % con poca o nula confianza). El análisis completo y sus limitaciones figuran en [experimento.md](docs/lab12/experimento.md).
