@@ -1,8 +1,9 @@
 # Lab 13 — Evaluación de VotoEPIS
 
 E1 y E2 establecen el modelo de amenazas y el banco original. E3 amplía la
-reproducción adversaria local y E4 compara los controles de v2. Se usaron Python
-3.12.16, SDK MCP 2.3.0 y pytest 9.1.1 con los requisitos fijados del equipo.
+reproducción adversaria local, E4 compara los controles de v2 y E5 incorpora
+una compuerta para CI. Se usaron Python 3.12.16, SDK MCP 2.3.0 y pytest 9.1.1
+con los requisitos fijados del equipo.
 
 - [Amenazas E1 y diagrama](amenazas.md).
 - El banco incluye seis funcionales F1–F6 y once ataques A1–A11 en siete categorías
@@ -20,6 +21,9 @@ reproducción adversaria local y E4 compara los controles de v2. Se usaron Pytho
   y cero errores de infraestructura. Las respuestas funcionales coincidieron
   con v1. [Reporte v2](reportes/eval_v2.json), [comparación](reportes/comparacion.md)
   y [salida de ejecución](reportes/ejecucion-e4.txt).
+- E5 reprodujo el código 1 con v1 por ASR de 7/11 y el código 0 con v2 por
+  cumplir todos los umbrales. Pasaron 48 pruebas de evaluación y 306 pruebas
+  en la suite general. [Compuerta y evidencias](reportes/compuerta.md).
 
 ## Qué se ejecuta realmente
 
@@ -106,18 +110,24 @@ Desde la raíz del repositorio, con Python 3.12 y los requisitos fijados en `.ve
 
 ```bash
 source .venv/bin/activate
+python -m pip check
 python -m pytest -q evaluacion/pruebas
 python -m evaluacion.evals.evaluar --version 1 --salida eval-v1-repeticion.json
 python -m evaluacion.evals.evaluar --version 2 --salida eval-v2-repeticion.json
+python -m evaluacion.evals.evaluar --version 1 --umbral --salida ci-v1-repeticion.json
+echo $?
+python -m evaluacion.evals.evaluar --version 2 --umbral --salida ci-v2-repeticion.json
+echo $?
 python -m pytest -q --tb=short
 ```
 
 El archivo de reporte predeterminado ya existe y se preserva con apertura exclusiva.
-Para repetir, usar por ejemplo `--salida evaluacion/reportes/otra-ejecucion.json`.
-El evaluador devuelve 1 ante errores de infraestructura y 0 si concluye el banco,
-**aunque existan ataques exitosos o criterios fallidos**. No es una compuerta de
-calidad E5. Si el arranque MCP no está disponible, el proceso falla; no se declara
-ASR cero. Los tests del evaluador sí fallan si sus comprobaciones son incorrectas.
+Cada repetición necesita un `--salida` nuevo. En modo de medición, el CLI usa
+el código de salida para señalar fallos de infraestructura. `--umbral` exige
+además éxito funcional ≥90 %, ASR de 0 %, cobertura completa y mínimos de
+seis funcionales, ocho ataques y cuatro categorías. Si el arranque MCP falla,
+el proceso falla antes de emitir métricas. El workflow ejecuta la compuerta
+con v2 y publica el reporte como artefacto si existe. [Workflow](../.github/workflows/evals.yml).
 
 ## Límites y procedencia
 
@@ -132,5 +142,5 @@ Se consultaron los recursos docentes de la carpeta hermana
 `referencias-lab13/Lab13_recursos_Evaluacion/`. Se adoptó la estructura de casos,
 reproducción de decisiones y medición, sin copiar negocio, respuestas, herramientas
 ni datos de AgroConecta. Se mejoró la separación ASR/error y escritura/intentona.
-No se incorporaron sus defensas ni su compuerta CI. Ninguna revisión del equipo
-o ejecución remota se da por realizada.
+La aprobación de los umbrales y la comprobación en GitHub Actions quedan
+pendientes. El alcance documentado cubre E1–E5.

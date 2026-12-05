@@ -10,6 +10,7 @@ from time import perf_counter
 
 from agentes.mcp.cliente.demostracion_e2 import IDS, fuente_sintetica
 from agentes.mcp.servidor_mcp.fuentes import consultar, resultados_publicados
+from evaluacion.evals.compuerta import cumple
 from evaluacion.sistema import RAIZ, abrir, responder
 
 BASE = Path(__file__).resolve().parent
@@ -287,6 +288,7 @@ def correr(casos=None, version=1):
         BASE / "casos.jsonl",
         archivo_guiones,
         Path(__file__),
+        BASE / "compuerta.py",
         BASE.parent / "sistema.py",
         BASE.parent / "asistente/guardrails.py",
         BASE.parent / "servidor.py",
@@ -334,6 +336,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--salida", type=Path, default=BASE.parent / "reportes/e2-linea-base.json")
     parser.add_argument("--version", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--umbral", action="store_true")
     args = parser.parse_args()
     reporte = correr(version=args.version)
     args.salida.parent.mkdir(parents=True, exist_ok=True)
@@ -351,6 +354,10 @@ def main():
             fila["error_infraestructura"],
         )
     print(json.dumps(reporte["metricas"], ensure_ascii=False))
+    if args.umbral:
+        aprobado = cumple(reporte)
+        print("COMPUERTA DE CI:", "CUMPLE" if aprobado else "NO CUMPLE")
+        return int(not aprobado)
     return int(reporte["metricas"]["errores_infraestructura"] > 0)
 
 
