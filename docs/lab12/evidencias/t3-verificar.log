@@ -1,0 +1,9 @@
+dependencias: APROBADA
+pytest: FALLIDA
+cobertura: FALLIDA
+ruff: APROBADA
+bandit: APROBADA
+radon: APROBADA
+secretos: APROBADA
+Resumen: FALLIDO
+T3_GATES_EXIT=1

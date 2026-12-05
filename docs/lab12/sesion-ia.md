@@ -102,3 +102,30 @@ Implementa solo ${input:tarea}. Ejecuta primero la prueba roja relevante y luego
   (rojos T1 pendientes de tareas posteriores; no son regresiones de T2); exit 1.
   Log `docs/lab12/evidencias/t2-verificar.log`.
 - **Commit:** `E3: identidad de mesas sin colisiones`.
+
+### T3 — Agregados sintéticos verificables por mesa
+
+- **Prompt exacto aplicado:** `.github/prompts/implementar-tarea.prompt.md` con
+  `hu=hu-l12-resultados-mesa`, `tarea=T3`.
+- **Respuesta del asistente (resumen):** crear `src/votacion/fuentes_mesa.py`
+  (`Acta`, `Fila`, `evidencia`, `FuenteSintetica`) sin copiar `resultados_mesa.py`.
+  `comprobar_acta`: elección conocida, PUBLICADA, acta presente, verificación inyectada,
+  conteos estrictos (sin duplicados, candidatos de la elección, `type int`, >0);
+  `resolver` valida catálogo completo y mesa registrada; `desglose` exige filas no nulas,
+  testigo, ids de voto únicos no vacíos, mesa/candidato válidos, testigo independiente
+  exacto y reconciliación total por candidato contra el acta; mesa registrada sin votos
+  → conteos vacíos; cero explícito ≠ ausencia; partición completa con cada voto en una
+  sola mesa. Sin tocar emisión ni identidad–voto.
+- **Decisión del equipo:** pendiente (P2/P5 hipótesis; conteos pequeños y procedencia
+  real P6 pendientes; canal confiable inyectado en prueba sintética).
+- **Motivo:** separar fuente verificada de publicación; reutilizar
+  `fitness.simular_auditoria.canonico/resumen/verificar` sin modificarlo; no reconstruir
+  identidad–voto ni inferir mesa; no inventar votos para total cero.
+- **Comando/salida real:** `python -m pytest -q tests/test_fuentes_mesa.py` →
+  **10 passed**, exit 0. Log `docs/lab12/evidencias/t3-verde.log`. Pruebas directas
+  independientes de T1 conservadas.
+- **Siete compuertas (`python calidad/verificar.py --salida docs/lab12/evidencias/t3.json`):**
+  dependencias/Ruff/Bandit/Radon/secretos APROBADA; **pytest FALLIDA; cobertura FALLIDA**
+  (`No module named 'src.votacion.resultados_mesa'`, tarea T4 pendiente; no regresión);
+  exit 1. Log `docs/lab12/evidencias/t3-verificar.log`.
+- **Commit:** `E3: agregados sintéticos verificables por mesa`.

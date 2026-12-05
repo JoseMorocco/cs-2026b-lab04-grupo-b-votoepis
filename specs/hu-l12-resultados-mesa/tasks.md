@@ -66,3 +66,8 @@ de equipo declarada). Revisión humana ante integración pendiente. Sin push/mer
   ceros iniciales; restantes rojos conservados; siete compuertas ejecutadas (`t2.json`;
   pytest/cobertura FALLIDA solo por tareas posteriores pendientes). Commit
   `E3: identidad de mesas sin colisiones`.
+- **T3 — verde:** `src/votacion/fuentes_mesa.py`; `python -m pytest -q tests/test_fuentes_mesa.py`
+  → 10 passed; cero explícito vs ausencia; candidatos válidos; enteros estrictos;
+  sumas/partición reconciliada; testigo independiente; mesa vacía registrada;
+  `resultados_mesa.py` no copiado; siete compuertas ejecutadas (`t3.json`; pytest/
+  cobertura FALLIDA solo por T4 pendiente). Commit `E3: agregados sintéticos verificables por mesa`.
