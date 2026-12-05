@@ -24,8 +24,10 @@ def test_alias_colision_y_clave_compuesta():
 def test_uuid_canonico_estricto():
     e = UUID(int=1)
     assert uuid_canonico(str(e)) == e
+    con_letras = UUID(int=0xABCDEF)
+    assert uuid_canonico(str(con_letras)) == con_letras
     with pytest.raises(ErrorMesa, match='ENTRADA_INVALIDA'):
-        uuid_canonico(str(e).upper())
+        uuid_canonico(str(con_letras).upper())
     with pytest.raises(ErrorMesa, match='ENTRADA_INVALIDA'):
         uuid_canonico(str(e).replace('-', ''))
     with pytest.raises(ErrorMesa, match='ENTRADA_INVALIDA'):

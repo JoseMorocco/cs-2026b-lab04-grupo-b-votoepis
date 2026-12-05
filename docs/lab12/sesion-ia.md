@@ -73,3 +73,32 @@ Implementa solo ${input:tarea}. Ejecuta primero la prueba roja relevante y luego
   (consecuencia directa del rojo T1; sin umbrales alterados); `Resumen: FALLIDO`, exit 1.
   Log `docs/lab12/evidencias/t1-verificar.log`.
 - **Commit:** `E3: contratos rojos de resultados por mesa` (hash real en el registro git).
+
+### T2 — Identidad de mesas sin colisiones
+
+- **Prompt exacto aplicado:** `.github/prompts/implementar-tarea.prompt.md` con
+  `hu=hu-l12-resultados-mesa`, `tarea=T2`.
+- **Respuesta del asistente (resumen):** crear `src/votacion/mesas.py` mínimo
+  (`ErrorMesa`, `codigo_canonico` ASCII `^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$` + casefold,
+  `uuid_canonico` UUID canónico estricto, `Catalogo` clave `(eleccion, codigo.casefold())`
+  rechazando colisiones sin fusión). Sin cambios en emisión, estados ni MCP.
+- **Rojo previo:** T1 conservado; `tests/test_resultados_mesa.py` sigue rojo por
+  `No module named 'src.votacion.resultados_mesa'`, `tests/test_fuentes_mesa.py` por
+  `No module named 'src.votacion.fuentes_mesa'` (tareas posteriores permitidas rojas).
+- **Corrección propia honesta:** mi prueba añadida `test_uuid_canonico_estricto`
+  usaba UUIDs sin letras a–f, así que `.upper()` no cambiaba la entrada; primer intento
+  falló `DID NOT RAISE`. No es defecto de implementación ni se debilita la expectativa:
+  se corrige el fixture a un UUID con letras hex (`UUID(int=0xABCDEF)`). Evidencia en
+  logs t2-verde.log (fallo intermedio y verde final). Las pruebas obligatorias copiadas
+  permanecen verbatim.
+- **Decisión del equipo:** pendiente (P1 hipótesis local; sin aprobación declarada).
+- **Motivo:** sintaxis antes que fuente; clave por elección; no recortar espacios ni
+  transliterar Unicode; conservar ceros iniciales y guiones (MESA-A01 ≠ MESA-A1);
+  mayúsculas/minúsculas alias de una sola mesa.
+- **Comando/salida real:** `python -m pytest -q tests/test_mesas.py` →
+  **8 passed**, exit 0. Log `docs/lab12/evidencias/t2-verde.log`.
+- **Siete compuertas (`python calidad/verificar.py --salida docs/lab12/evidencias/t2.json`):**
+  dependencias/Ruff/Bandit/Radon/secretos APROBADA; **pytest FALLIDA; cobertura FALLIDA**
+  (rojos T1 pendientes de tareas posteriores; no son regresiones de T2); exit 1.
+  Log `docs/lab12/evidencias/t2-verificar.log`.
+- **Commit:** `E3: identidad de mesas sin colisiones`.

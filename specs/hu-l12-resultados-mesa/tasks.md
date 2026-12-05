@@ -61,3 +61,8 @@ de equipo declarada). Revisión humana ante integración pendiente. Sin push/mer
   (pytest/cobertura FALLIDA por rojo T1; resto APROBADA). Prompt reutilizable
   `.github/prompts/implementar-tarea.prompt.md`. Sesión `docs/lab12/sesion-ia.md`.
   Commit `E3: contratos rojos de resultados por mesa`.
+- **T2 — verde:** `src/votacion/mesas.py`; `python -m pytest -q tests/test_mesas.py`
+  → 8 passed; UUID canónico, ASCII+casefold, clave por elección, colisión sin fusión,
+  ceros iniciales; restantes rojos conservados; siete compuertas ejecutadas (`t2.json`;
+  pytest/cobertura FALLIDA solo por tareas posteriores pendientes). Commit
+  `E3: identidad de mesas sin colisiones`.
