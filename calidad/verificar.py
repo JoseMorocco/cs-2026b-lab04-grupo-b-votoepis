@@ -1,4 +1,4 @@
-"""Siete compuertas independientes; no modifica código ni repara hallazgos."""
+"""Ocho compuertas independientes; no modifica código ni repara hallazgos."""
 
 import argparse
 import ast
@@ -104,6 +104,24 @@ def pruebas_y_cobertura(temporal):
     return pruebas, medida
 
 
+def ramas(temporal):
+    """Cobertura de ramas de la historia; no altera la cobertura global E1."""
+    informe = temporal / "ramas.json"
+    args = ["pytest", "-q", "tests/test_mesas.py", "tests/test_resultados_mesa.py",
+            "--cov=src.votacion.mesas", "--cov=src.votacion.fuentes_mesa",
+            "--cov=src.votacion.resultados_mesa", "--cov-branch",
+            f"--cov-report=json:{informe}", "--cov-fail-under=0"]
+    codigo, salida, error = ejecutar(args, {"COVERAGE_FILE": str(temporal / ".ramas")})
+    datos = json.loads(informe.read_text()) if informe.exists() else {}
+    totales = datos.get("totals", {})
+    total = totales.get("num_branches", 0)
+    cubiertas = totales.get("covered_branches", 0)
+    porcentaje = 100 * cubiertas / total if total else None
+    return {"aprobada": codigo == 0 and porcentaje is not None and porcentaje >= 80,
+            "porcentaje": porcentaje, "umbral": 80, "ramas": total,
+            "cubiertas": cubiertas, "codigo": codigo, "salida": sanear(salida + error)}
+
+
 def ruff():
     codigo, salida, error = ejecutar(["ruff", "check", "src/votacion", "--output-format=json"])
     datos = json.loads(salida) if salida.strip().startswith("[") else None
@@ -188,6 +206,7 @@ def main():
     resultados = {"dependencias": proteger(dependencias)}
     with tempfile.TemporaryDirectory(prefix="votoepis-calidad-") as temporal:
         medicion = proteger(lambda: pruebas_y_cobertura(Path(temporal)))
+        resultados["ramas"] = proteger(lambda: ramas(Path(temporal)))
         if isinstance(medicion, tuple):
             resultados["pytest"], resultados["cobertura"] = medicion
         else:

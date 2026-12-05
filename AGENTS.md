@@ -17,7 +17,8 @@ almacenes simulados. Trabajar con Python 3.12.
   servidor stdio, adaptadores, contratos y clientes del Lab 11.
 - `docs/architecture/adr/`: decisiones existentes, incluida ADR-011 de MCP.
   `docs/lab12/` contiene la documentación del laboratorio; `specs/` sus futuras
-  especificaciones. `calidad/` contiene las siete compuertas de E1.
+  especificaciones. `calidad/` contiene las siete compuertas de E1 y, desde E5,
+  la octava de cobertura de ramas.
 
 Reutilizar reglas, puertos, renderizadores y verificadores existentes. No copiar
 reglas de AgroConecta ni inventar una base de datos, actas o aprobaciones reales.
@@ -42,7 +43,10 @@ Desde la raíz: `python calidad/verificar.py`. Alcance predeterminado completo:
 solo de ese paquete, mínimo 85%; Ruff E/F/I; Bandit sin supresiones; Radon
 máximo B (CC <= 10); dependencias aprobadas y detección de posibles secretos.
 Instalar herramientas fijadas con `python -m pip install -r calidad/requirements.txt`.
-Las siete compuertas son obligatorias: cualquier fallo devuelve salida no cero.
+Las ocho compuertas son obligatorias: cualquier fallo devuelve salida no cero.
+La octava (E5) exige cobertura de ramas >=80% en los tres módulos nuevos
+(`mesas`, `fuentes_mesa`, `resultados_mesa`), adicional a la cobertura de
+sentencias global >=85%; no reducir umbrales ni silenciar fallos.
 No bajar umbrales ni excluir archivos problemáticos para obtener verde.
 
 Cambios de agentes/MCP requieren además sus verificadores y pruebas pertinentes.
