@@ -1,0 +1,25 @@
+{
+  "invocacion": "lectura explícita de nueva-historia.prompt.md en sesión actual de Codex",
+  "parametros": {
+    "ID": "HU-L12-DEMO-02",
+    "DESCRIPCION": "Como auditor electoral, quiero verificar que el acta publicada de una elección coincide con sus totales y su evidencia de integridad, para comprobar que los resultados no fueron alterados",
+    "DESTINO": "hu-l12-demo-acta",
+    "RAMA": "lab12-reto-opcional-b"
+  },
+  "prompt_sha256": "e95729216beb0a4454c0f7cd50789ac2aa54aef602c979cec92425e77eba81b8",
+  "revision_base": "4df5af493cac25afbe279d0cb98f5d28af361924",
+  "fuentes_sha256": {
+    "AGENTS.md": "2554d174ec5b6424727519c92bcb9720d869246d3402b5a042db5b75e84e3357",
+    ".github/prompts/implementar-tarea.prompt.md": "d362b4cf2c6e7b0df9c942351a4e0b47276f3874fd7c43b40ea0e462fc0cb60b",
+    "fitness/simular_auditoria.py": "7ecbe9eaaa8a834389b1f2e95a055ff8fec339b89946d9337da64ddea6d6bbca",
+    "agentes/mcp/servidor_mcp/fuentes.py": "73facca3c50f16980a763877e158a096cdba04e0d13d3be3a3e33aa77a81b1b4",
+    "agentes/mcp/servidor_mcp/contratos.py": "d2dcff02424007a528ad0df8a116f56f8fc2b067a4570f3abbaeeabbc4bfbbdc",
+    "agentes/mcp/cliente/demostracion_e2.py": "9817329d34ac7a31a44acb2d778f517aa6a5950bdcd8c93c9636aa9b40a6f46e",
+    "src/votacion/estados.py": "d7c744b537b5bf76a5fc24e24131eb2835573d8383957d459fad5bd9c23d2174",
+    "tests/test_fitness.py": "6a79447755dfb3d3373794b53e087a1a95a60bd8627aa457fdcf9d03488a0e8e",
+    "docs/architecture/adr/003-auditoria-seguridad.md": "1e67552b10a4828eaf36e287ffcf48195f681552f9b98029bdea4856441958da",
+    "docs/architecture/adr/008-paquete-verificable-auditoria-externa.md": "0373dc80e4e6b8aea5cc9fc89d86f9d186103ee191d533bab4d9bebbc25d668b",
+    "docs/architecture/adr/011-exposicion-mcp-votoepis.md": "94ada0146e911f202c169e58e50b4fdfe2a618057a3efb3b3903e050df67645a",
+    "docs/architecture/adr/012-uso-de-ia.md": "886cd2a714155b3d010e15c46893a97f7feaecc07a29e87ec559a46677355fa1"
+  }
+}
