@@ -1,0 +1,139 @@
+Revisión estructurada de HU-L12-01 (no edito nada; no apruebo; no declaro revisión humana). Verificado contra AGENTS.md, specs/hu-l12-resultados-mesa/{spec,plan,tasks}.md (P1–P6 pendientes de validación humana), calidad/revision_pr.md, diff real docs/lab12/evidencias/e4-diff.txt, módulos, pruebas y src/votacion/{estados,dominio,externos,servicio,eventos}.py, fitness/simular_auditoria.py. Hallazgos con prueba real; lo "conocido" se re-etiqueta, no se asume.
+
+Nota de registro: esta salida procede de un asistente en sesión nueva aislada (sin acceso a la solución final ni a autoaprobación), prompt exacto «Revisa el diff de HU-L12-01. Identifica defectos demostrables, riesgos de privacidad, autorización, fuente, concurrencia y regresiones. Cita archivo/línea, severidad, prueba y propuesta. No edites todavía» + contexto. No editó. No aprobó. No declaró revisión humana.
+
+==================================================================
+0. ALCANCE Y ESTADO REAL DEL DIFF (verificado, no aprobado)
+==================================================================
+
+- e4-diff.txt (1768 líneas) == git diff d0a22f2cb200068d250cbe011217d9de256f85ab..HEAD (regenerado, idéntico).
+- Committed BASE..HEAD (feature/lab12-e3-e5, HEAD 1876492, E3: evidencia TDD y regresion por mesa): solo adiciones; únicos modificados README.md (+7 nota E3) y specs/hu-l12-resultados-mesa/tasks.md (+44, estados reales E3). No toca emisión de votos, estados.py, servicio.py, externos.py, dominio.py, eventos.py, elegibilidad.py, actas, fitness/, agentes/mcp, prompts/, calidad/ (git diff … = 0 líneas). No re-transición ESCRUTADA→PUBLICADA; no acepta booleanos como autorización.
+- Sin cambios a emisión de votos / estados / actas / MCP (restricción respetada). Sin nuevas dependencias: mesas.py (re,uuid); fuentes_mesa.py (json,collections,dataclasses,hashlib,uuid,src.votacion.dominio,src.votacion.mesas); resultados_mesa.py (dataclasses,threading,types,uuid,src.votacion.mesas). fuentes_mesa no importa MCP; verificar_acta inyectado. Sin datos reales: UUID sintéticos, Fila.voto='v1', fixtures sintéticas, evidencia sha256. No se toca q.
+- No se silencian compuertas. No se elimina/xfail ninguna prueba. En BASE..HEAD no hay tests borrados; tests/test_resultados_mesa.py está añadido +3 tests E4. En la revisión inicial de E4, trabajo E4 sin commitear; aquí se registra salida real. No se modifican pruebas.
+- TDD registrado: t1-rojo.log (3 errores de colección por módulos ausentes, no fixture/entorno); T2/T3/T4/T5 rojo→verde; t4-rojo-s3-s7.log; T4 “con modificación temporal” (tasks.md: anterior…return anterior retirado sólo local/sintético) y T5 restaurado exacto. En BASE..HEAD el bloque anterior…CONFLICTO…return anterior está presente (resultados_mesa.py). No se afirma que eso acredite origen real ni aprobación P1–P6.
+
+Re-ejecución local honesta del revisor:
+- pytest específico → 41 passed (árbol de trabajo; committed E3=38 + 3 E4). pytest general → 257 passed. Su sandbox aislado del revisor no tenía pytest-cov/ruff/bandit; el entorno real del agente sí ejecutó python calidad/verificar.py → 7/7 (e4.json). No se declara CI remota. No se fabrica evidencia.
+
+==================================================================
+1. DEFECTOS DEMOSTRABLES (reproducidos)
+==================================================================
+
+D1 — _comprobar_conteos propaga ValueError/TypeError crudo en acta malformada, no ErrorMesa('DATOS_INCONSISTENTES')
+- Categoría: contrato de errores / fuente. Severidad: Medio.
+- Archivo/línea: src/votacion/fuentes_mesa.py L55-61, esp. L57 len(dict(conteos)); _comprobar_conteos sin try; comprobar_acta L43-53 (_comprobar_conteos L52); ServicioMesas._acta src/votacion/resultados_mesa.py L44-47. Acta (L13-16) frozen pero no valida conteos.
+- Evidencia/prueba: con Acta('h', ((A,2,3),(B,1))) comprobar_acta(E) → ValueError "dictionary update sequence element #0 has length 3; 2 is required" (isErrorMesa=False); ((A,),...), (A,2), ((A,2),(B,1,'x')), ('nope',), ((A,2),B) → ValueError/TypeError. Reproducido vía ServicioMesas.publicar → ValueError, publicaciones==0. DATOS_INCONSISTENTES sólo si dict() no lanza.
+- Spec: acta inválida → ACTA_NO_DISPONIBLE/DATOS_INCONSISTENTES; "Ningún error devuelve conteos ni cambia estado, registros o actas." ErrorMesa(ValueError). No hay efecto pero se rompe contrato de error público ErrorMesa. _comprobar_conteos no comprueba aridad 2, len 2, candidato UUID, antes de dict.
+- Propuesta: validar estructura (conteos pares (UUID, int estricto>0)) antes de dict; try/except (ValueError,TypeError,KeyError,AttributeError)→ErrorMesa('DATOS_INCONSISTENTES'); sin efectos. Prueba Acta(...,((A,2,3),(B,1)))→ErrorMesa; not s.publicaciones.
+
+D2 — _comprobar_filas no valida isinstance(fila, Fila); desglose propaga AttributeError
+- Categoría: contrato de errores / fuente. Severidad: Medio.
+- Archivo/línea: src/votacion/fuentes_mesa.py _comprobar_filas L76-83 (fila.voto L79, fila.mesa L81, fila.candidato L82), desglose L85-93, evidencia L26-29. Fila (L19-23) frozen pero no se comprueba tipo; filas no se verifica list[Fila].
+- Evidencia/prueba: filas=FILAS + ('junk',) / (None,) → AttributeError 'str'/'NoneType' has no attribute 'voto'; isErrorMesa=False. Vía ServicioMesas.publicar → AttributeError, publicaciones==0. fila.voto=None no-str sí da ErrorMesa (L79 isinstance), pero fila sin atributos no.
+- Spec: DATOS_INCONSISTENTES; plan rechaza negativos, booleanos usados como enteros, candidatos ajenos, sumas inconsistentes, evidencia incompleta. No hay efecto, pero contrato de error.
+- Propuesta: try/except (AttributeError,TypeError,ValueError,KeyError)→ErrorMesa('DATOS_INCONSISTENTES'); isinstance(fila,Fila); mesa str; candidato UUID. Prueba filas + ('junk',).
+
+D3 — FuenteSintetica.desglose no resuelve mesa, no canonicaliza; () ambiguo (desconocida vs registrada sin votos)
+- Categoría: fuente / conformidad P2,P1. Severidad: Medio (mitigado por ServicioMesas que llama resolver primero).
+- Archivo/línea: src/votacion/fuentes_mesa.py desglose L85-93; no llama _comprobar_catalogo (L63-69) ni resolver (L71-74); resolver sólo codigo in mesas, sin codigo_canonico. _proyeccion src/votacion/resultados_mesa.py L49-51 usa m canónico + resolver L59; _bloqueo no protege fuente.
+- Evidencia/prueba: f.desglose('mesa-z99') → () no MESA_NO_ENCONTRADA; f.desglose('MESA-A01') → () no canonicaliza; mesa-cero (registrada sin votos) → (). test_mesa_desconocida_resolver_antes_de_desglose demuestra contrato resolver antes de desglose; el desglose tras raises es inalcanzable; test_desglose_mesa_vacia_registrada sólo registrada vacía.
+- Spec: P2 ausencia no equivale a cero; P1 (eleccion_id, casefold), alias, sin fusionar; MESA_NO_ENCONTRADA. ServicioMesas reordena _entrada→_acta→autorizar→resolver→_proyeccion; FuenteSintetica.desglose sí expone () por mesa desconocida por sí solo.
+- Propuesta: desglose re-_comprobar_catalogo, m=codigo_canonico(codigo), m not in mesas→MESA_NO_ENCONTRADA, _comprobar_conteos; reordenar test. No rompe servicio.
+
+D4 — PublicacionMesa congelada pero sin validación de dominio
+- Categoría: validación de dominio / contrato de salida. Severidad: Bajo-Medio.
+- Archivo/línea: src/votacion/resultados_mesa.py PublicacionMesa L11-27; total L21-23 sum; contenido L25-26; _proyeccion L49-51. frozen=True; conteos tuple[tuple[UUID,int],...]; sin __post_init__.
+- Evidencia/prueba: conteos sin ordenar; negativo total -5; bool total 1; clave no-UUID; duplicado total 2; mesa no canónica; estado='X'; total nunca valida >=0; contenido excluye id y estado.
+- Spec: total entero>=0; conteos UUID elección enteros estrictos>=0; ordenados por UUID; suma==total; estado PUBLICADA; mesa canónica. plan "Dominio valida códigos, enteros y sumas". ServicioMesas sólo construye desde _proyeccion validado; no vía interna para invalidar; pero el tipo público no garantiza contrato; "congelada" ≠ validada. P4 contenido compara conteos.
+- Propuesta: __post_init__ validar mesa canónica, eleccion UUID, estado PUBLICADA, conteos ordenado/duplicados/int estricto>=0, acta/evidencia no vacíos, total>=0; usar object.__setattr__ si reordena. No cambia comportamiento actual.
+
+D5 — Catalogo.registrar check-then-act sin bloqueo; no atómico; Catalogo no está conectado
+- Categoría: concurrencia. Severidad: Bajo-Medio.
+- Archivo/línea: src/votacion/mesas.py Catalogo.registrar L29-35; clave in L33, add L35, sin RLock; codigo_canonico L9-12. ServicioMesas usa FuenteSintetica.mesas, no Catalogo; _bloqueo sólo ServicioMesas.
+- Evidencia/prueba: no lock. 2 hilos + Barrier, alias MESA-A01/mesa-a01, 2000 trials CPython → media 1.0 éxito; no manifiesta por GIL/ventana corta; sin garantía; sin GIL/PyPy/preempción ambos pueden ver not in y ambos "tener éxito" (set tiene clave pero dos llamadores no reciben ENTRADA_INVALIDA), violando P1. Catalogo no sirve ServicioMesas; FuenteSintetica.mesas sin lock.
+- Spec: P1 clave (eleccion_id,casefold), colisión rechazada sin fusión; plan T5 atomicidad para publicaciones. ServicioMesas.publicar check+create bajo _bloqueo.
+- Propuesta: RLock; with lock if in raise; add. Reutilizar Catalogo en servicio/fuente, o declarar sólo prototipo no usado. Prueba determinista. 
+
+D6 — Autorización P3/P4 no recibe contenido exacto por mesa; testigo crudo pre-verificación; autorizar reasignable; truthiness; errores no traducidos
+- Categoría: autorización. Severidad: Medio (no se demuestra salida no autorizada; seguridad por re-verificación + P4 atómico).
+- Archivo/línea: resultados_mesa.py publicar L57 not self.autorizar or not self.autorizar(e,m,acta.huella,self.fuente.testigo); _acta L56; resolver L59; _proyeccion L60; _proyeccion L49-51; PublicacionMesa; contenido L25-26; _entrada; self.autorizar L30 reasignable; autorizar dentro de _bloqueo. FuenteSintetica atributos públicos. tests autorizar=lambda *args: args in autorizaciones claves (E,m,huella,testigo); test_s8; test_s7; s.autorizar=None.
+- Spec: P3 inyectado deny-by-default, no aprobado=true/token; "autorización confiable ligada a elección, mesa y contenido exacto"; P4 misma clave y contenido; auth cada solicitud; contenido normalizado (elección,mesa,total,conteos ordenados,referencias); plan "autorizador vinculado al contenido"; "autorización podrá evaluar la evidencia interna exacta sin divulgarla"; orden sintaxis→fuente/estado/acta→autorización antes de resolver→integridad→atomicidad.
+- Cumplimiento verificado: sintaxis; _acta PUBLICADA+verificar_acta+_comprobar_conteos antes; autorizar antes de resolver; no eleccion extra; deny-by-default; APROBACION_REQUERIDA; cada publicar re-autoriza; CONFLICTO si contenido distinto; anterior intacto; check+create bajo RLock; consultar no exige escritura pero revalida; PublicacionMesa sin filas/identidades.
+- Brecha demostrable: autorizar recibe 4 valores no propuesta/conteos/total/contenido; invocado antes de desglose recomputar evidencia/_comprobar_filas/reconciliación/_comprobar_conteos; autorizar que sólo mira testigo no verifica por-mesa sin acceso a fuente; testigo crudo pre-verificación; acta.huella global ≠ huella por mesa; acta local + desglose re-lee self.acta. PublicacionMesa.evidencia=testigo; acta=huella. 
+- Brecha autorizar malformado: not self.autorizar(...); truthy no-bool→aprobado; None→APROBACION_REQUERIDA; autorizar lanzando→crudo no APROBACION_REQUERIDA/DATOS_INCONSISTENTES; sin efecto; self.autorizar público reasignable; callback dentro de lock.
+- Propuesta: autorizar(e,m,contenido normalizado) tras verificación integral; exigir is True; try/except→APROBACION_REQUERIDA; acta snapshot; testigo verificado; no reasignable; no callback bajo lock. Prueba S8+repetición+testigo forjado+_acta pasa pero desglose rechaza. P1-P6 pendientes.
+
+D7 — verificar_acta no envuelto; _acta re-lee self.acta; _comprobar_conteos una vez
+- Categoría: fuente / contrato de errores. Severidad: Bajo-Medio.
+- Archivo/línea: fuentes_mesa.py comprobar_acta L43-53 L50 if not self.verificar_acta(...); _comprobar_conteos L52,L55-61; _acta L44-47; _proyeccion L49-51→desglose L91 re-lee self.acta.conteos.
+- Evidencia/prueba: verificar_acta inyectado; si lanza (KeyError,TypeError,ValueError,AttributeError) propaga crudo no ErrorMesa('DATOS_INCONSISTENTES'); fitness.simular_auditoria.verificar captura (KeyError,TypeError,ValueError)→False pero verificar_acta arbitrario no; tests lambda False + verificar(paquete,huella); _comprobar_conteos sobre self.acta; desglose no re-_comprobar_conteos. Ver D8.
+- Propuesta: try ok=self.verificar_acta(...) except...→ok=False; ok is True; re-_comprobar_conteos en desglose. Prueba verificar_acta que lanza KeyError.
+
+D8 — No hay instantánea coherente; TOCTOU; _bloqueo no protege fuente; FuenteSintetica mutable (nota conocida re-etiquetada; no afirma nueva explotación en CPython)
+- Categoría: concurrencia / fuente. Severidad: Medio.
+- Archivo/línea: _acta L44-47; publicar L55-67; consultar L69-79; _proyeccion L49-51; _bloqueo L34 RLock; _publicaciones; publicaciones L36-39 MappingProxyType(dict(...)); _acta retorna self.acta; desglose L85-93 re-lee self.acta,self.filas,self.mesas,self.testigo,self.acta.conteos; _comprobar_conteos L52,_comprobar_catalogo L72,_comprobar_filas L88,evidencia L89,Counter L91 re-leen; _proyeccion self.fuente.testigo; FuenteSintetica L32-93 no frozen atributos públicos; otros hilos no toman _bloqueo para mutar fuente.
+- Spec/plan: plan sección crítica protege comprobación y creación sólo publicaciones; riesgo vista obsoleta/TOCTOU (misma versión/bloqueo compartido lectores y escritores); "producción requeriría instantánea coherente, bloqueo compartido y persistencia". tests mutan f.acta/f.filas/f.testigo/f.verificar_acta/f.mesas; _acta+_proyeccion revalidan; test_s3 concurrencia 8 hilos idénticos→1 publicación no mutación concurrente fuente.
+- No reproducido bajo hilos en CPython con fuente estable; consultar revalida DATOS_INCONSISTENTES; no promete durabilidad/unicidad cross-process. 
+- Propuesta: fuente inmutable + snapshot coherente + bloqueo compartido + re-validar + persistencia + lock cross-process + fuente no público. Prueba hilo mutador. 
+
+D9 — _proyeccion crea PublicacionMesa(uuid4(),...) temporal en consultar (trabajo innecesario; nota conocida)
+- Categoría: eficiencia / claridad. Severidad: Bajo.
+- Archivo/línea: resultados_mesa.py _proyeccion L49-51 uuid4, contenido L25-26; consultar L77 anterior.contenido() != self._proyeccion(...).contenido().
+- Evidencia: consultar construye proyección temporal con uuid4 nuevo; contenido excluye id; no cambia ID almacenado; anterior intacto. test_revision_consulta_no_devuelve_publicacion_obsoleta; test_s3. No defecto.
+- Propuesta: comparar tupla (e,m,conteos,acta,evidencia) sin construir PublicacionMesa/uuid4. No cambio. 
+
+==================================================================
+2. RIESGOS (no defectos demostrables de salida; conformidad/privacidad; P1–P6 pendientes)
+==================================================================
+
+R-Fuente/origen (incl. nota conocida):
+- evidencia sha256 "autocreada" (fuentes_mesa.evidencia L26-29); desglose L89 evidencia(...) != testigo; testigo inyectado no de canal confiable; tests testigo=evidencia(...); hash autocreado no acredita origen real. testigo no ligado a acta; PublicacionMesa.evidencia=testigo. _comprobar_filas + reconciliación Counter==dict(acta.conteos) + _comprobar_conteos + verificar_acta. verificar_acta inyectado; fitness.simular_auditoria.verificar comprueba listado canónico+sha256+total_votos+totales no mesa (ADR-008 intacto, no se añade mesa_id); fitness doc "copia externa...no se publica realmente". P5; plan canal confiable pendiente; origen real no acreditado. NOTA CONOCIDA.
+- _comprobar_conteos no re-verifica acta.huella; _comprobar_catalogo no re-canonicaliza eleccion; _comprobar_filas fila.voto no restringe contenido/ASCII; no se devuelve pero sintético; no rechaza datos personales. NOTA.
+- FuenteSintetica no es FuenteElectoral/MCP; "puente de lectura" no implementado (plan revisar fitness; si incompatible no copiar algoritmo). 
+
+R-Autorización: ver D6; P3/P4 no acreditados; autorizar sintético en tests; "mecanismo real de identidad pendiente"; consultar no exige escritura pero revalida.
+
+R-Privacidad: P6 conteos pequeños inferencia (spec/plan); no se inventa umbral; mesa sin votos total0; unknown vs MESA_NO_PUBLICADA; PublicacionMesa no expone filas/estudiantes/voto; test_s1; conteos UUID candidato no votante; Fila no sale; ErrorMesa sólo código; sha; Catalogo; PublicacionMesa.estado PUBLICADA; no datos reales; Estudiante no tocado. Pendiente validar umbrales P6.
+
+R-Concurrencia: _bloqueo RLock reentrante; _publicaciones copia; PublicacionMesa frozen; check+create atómico publicar; P4 anterior.contenido; publicaciones. Sólo una instancia; no procesos; no fuente; no durabilidad. D8. Catalogo D5. autorizar dentro lock. test_s3_s7.
+
+R-Conformidad P1–P6 (no aprobar):
+- P1 regex ^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$ re.fullmatch; no trim/transliterar; ASCII; casefold; ceros iniciales; guiones MESA-A01≠MESA-A1; alias; clave (eleccion,casefold); colisión; Catalogo; _entrada; uuid_canonico; mesa canónica. D3/D5; Catalogo no integrado; eleccion UUID canónico.
+- P2 registrada+fuente completa sin votos total0; no fabricar; no inferir; ausencia≠cero; MESA_NO_ENCONTRADA; MESA_NO_PUBLICADA. test_s2; test_desglose_mesa_vacia_registrada; test_s10. D3.
+- P3 inyectado deny-by-default; no aprobado=true/token; not self.autorizar. D6.
+- P4 misma clave+contenido→original; id conservado; diferente→CONFLICTO_PUBLICACION; auth cada solicitud; atómico; contenido normalizado (eleccion,mesa,conteos,acta,evidencia)+total-derivable+sorted; no metadatos; repetición intacta. anterior; contenido; _proyeccion. D4/D6.
+- P5 agregados anónimos por mesa fuente explícita; sintético; no cambiar emisión; no inventar; no mesa_id en ADR-008; verificar inyectado; no conciliación real. 
+- P6 no listados individuales/identidades; conteos pequeños; no umbral. 
+- PublicacionMesa estado='PUBLICADA'; _proyeccion. 
+- P1–P6 pendientes de validación humana; no se aprueba. 
+
+==================================================================
+3. CONFORMIDAD calidad/revision_pr.md (comparación, no tickar; no aprobación)
+==================================================================
+
+- [ ] Especificación y alcance autorizados; spec/plan/tasks. spec "Borrador asistido por IA — pendiente de revisión del equipo"; P1–P6 pendientes; tasks revisión humana pendiente; sin push/merge/PR; no se infiere autorización; HU-L12-01 no aprobada.
+- [ ] Reutiliza dominio, contratos, ADR; no modifica reglas. EstadoEleccion,UUID,PUBLICADA,ErrorMesa,fitness.simular_auditoria.verificar inyectado,no copiado; Escrutada.publicar_resultados no llamado; no toca estados/servicio/externos/dominio/eventos; no amplía MCP; ADR-003/006/007/008/011 intactos. Pero PublicacionMesa no valida (D4); Catalogo no integrado (D5); FuenteSintetica ad-hoc; evidencia separada; _comprobar_conteos errores (D1); desglose (D3).
+- [ ] TDD rojo/verde; pruebas previas intactas. t1-rojo,T2-T5,t4-rojo; no test borrado/xfail. test_mesa_desconocida_resolver_antes_de_desglose débil inalcanzable (D3); test_s8 muta s.autorizar; test_s9 muta f.* (D8); no test malformed Acta.conteos (D1), Fila junk (D2), desglose unknown (D3), PublicacionMesa inválida (D4), Catalogo concurrencia (D5), autorizar contenido/throw/truthy (D6), verificar_acta throw (D7). P1–P6 no validados; tasks honesto.
+- [ ] Siete compuertas; alcance, versiones, fallos, métricas. t6/e4 registrados 7/7; pytest reproducido; sandbox del revisor sin pytest-cov/ruff/bandit; agente con venv real ejecuta 7/7; no CI remota; fallos registrados; no silencia; calidad no editada.
+- [ ] Cobertura >=85% objetivo src/votacion; complejidad máx B sin exclusiones. t6 94.84%; radon; no exclusiones; cobertura no equivale corrección; huecos D1-D7 no cubiertos. 
+- [ ] Bandit revisado; sin supresiones globales. no nosec; bandit --ignore-nosec; no cambios sensibles. 
+- [ ] Sin secretos ni datos personales; q intacto; evidencias históricas intactos. sintéticos; sha; ErrorMesa; q no tocado; antes/ no usado; evidencias no modificadas; sin secretos. 
+- [ ] Dependencias legítimas, necesarias, fijadas. sin nuevas; stdlib+src.votacion; calidad/requirements.txt. 
+- [ ] Local vs CI remota; deuda heredada. no prometer siete verdes; CI remota no ejecutada; deuda; t4 registrada. 
+- [ ] Diff revisado; riesgos; aprobación humana antes de integrar. revisado; NO aprobación; NO revisión humana. 
+
+==================================================================
+4. REGRESIONES
+==================================================================
+
+- Committed BASE..HEAD: sin regresión observable. Sólo adiciones; no emisión/estados/acta/MCP/ADR; no test eliminado/xfail; publicar anterior bloqueo tras T5; tasks T4 temporal; pytest committed 254 vs working tree +3 E4; BASE 216; no pérdida.
+- Riesgo si se tocan FuenteSintetica/desglose: ServicioMesas ordena _acta→autorizar→resolver→_proyeccion; _comprobar_*; P4 contenido; _bloqueo. No cambiar sin preservar S1–S10. Catalogo no usado; endurecer no rompe. PublicacionMesa __post_init__ no rompe _proyeccion si construye válido. D1/D2/D3/D7 cambian sólo tipo de excepción, no salida. D8/D9 no cambian estado.
+- Deuda: Catalogo, evidencia auto, verificar_acta, testigo, no persistencia, no MCP real, P1–P6, t4. 
+
+==================================================================
+5. LIMITACIONES DE ESTA REVISIÓN
+==================================================================
+
+- Sólo BASE..HEAD committed + e4-diff.txt + working tree informado; no se editó. No CI; no full python calidad/verificar.py en sandbox del revisor; re-pruebas selectivas. No se valida P1–P6; no se aprueba humanamente; no se declara productivo; no se afirma origen real/conteos pequeños/P6. No se inventa evidencia. git diff re-generado idéntico. antes/ no revisado como vigente. No se toca q. 
+
+CONCLUSIÓN: BASE..HEAD no introduce regresiones sobre funcionalidad existente ni rompe restricciones; mecanismos P1–P4 y orden sintaxis→fuente/acta→autorización→mesa→integridad→atomicidad, PublicacionMesa frozen, RLock, check+create, contenido, CONFLICTO, MESA_NO_*, RESULTADOS_NO_PUBLICADOS, ACTA_NO_DISPONIBLE, DATOS_INCONSISTENTES, FUENTE_NO_DISPONIBLE, APROBACION_REQUERIDA presentes; pero hay defectos demostrables de contrato/validación (D1,D2,D3,D4,D5) y autorización/fuente/concurrencia (D6,D7,D8) y riesgos pendientes; P1–P6 no validadas; checklist revision_pr.md no satisfecho; NO aprobación; NO revisión humana.

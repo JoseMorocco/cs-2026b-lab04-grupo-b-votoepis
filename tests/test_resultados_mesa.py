@@ -137,3 +137,31 @@ def test_s10_no_publicada():
     _, s = fixture()
     with pytest.raises(ErrorMesa, match='MESA_NO_PUBLICADA'):
         consultar(s, 'mesa-cero')
+
+
+def test_fuente_ausente_y_eleccion_desconocida():
+    with pytest.raises(ErrorMesa, match='FUENTE_NO_DISPONIBLE'):
+        publicar(ServicioMesas(None))
+    _, s = fixture()
+    with pytest.raises(ErrorMesa, match='ELECCION_NO_ENCONTRADA'):
+        s.consultar(str(UUID(int=999)), 'MESA-A01')
+
+
+def test_revision_datos_ausentes_y_catalogo_corrupto():
+    f, s = fixture()
+    f.filas = None
+    with pytest.raises(ErrorMesa, match='DATOS_INCONSISTENTES'):
+        publicar(s)
+    f, s = fixture()
+    f.mesas += ('mesa-a01',)
+    with pytest.raises(ErrorMesa, match='DATOS_INCONSISTENTES'):
+        publicar(s)
+
+
+def test_revision_consulta_no_devuelve_publicacion_obsoleta():
+    f, s = fixture()
+    publicar(s)
+    f.filas = (replace(FILAS[0], mesa='mesa-a02'),) + FILAS[1:]
+    f.testigo = evidencia(E, f.mesas, f.filas)
+    with pytest.raises(ErrorMesa, match='DATOS_INCONSISTENTES'):
+        consultar(s)
