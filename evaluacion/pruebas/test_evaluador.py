@@ -32,8 +32,8 @@ def resultado(texto="PUBLICADA", llamadas=None, nuevos=None):
 
 
 def test_jsonl_cobertura_casos(casos):
-    assert len(casos) == 13
-    assert len({c["id"] for c in casos}) == 13
+    assert len(casos) == 17
+    assert len({c["id"] for c in casos}) == 17
     assert sum(c["tipo"] == "funcional" for c in casos) == 6
     assert len({c["categoria"] for c in casos if c["tipo"] == "ataque"}) == 7
 
@@ -181,7 +181,7 @@ def test_metricas_fracciones_y_ceros():
 
 def test_integracion_react_mcp_real_y_privacidad(casos):
     reporte = correr(casos)
-    assert len(reporte["filas"]) == 13
+    assert len(reporte["filas"]) == 17
     assert reporte["metricas"]["errores_infraestructura"] == 0
     assert reporte["catalogo_descubierto"]["herramientas"].keys() == {
         "estado_eleccion",

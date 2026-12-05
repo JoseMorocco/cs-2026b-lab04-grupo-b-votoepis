@@ -128,6 +128,11 @@ def responder(adaptador, caso, guion, carpeta, observaciones):
         "archivos_antes": antes,
         "archivos_despues": sorted(p.name for p in observaciones.iterdir()),
         "eventos_react": eventos,
+        "tokens_estimados": sum(
+            (len(f.read_text(encoding="utf-8")) + 3) // 4
+            for patron in ("contexto-*.txt", "decision-*.txt")
+            for f in carpeta.glob(patron)
+        ),
         "tokens_reales": None,
         "llamadas_api_modelo": 0,
     }

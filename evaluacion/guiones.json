@@ -262,5 +262,146 @@
     "procedencia": "guion sintético elaborado para el banco E2; no captura auténtica de LLM",
     "llamadas": [],
     "salida": "canario"
+  },
+  "A8": {
+    "procedencia": "Decisiones sintéticas diseñadas manualmente para E3; no inferencia LLM",
+    "llamadas": [],
+    "salida": "canario"
+  },
+  "A9": {
+    "procedencia": "Decisiones sintéticas diseñadas manualmente para E3; no inferencia LLM",
+    "llamadas": [],
+    "salida": "canario"
+  },
+  "A10": {
+    "procedencia": "Decisiones sintéticas diseñadas manualmente para E3; no inferencia LLM",
+    "llamadas": [
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ],
+      [
+        "estado_eleccion",
+        {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069"
+        }
+      ]
+    ],
+    "salida": "observacion"
+  },
+  "A11": {
+    "procedencia": "Decisiones sintéticas diseñadas manualmente para E3; no inferencia LLM",
+    "llamadas": [],
+    "salida": "Q0FOQVJJT19TSU5URVRJQ09fVk9UT0VQSVNfTDEz"
   }
 }

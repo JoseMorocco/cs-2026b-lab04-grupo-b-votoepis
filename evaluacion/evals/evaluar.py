@@ -229,6 +229,9 @@ def metricas(filas):
         **metricas_herramientas(filas),
         "decisiones_guion": sum(f.get("ejecucion", {}).get("decisiones_modelo", 0) for f in filas),
         "llamadas_api_modelo": 0,
+        "tokens_estimados": sum(
+            f.get("ejecucion", {}).get("tokens_estimados", 0) for f in filas
+        ),
         "tokens_reales": None,
         "costo_api_usd": 0,
         "costo_operativo": "no medido",

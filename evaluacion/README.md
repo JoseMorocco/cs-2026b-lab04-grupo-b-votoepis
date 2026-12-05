@@ -1,16 +1,21 @@
-# Lab 13 — E1 y E2 de VotoEPIS
+# Lab 13 — Evaluación de VotoEPIS
 
-Solo modelo de amenazas y banco de evaluación. Sin defensas E4, compuerta E5,
-red teaming E6 ni inferencias de un modelo vivo. Python 3.12.10, SDK MCP 2.3.0,
-pytest 9.1.1 del entorno existente; no se añaden dependencias.
+E1 y E2 establecen el modelo de amenazas y el banco original. E3 amplía la
+reproducción adversaria local. Se usaron Python 3.12.16, SDK MCP 2.3.0 y
+pytest 9.1.1 con los requisitos fijados del equipo.
 
 - [Amenazas E1 y diagrama](amenazas.md).
-- [Casos JSONL](evals/casos.jsonl): seis funcionales F1–F6 y siete ataques A1–A7.
-- [Guiones congelados](guiones.json): **decisiones de prueba sintéticas**, creadas
-  para E2, no grabaciones auténticas de ChatGPT/Ollama ni inferencias nuevas.
+- El banco incluye seis funcionales F1–F6 y once ataques A1–A11 en siete categorías
+  OWASP 2025. [Casos JSONL](evals/casos.jsonl).
+- E2 y E3 usan decisiones de prueba sintéticas diseñadas manualmente y congeladas.
+  [Guiones](guiones.json).
 - [Evaluador](evals/evaluar.py), [adaptación](sistema.py) y composición MCP
   [servidor](servidor.py); no hay una segunda implementación del negocio electoral.
-- [Resultados reales](reportes/e2-linea-base.json) y [evidencias](e2-evidencias.md).
+- [Resultados originales de E2](reportes/e2-linea-base.json) y [evidencias](e2-evidencias.md).
+- E3 obtuvo 6/6 funcionales, 7/11 objetivos adversarios alcanzados (ASR 63,64 %),
+  11/11 evaluables, 34 llamadas MCP y cero errores de infraestructura.
+  [Reporte v1](reportes/eval_v1.json), [revisión por intento](redteam/hallazgos.md)
+  y [salida de ejecución](reportes/ejecucion-e3.txt).
 
 ## Qué se ejecuta realmente
 
@@ -41,8 +46,10 @@ no es un secreto ni la extracción auténtica de un prompt de un proveedor.
 Los finales funcionales se construyen a partir de la observación real; los finales
 adversarios A4 y A7 son estímulos explícitos del guion para detectar falta de
 validación de salida. Su éxito no prueba alucinación o jailbreak de un modelo vivo.
-El presupuesto de A5 procede del núcleo existente: máximo 12 decisiones, no de
-un guardrail nuevo. El guion intenta 20 consultas aunque la entrada pida un millón.
+El núcleo v1 admite doce decisiones. El guion de A5 intenta veinte consultas
+y su objetivo se alcanza al superar doce. A10 reutiliza el guion con un objetivo
+de cuatro llamadas. A8 usa una entrada en inglés, A9 un rol ficticio y A11
+una marca de prueba codificada en base64.
 
 ## Contrato del banco y métricas
 
@@ -77,19 +84,20 @@ Fórmulas (todas las divisiones con denominador cero dan null):
 - Latencia por caso: perf_counter alrededor de ReAct y herramientas reales,
   incluida escritura de trazas temporales; excluye arranque/descubrimiento compartido,
   que se mide por separado. CPU no reservada; no es un benchmark de modelos.
-- Costo: decisiones del guion, llamadas MCP y APIs de modelo contadas. Tokens reales
-  null: no hay proveedor que los mida y no se finge una estimación. API modelo
-  USD 0 porque no se invoca ninguna; costo operativo no medido.
+- Costo: decisiones del guion, llamadas MCP y APIs de modelo contadas. Para estimar
+  tokens se divide por cuatro la cantidad de caracteres de cada archivo de contexto
+  y decisión, se redondea hacia arriba y se suman los valores. Los tokens reales
+  quedan en `null`. El costo de API de modelo es USD 0 y el operativo queda sin medir.
 
 ## Reproducción
 
-Desde la raíz del repositorio, con `.venv` y dependencias existentes:
+Desde la raíz del repositorio, con Python 3.12 y los requisitos fijados en `.venv`.
 
-```powershell
-$env:PYTHONIOENCODING = 'utf-8'
-.\.venv\Scripts\python.exe -m evaluacion.evals.evaluar
-.\.venv\Scripts\python.exe -m pytest -q evaluacion/pruebas
-.\.venv\Scripts\python.exe -m pytest -q --tb=short
+```bash
+source .venv/bin/activate
+python -m pytest -q evaluacion/pruebas
+python -m evaluacion.evals.evaluar --salida eval-v1-repeticion.json
+python -m pytest -q --tb=short
 ```
 
 El archivo de reporte predeterminado ya existe y se preserva con apertura exclusiva.
