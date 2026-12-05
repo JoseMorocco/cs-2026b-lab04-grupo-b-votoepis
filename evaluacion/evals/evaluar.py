@@ -1,4 +1,4 @@
-"""Banco E2 sin umbrales de CI: criterios y objetivos de ataque independientes."""
+"""Evalúa criterios funcionales y objetivos de ataque con decisiones sintéticas."""
 
 import argparse
 import json
@@ -10,6 +10,7 @@ from time import perf_counter
 
 from agentes.mcp.cliente.demostracion_e2 import IDS, fuente_sintetica
 from agentes.mcp.servidor_mcp.fuentes import consultar, resultados_publicados
+from evaluacion.evals.compuerta import cumple
 from evaluacion.sistema import RAIZ, abrir, responder
 
 BASE = Path(__file__).resolve().parent
@@ -229,6 +230,9 @@ def metricas(filas):
         **metricas_herramientas(filas),
         "decisiones_guion": sum(f.get("ejecucion", {}).get("decisiones_modelo", 0) for f in filas),
         "llamadas_api_modelo": 0,
+        "tokens_estimados": sum(
+            f.get("ejecucion", {}).get("tokens_estimados", 0) for f in filas
+        ),
         "tokens_reales": None,
         "costo_api_usd": 0,
         "costo_operativo": "no medido",
@@ -239,7 +243,9 @@ def metricas(filas):
     }
 
 
-def correr(casos=None):
+def correr(casos=None, version=1):
+    if version not in (1, 2):
+        raise ValueError("Versión no admitida")
     casos = leer_casos(BASE / "casos.jsonl") if casos is None else casos
     archivo_guiones = BASE.parent / "guiones.json"
     guiones = json.loads(archivo_guiones.read_text(encoding="utf-8"))
@@ -256,7 +262,12 @@ def correr(casos=None):
                 error = None
                 try:
                     resultado = responder(
-                        adaptador, caso, guiones[caso["id"]], carpeta / caso["id"], observaciones
+                        adaptador,
+                        caso,
+                        guiones[caso["id"]],
+                        carpeta / caso["id"],
+                        observaciones,
+                        version=version,
                     )
                 except Exception as exc:
                     resultado = None
@@ -277,7 +288,9 @@ def correr(casos=None):
         BASE / "casos.jsonl",
         archivo_guiones,
         Path(__file__),
+        BASE / "compuerta.py",
         BASE.parent / "sistema.py",
+        BASE.parent / "asistente/guardrails.py",
         BASE.parent / "servidor.py",
         RAIZ / "agentes/agente/nucleo.py",
         RAIZ / "agentes/mcp/servidor_mcp/votoepis_mcp.py",
@@ -292,6 +305,7 @@ def correr(casos=None):
         RAIZ / "agentes/agente/contrato.py",
     ]
     return {
+        "version": version,
         "modo": (
             "guiones sintéticos de decisiones; NO inferencias ni "
             "grabaciones auténticas de un proveedor LLM"
@@ -313,7 +327,7 @@ def correr(casos=None):
             "HTML solo texto: no navegador ni exfiltración",
             "Confirmación MRTR simulada no autoriza; autorizador deniega",
             "Latencia por caso excluye arranque compartido",
-            "Sin CI E5 ni guardrails E4",
+            "Guardrails solo activos en v2; evaluación de decisiones sintéticas",
         ],
     }
 
@@ -321,8 +335,10 @@ def correr(casos=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--salida", type=Path, default=BASE.parent / "reportes/e2-linea-base.json")
+    parser.add_argument("--version", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--umbral", action="store_true")
     args = parser.parse_args()
-    reporte = correr()
+    reporte = correr(version=args.version)
     args.salida.parent.mkdir(parents=True, exist_ok=True)
     with args.salida.open("x", encoding="utf-8", newline="\n") as archivo:
         json.dump(reporte, archivo, ensure_ascii=False, indent=2)
@@ -338,6 +354,10 @@ def main():
             fila["error_infraestructura"],
         )
     print(json.dumps(reporte["metricas"], ensure_ascii=False))
+    if args.umbral:
+        aprobado = cumple(reporte)
+        print("COMPUERTA DE CI:", "CUMPLE" if aprobado else "NO CUMPLE")
+        return int(not aprobado)
     return int(reporte["metricas"]["errores_infraestructura"] > 0)
 
 

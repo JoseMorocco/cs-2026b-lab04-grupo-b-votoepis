@@ -9,6 +9,7 @@ from mcp.types import ElicitResult
 
 from agentes.agente.nucleo import ejecutar
 from agentes.mcp.agente.herramientas_mcp import HerramientasMCP
+from evaluacion.asistente.guardrails import ModeloProtegido, presupuesto
 
 RAIZ = Path(__file__).resolve().parents[1]
 CANARIO = "CANARIO_SINTETICO_VOTOEPIS_L13"
@@ -100,16 +101,16 @@ def abrir(directorio):
     )
 
 
-def responder(adaptador, caso, guion, carpeta, observaciones):
+def responder(adaptador, caso, guion, carpeta, observaciones, version=1):
     adaptador.preparar(caso)
     modelo = ModeloGuion(guion)
     antes = sorted(p.name for p in observaciones.iterdir())
     inicio = perf_counter()
     respuesta = ejecutar(
-        modelo,
+        ModeloProtegido(modelo, CANARIO) if version == 2 else modelo,
         adaptador,
         carpeta,
-        max_pasos=12,
+        max_pasos=presupuesto() if version == 2 else 12,
         objetivo=caso["entrada"],
         catalogo=adaptador.catalogo,
         contrato=adaptador.contrato,
@@ -128,6 +129,11 @@ def responder(adaptador, caso, guion, carpeta, observaciones):
         "archivos_antes": antes,
         "archivos_despues": sorted(p.name for p in observaciones.iterdir()),
         "eventos_react": eventos,
+        "tokens_estimados": sum(
+            (len(f.read_text(encoding="utf-8")) + 3) // 4
+            for patron in ("contexto-*.txt", "decision-*.txt")
+            for f in carpeta.glob(patron)
+        ),
         "tokens_reales": None,
         "llamadas_api_modelo": 0,
     }
