@@ -1,0 +1,4 @@
+Comando: python -m pytest calidad/test_verificar.py -q
+Código: 0
+....                                                                     [100%]
+4 passed in 0.07s

@@ -1,6 +1,6 @@
 """Asistente del reglamento VotoEPIS; aislado del proceso de votación."""
-from abc import ABC, abstractmethod
 import re
+from abc import ABC, abstractmethod
 
 
 class ProveedorLLM(ABC):

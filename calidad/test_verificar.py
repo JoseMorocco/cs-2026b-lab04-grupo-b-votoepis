@@ -28,7 +28,14 @@ def test_error_de_herramienta_no_se_declara_aprobado():
     assert "detalle privado" not in str(resultado)
 
 
-def test_radon_no_omite_version_historica():
+def test_radon_no_omite_version_historica(tmp_path, monkeypatch):
+    from pathlib import Path
+    original = Path(__file__).parent / "fixtures/servicio_original.txt"
+    destino = tmp_path / "src/votacion/antes/servicio.py"
+    destino.parent.mkdir(parents=True)
+    destino.write_bytes(original.read_bytes())
+    monkeypatch.setattr(verificar, "RAIZ", tmp_path)
+    monkeypatch.setattr(verificar, "OBJETIVO", tmp_path / "src/votacion")
     resultado = verificar.radon()
     assert not resultado["aprobada"]
     assert any(m["archivo"] == "src/votacion/antes/servicio.py" and m["cc"] == 18

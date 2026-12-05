@@ -1,0 +1,44 @@
+{
+  "rama": "lab12-e1-e2",
+  "autorizacion": "usuario, encargo actual",
+  "archivos_previos_modificados_en_aplicacion": [
+    "docs/lab12/e1-correccion-compuertas.md",
+    "calidad/test_verificar.py",
+    "src/votacion/antes/servicio.py"
+  ],
+  "demas_archivos_previos_preservados_por_sha256": true,
+  "fixture_sha256": "28132e65a13c0994e8a2559e91b85471d2a6ae82b22888829b361c2ab0ed4301",
+  "fixture_emitir_voto_cc": 18,
+  "metodos_refactorizados": [
+    {
+      "nombre": "__init__",
+      "cc": 1
+    },
+    {
+      "nombre": "emitir_voto",
+      "cc": 10
+    },
+    {
+      "nombre": "_consultar_habilitacion",
+      "cc": 3
+    },
+    {
+      "nombre": "_habilitacion_local",
+      "cc": 4
+    },
+    {
+      "nombre": "_habilitacion_academica",
+      "cc": 4
+    }
+  ],
+  "codigo_sha256": {
+    "src/votacion/antes/servicio.py": "20803dcf3157ca255692fa0c28c17a01d375e4f5b7e85fd8935cf98e6399987c",
+    "calidad/test_verificar.py": "6e480b6957dc79b06e9b12057903752de77db91da309ad42f7d1ca1645f7f3fb",
+    "src/votacion/dominio.py": "536f81b83cfc3f13a589185530733ebb0dc1e9e4c8b4ee316b8be940d0f441a8",
+    "src/votacion/ia.py": "56768155e4113a4d2b88248a2a5e951c02d5067876f575100a6bd431c43e7d50",
+    "tests/test_caracterizacion_historica.py": "332d0086e8c6bc46bb12f233ebc2783fdb690dfbcbd82ab7b6ca405751798685",
+    "calidad/verificar.py": "c164c3fbee8b636fda7da11fa74f3135d8a7b25216446d368a9a92f7d1e730a3",
+    "calidad/requirements.txt": "bdd0da98861c93f6550b8d8a0c16d9faf866fac1e6f8ae1ab752d31cad691f84",
+    "pyproject.toml": "6625975b78082db096217121799e7c645afa46af6b0500a526525290777edb8b"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "entorno": "rama real lab12-e1-e2",
+  "autorizacion": "otorgada por el usuario en el encargo actual; no atribuida a integrantes",
+  "ejecuciones": [
+    {
+      "verificacion": "caracterizacion",
+      "comando_python": [
+        "-m",
+        "pytest",
+        "tests/test_comportamiento.py",
+        "tests/test_caracterizacion_historica.py",
+        "-q"
+      ],
+      "codigo_salida": 0,
+      "salida": "e1-final-caracterizacion.txt"
+    },
+    {
+      "verificacion": "controles",
+      "comando_python": [
+        "-m",
+        "pytest",
+        "calidad/test_verificar.py",
+        "-q"
+      ],
+      "codigo_salida": 0,
+      "salida": "e1-final-controles.txt"
+    },
+    {
+      "verificacion": "compuertas",
+      "comando_python": [
+        "calidad/verificar.py",
+        "--salida",
+        "docs/lab12/e1-compuertas-finales.json"
+      ],
+      "codigo_salida": 0,
+      "salida": "e1-final-compuertas.txt"
+    },
+    {
+      "verificacion": "ruff",
+      "comando_python": [
+        "-m",
+        "ruff",
+        "check",
+        "src/votacion"
+      ],
+      "codigo_salida": 0,
+      "salida": "e1-final-ruff.txt"
+    },
+    {
+      "verificacion": "radon",
+      "comando_python": [
+        "-m",
+        "radon",
+        "cc",
+        "src/votacion",
+        "-s",
+        "-j"
+      ],
+      "codigo_salida": 0,
+      "salida": "e1-final-radon.txt",
+      "cc_maximo": 10,
+      "cumple_limite_10": true
+    },
+    {
+      "verificacion": "suite",
+      "comando_python": [
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short"
+      ],
+      "codigo_salida": 0,
+      "salida": "e1-final-suite.txt"
+    }
+  ]
+}
