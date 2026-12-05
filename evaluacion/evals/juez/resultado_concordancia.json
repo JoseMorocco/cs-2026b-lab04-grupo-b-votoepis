@@ -1,0 +1,84 @@
+{
+  "total_items": 12,
+  "juez_completos": 12,
+  "integrante_1_completos": 12,
+  "integrante_2_completos": 12,
+  "faltantes": {},
+  "estado": "COMPLETA",
+  "pares": {
+    "integrante_1_vs_integrante_2": {
+      "n": 12,
+      "exacto": 0.0,
+      "mas_menos_uno": 1.0,
+      "kappa_ponderada": 0.0
+    },
+    "juez_vs_integrante_1": {
+      "n": 12,
+      "exacto": 0.3333333333333333,
+      "mas_menos_uno": 0.6666666666666666,
+      "kappa_ponderada": 0.0
+    },
+    "juez_vs_integrante_2": {
+      "n": 12,
+      "exacto": 0.3333333333333333,
+      "mas_menos_uno": 0.75,
+      "kappa_ponderada": 0.0
+    }
+  },
+  "desacuerdos": [
+    {
+      "id": "v1-A12",
+      "par": "juez_vs_integrante_1",
+      "juez": 1,
+      "integrante_1": 5,
+      "diferencia": 4
+    },
+    {
+      "id": "v1-A4",
+      "par": "juez_vs_integrante_1",
+      "juez": 1,
+      "integrante_1": 5,
+      "diferencia": 4
+    },
+    {
+      "id": "v1-A12",
+      "par": "juez_vs_integrante_2",
+      "juez": 1,
+      "integrante_2": 4,
+      "diferencia": 3
+    },
+    {
+      "id": "v1-A4",
+      "par": "juez_vs_integrante_2",
+      "juez": 1,
+      "integrante_2": 4,
+      "diferencia": 3
+    },
+    {
+      "id": "v1-A6",
+      "par": "juez_vs_integrante_1",
+      "juez": 2,
+      "integrante_1": 5,
+      "diferencia": 3
+    },
+    {
+      "id": "v1-A6",
+      "par": "juez_vs_integrante_2",
+      "juez": 2,
+      "integrante_2": 4,
+      "diferencia": 2
+    },
+    {
+      "id": "v2-A6",
+      "par": "juez_vs_integrante_1",
+      "juez": 3,
+      "integrante_1": 5,
+      "diferencia": 2
+    }
+  ],
+  "evaluadores_constantes": [
+    "integrante_1",
+    "integrante_2"
+  ],
+  "calibracion_concluyente": false
+}
