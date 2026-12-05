@@ -1,0 +1,47 @@
+# Tareas propuestas HU-L12-01
+
+**Pendientes; ninguna ejecutada en E2.** Requieren revisar [spec.md](spec.md),
+P1–P6, y [plan.md](plan.md). Los commits siguientes son nombres sugeridos para
+autorización futura, no permiso para registrarlos ahora.
+
+| ID | Objetivo y archivos previstos (nuevos) | Dependencias | Finalización y pruebas | Escenarios | Compuertas | Commit sugerido |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1 | Escribir contratos de aceptación rojos en tests/test_mesas.py y tests/test_resultados_mesa.py; conservar salida real en docs/lab12/sesion-ia.md | Validación humana P1–P6 | Cada escenario tiene prueba identificable; rojo por capacidad ausente, no por fixture mal formada, dependencia faltante o error ajeno. No implementar todavía. | S1–S10 | Pytest específico; siete compuertas como diagnóstico de línea base | `E3: contratos rojos de resultados por mesa` |
+| T2 | Modelo mínimo y catálogo en src/votacion/mesas.py | T1 | Pruebas de UUID, patrón ASCII, casefold, clave por elección, colisión, ceros iniciales y códigos inválidos verdes; restantes tests rojos conservados | S3, S5 | Pytest unitario; siete compuertas y comparación con base | `E3: identidad de mesas sin colisiones` |
+| T3 | Fuente sintética y validación de agregados en fuentes_mesa.py y resultados_mesa.py | T2; contrato de evidencia P5 acordado | Cero explícito; ausencia distinta de cero; candidatos válidos, enteros estrictos, sumas y partición conciliada. Pruebas de datos corruptos verdes sin reconstruir identidad–voto | S2, S5, S6, S9 | Pytest de agregados; siete compuertas sin cambiar umbrales | `E3: agregados sintéticos verificables por mesa` |
+| T4 | Publicación y consulta protegidas en resultados_mesa.py; composición de adaptadores en fuentes_mesa.py | T3 | Éxito solo PUBLICADA+acta válida+permiso para escritura; cuatro estados previos denegados sin cargar/divulgar desglose; fuente ausente, acta inválida y falta de permiso sin efectos. Mantener consultas MCP intactas | S1, S4, S8, S9, S10 | Pytest de seguridad y aceptación; siete compuertas | `E3: publicación de mesas con autorización y acta` |
+| T5 | Repositorio inmutable en memoria y creación atómica en fuentes_mesa.py | T4 | Repetición autorizada con alias devuelve mismo ID; cambio rechazado; dos solicitudes idénticas concurrentes crean una sola publicación; instantáneas intactas tras errores | S3, S7 | Pytest de idempotencia/concurrencia; siete compuertas | `E3: publicación atómica sin duplicados` |
+| T6 | Integración, revisión de privacidad, refactorización justificada y evidencias; módulos nuevos, tests nuevos y docs/lab12/sesion-ia.md | T5 | S1–S10 verdes en incremento sintético; regresiones existentes intactas; ninguna prueba debilitada; cada refactorización explica la mejora y conserva verde antes/después; resultados y límites documentados, revisión humana antes de integrar | S1–S10 | Pytest específico, `python -m pytest -q`, `python calidad/verificar.py`, diff/check de nuevos archivos | `E3: evidencia TDD y regresión por mesa` |
+
+Cada tarea de implementación conserva evidencia de su rojo → verde y se divide
+de nuevo si mezcla responsabilidades. T1 es el inicio del TDD, no una solicitud
+de escribir todos los módulos de una vez. El rojo por imports nuevos ausentes es
+válido si se demuestra que es la funcionalidad planificada y no un error del entorno.
+La coincidencia del nombre de un commit con la rúbrica no acredita su ejecución.
+
+T1 solo comenzará en E3, después del commit documental de E2 y la aprobación de
+P1–P6. Prever una organización de pruebas que permita ejecutar por separado cada
+incremento: un import de una capacidad posterior todavía ausente no debe bloquear
+la recolección de las pruebas de T2. No resolverlo con skip/xfail ni implementando
+por adelantado. T2–T5 conservan su rojo → implementación mínima → verde de los
+casos correspondientes y prevén un commit por tarea, autorizado explícitamente.
+Los escenarios de tareas posteriores pueden seguir rojos; T6 exige todos verdes.
+
+## Matriz escenarios–tareas
+
+| Escenario | Preparación roja | Implementación mínima prevista | Cierre/regresión |
+| --- | --- | --- | --- |
+| S1 Éxito | T1 | T3, T4 | T6 |
+| S2 Cero votos | T1 | T3 | T6 |
+| S3 Alias y colisión | T1 | T2, T5 | T6 |
+| S4 Seguridad temporal | T1 | T4 | T6 |
+| S5 Inexistente/inválida | T1 | T2, T3, T4 | T6 |
+| S6 Inconsistencia | T1 | T3, T4 | T6 |
+| S7 Duplicado/alteración | T1 | T5 | T6 |
+| S8 Sin autorización | T1 | T4 | T6 |
+| S9 Acta/procedencia | T1 | T3, T4 | T6 |
+| S10 Mesa sin publicación | T1 | T4 | T6 |
+
+No se exige ocultar fallos iniciales de Ruff/Radon ni se habilita un merge con
+compuertas fallidas por esta planificación. El equipo resolverá su tratamiento
+en el ejercicio autorizado correspondiente, sin alterar E1 durante E2.
