@@ -58,6 +58,11 @@ class ServicioMesas:
                 raise ErrorMesa('APROBACION_REQUERIDA')
             self.fuente.resolver(m)
             propuesta = self._proyeccion(e, m, acta)
+            anterior = self._publicaciones.get((e, m))
+            if anterior is not None:
+                if anterior.contenido() != propuesta.contenido():
+                    raise ErrorMesa('CONFLICTO_PUBLICACION')
+                return anterior
             self._publicaciones[e, m] = propuesta
             return propuesta
 

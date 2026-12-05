@@ -163,3 +163,30 @@ Implementa solo ${input:tarea}. Ejecuta primero la prueba roja relevante y luego
   cobertura APROBADA; **pytest FALLIDA** (S3/S7 rojas por modificación temporal T4);
   dependencias/Ruff/Bandit/Radon/secretos APROBADA; exit 1. Log `docs/lab12/evidencias/t4-verificar.log`.
 - **Commit:** `E3: publicacion de mesas con autorizacion y acta`.
+
+### T5 — Publicación atómica sin duplicados
+
+- **Prompt exacto aplicado:** `.github/prompts/implementar-tarea.prompt.md` con
+  `hu=hu-l12-resultados-mesa`, `tarea=T5`.
+- **Respuesta del asistente (resumen):** sustituir `resultados_mesa.py` por el bloque
+  final completo, restaurando en `publicar` exactamente:
+  `anterior = self._publicaciones.get((e, m))`; si `anterior is not None`:
+  contenido normalizado distinto → `CONFLICTO_PUBLICACION` sin sobrescribir; contenido
+  igual → `return anterior` conservando ID y registro íntegro; repetición **autorizada**
+  siempre; sin permiso `APROBACION_REQUERIDA`; comprobación+creación atómica bajo
+  `RLock` (una sola publicación ante 8 concurrentes; alias no duplica); snapshot defensivo.
+- **Rojo previo T4 conservado:** `docs/lab12/evidencias/t4-rojo-s3-s7.log`
+  (S3/S7 rojas con la modificación temporal T4); no se borran pruebas ni expectativas.
+- **Decisión del equipo:** pendiente (P4 hipótesis; unicidad solo en instancia de memoria;
+  no se promete durabilidad entre procesos ni persistencia; canal confiable pendiente).
+- **Motivo:** idempotencia P4; atomicidad; contenido comparado (elección, mesa, conteos
+  ordenados, referencias de evidencia; no capitalización ni metadatos nuevos);
+  `CONFLICTO_PUBLICACION` no sustituye lo publicado.
+- **Comandos/salidas reales:**
+  - `python -m pytest -q tests/test_resultados_mesa.py -k 's3_s7 or s7_conflicto'`
+    → **2 passed, 18 deselected**, exit 0. Log `docs/lab12/evidencias/t5-s3-s7-verde.log`.
+  - `python -m pytest -q tests/test_mesas.py tests/test_fuentes_mesa.py tests/test_resultados_mesa.py`
+    → **38 passed**, exit 0. Log `docs/lab12/evidencias/t5-verde.log`.
+- **Siete compuertas (`python calidad/verificar.py --salida docs/lab12/evidencias/t5.json`):**
+  **7/7 APROBADA, Resumen: APROBADO**, exit 0. Log `docs/lab12/evidencias/t5-verificar.log`.
+- **Commit:** `E3: publicacion atomica sin duplicados`.

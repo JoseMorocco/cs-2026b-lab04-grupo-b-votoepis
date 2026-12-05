@@ -78,3 +78,9 @@ de equipo declarada). Revisión humana ante integración pendiente. Sin push/mer
   `-k 's3_s7 or s7_conflicto'` → 2 failed (S3/S7); siete compuertas (`t4.json`;
   pytest FALLIDA por S3/S7; cobertura y resto APROBADA). Commit
   `E3: publicacion de mesas con autorizacion y acta`.
+- **T5 — verde:** `resultados_mesa.py` bloque final restaurado exacto;
+  `-k 's3_s7 or s7_conflicto'` → 2 passed; `tests/test_mesas.py tests/test_fuentes_mesa.py
+  tests/test_resultados_mesa.py` → 38 passed; siete compuertas **7/7 APROBADA** (`t5.json`);
+  idempotencia con alias, ID conservado, conflicto sin sobrescritura, atomicidad bajo
+  `RLock`, sin duplicados concurrentes; sin persistencia prometida. Commit
+  `E3: publicacion atomica sin duplicados`.
