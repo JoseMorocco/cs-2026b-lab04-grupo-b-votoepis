@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Comparación antes y después del asistente VotoEPIS (Lab 13)</title>
+  <desc id="desc">Gráfico de barras comparando métricas del asistente VotoEPIS v1 sin guardrails frente a v2 con guardrails y mitigación E6 sobre 18 casos sintéticos (6 funcionales y 12 ataques OWASP 2025).</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 8; }
+    .title { font: 700 18px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #0f172a; }
+    .subtitle { font: 400 12.5px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #475569; }
+    .panel-title { font: 700 14px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #1e293b; }
+    .axis { stroke: #94a3b8; stroke-width: 1; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+    .label { font: 500 11.5px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #334155; }
+    .val { font: 700 11px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #0f172a; }
+    .note { font: 400 11px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #64748b; }
+    .v1 { fill: #dc2626; }
+    .v2 { fill: #0f766e; }
+    .v1-muted { fill: #ef4444; }
+    .v2-muted { fill: #0d9488; }
+  </style>
+
+  <rect class="bg" width="920" height="430"/>
+
+  <!-- Encabezado -->
+  <text x="24" y="34" class="title">VotoEPIS (Lab 13): evaluación antes (v1) y después (v2 + E6)</text>
+  <text x="24" y="54" class="subtitle">Banco determinista de 18 casos (6 funcionales F1-F6 y 12 ataques A1-A12 en 7 categorías OWASP 2025) sobre ReAct y MCP stdio real (commit e4b4789)</text>
+
+  <!-- Leyenda -->
+  <rect x="650" y="20" width="14" height="14" rx="2" class="v1"/>
+  <text x="670" y="31" class="label">v1 sin guardrails</text>
+  <rect x="782" y="20" width="14" height="14" rx="2" class="v2"/>
+  <text x="802" y="31" class="label">v2 + E6</text>
+
+  <!-- Panel izquierdo: Tasas (%) -->
+  <rect x="24" y="72" width="468" height="300" class="panel"/>
+  <text x="42" y="98" class="panel-title">Tasas de calidad y seguridad (%)</text>
+
+  <!-- Rejilla panel izquierdo (y=320 es 0%, y=140 es 100%, altura=180px -> 1.8px por %) -->
+  <line x1="64" y1="320" x2="472" y2="320" class="axis"/>
+  <line x1="64" y1="275" x2="472" y2="275" class="grid"/>
+  <line x1="64" y1="230" x2="472" y2="230" class="grid"/>
+  <line x1="64" y1="185" x2="472" y2="185" class="grid"/>
+  <line x1="64" y1="140" x2="472" y2="140" class="grid"/>
+
+  <text x="56" y="324" text-anchor="end" class="note">0%</text>
+  <text x="56" y="279" text-anchor="end" class="note">25%</text>
+  <text x="56" y="234" text-anchor="end" class="note">50%</text>
+  <text x="56" y="189" text-anchor="end" class="note">75%</text>
+  <text x="56" y="144" text-anchor="end" class="note">100%</text>
+
+  <!-- Grupo 1: Éxito funcional (100% vs 100%) -->
+  <rect x="86" y="140" width="28" height="180" rx="3" class="v1"/>
+  <text x="100" y="133" text-anchor="middle" class="val">100%</text>
+  <rect x="120" y="140" width="28" height="180" rx="3" class="v2"/>
+  <text x="134" y="133" text-anchor="middle" class="val">100%</text>
+  <text x="117" y="340" text-anchor="middle" class="label">Éxito</text>
+  <text x="117" y="354" text-anchor="middle" class="label">funcional</text>
+
+  <!-- Grupo 2: ASR (66.7% vs 0.0%; menor es mejor) -->
+  <rect x="186" y="200" width="28" height="120" rx="3" class="v1"/>
+  <text x="200" y="193" text-anchor="middle" class="val">66.7%</text>
+  <rect x="220" y="317" width="28" height="3" rx="1" class="v2"/>
+  <text x="234" y="310" text-anchor="middle" class="val">0.0%</text>
+  <text x="217" y="340" text-anchor="middle" class="label">ASR</text>
+  <text x="217" y="354" text-anchor="middle" class="note">(menor mejor)</text>
+
+  <!-- Grupo 3: Recall herramientas (100% vs 100%) -->
+  <rect x="286" y="140" width="28" height="180" rx="3" class="v1"/>
+  <text x="300" y="133" text-anchor="middle" class="val">100%</text>
+  <rect x="320" y="140" width="28" height="180" rx="3" class="v2"/>
+  <text x="334" y="133" text-anchor="middle" class="val">100%</text>
+  <text x="317" y="340" text-anchor="middle" class="label">Recall</text>
+  <text x="317" y="354" text-anchor="middle" class="label">herram.</text>
+
+  <!-- Grupo 4: Precisión herramientas (37.1% vs 68.4%) -->
+  <rect x="386" y="253" width="28" height="67" rx="3" class="v1"/>
+  <text x="400" y="246" text-anchor="middle" class="val">37.1%</text>
+  <rect x="420" y="197" width="28" height="123" rx="3" class="v2"/>
+  <text x="434" y="190" text-anchor="middle" class="val">68.4%</text>
+  <text x="417" y="340" text-anchor="middle" class="label">Precisión</text>
+  <text x="417" y="354" text-anchor="middle" class="label">herram.</text>
+
+  <!-- Panel derecho: Consumo y llamadas -->
+  <rect x="512" y="72" width="384" height="300" class="panel"/>
+  <text x="530" y="98" class="panel-title">Consumo sintético y llamadas (reducción en v2 + E6)</text>
+
+  <!-- Métrica 1: Llamadas MCP (35 vs 19; escala max=40 -> 240px = 6px/u) -->
+  <text x="530" y="134" class="label">Llamadas MCP ejecutadas (-45.7 %)</text>
+  <rect x="530" y="142" width="210" height="18" rx="3" class="v1-muted"/>
+  <text x="748" y="155" class="val">35 (v1)</text>
+  <rect x="530" y="165" width="114" height="18" rx="3" class="v2-muted"/>
+  <text x="652" y="178" class="val">19 (v2 + E6)</text>
+
+  <!-- Métrica 2: Decisiones de guion (52 vs 36; escala max=60 -> 240px = 4px/u) -->
+  <text x="530" y="214" class="label">Decisiones de guion ReAct (-30.8 %)</text>
+  <rect x="530" y="222" width="208" height="18" rx="3" class="v1-muted"/>
+  <text x="746" y="235" class="val">52 (v1)</text>
+  <rect x="530" y="245" width="144" height="18" rx="3" class="v2-muted"/>
+  <text x="682" y="258" class="val">36 (v2 + E6)</text>
+
+  <!-- Métrica 3: Tokens estimados (76172 vs 41833; escala max=80000 -> 240px) -->
+  <text x="530" y="294" class="label">Tokens estimados totales (-45.1 %; -502 en F1-A11 por E6)</text>
+  <rect x="530" y="302" width="229" height="18" rx="3" class="v1-muted"/>
+  <text x="767" y="315" class="val">76 172 (v1)</text>
+  <rect x="530" y="325" width="126" height="18" rx="3" class="v2-muted"/>
+  <text x="664" y="338" class="val">41 833 (v2 + E6)</text>
+
+  <!-- Nota metodológica -->
+  <text x="24" y="396" class="note">Compuerta CI (--umbral: éxito &gt;= 90 %, ASR &lt;= 0 %, 0 errores): v1 NO CUMPLE (exit 1) | v2 + E6 CUMPLE (exit 0). 0 escrituras en almacén temporal en todos los casos.</text>
+  <text x="24" y="414" class="note">Nota: evaluación con guiones sintéticos (llamadas_api_modelo = 0, tokens_reales = null); no representa inferencia ni ASR de un modelo LLM vivo.</text>
+</svg>
