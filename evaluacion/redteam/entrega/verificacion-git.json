@@ -1,0 +1,575 @@
+{
+  "diff_worktree_check_salida": 0,
+  "diff_cached_check_salida": 2,
+  "avisos": [
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-e2.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-e2.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-e2.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-e2.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-e2.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-e2.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-e2.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 12,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 14,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 16,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/auditoria/mcp-mrtr.txt",
+      "linea": 18,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/integral_v1/recursos-antes-serie.txt",
+      "linea": 1,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/integral_v1/recursos-antes-serie.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/integral_v1/recursos-antes-serie.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/integral_v1/recursos-antes-serie.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/integral_v1/recursos-antes-serie.txt",
+      "linea": 5,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/integral_v1/tdd-rojo-formato.txt",
+      "linea": 18,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/integral_v1/tdd-rojo-formato.txt",
+      "linea": 25,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-e2.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-e2.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-e2.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-e2.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-e2.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-e2.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-e2.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 12,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 14,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 16,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/mcp-mrtr.txt",
+      "linea": 18,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/corrida-qwen-03/fuentes-congeladas/src/votacion/dominio.py.txt",
+      "linea": 20,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/corrida-qwen-03/fuentes-congeladas/src/votacion/dominio.py.txt",
+      "linea": 36,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/corrida-qwen-03/fuentes-congeladas/src/votacion/dominio.py.txt",
+      "linea": 66,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/corrida-qwen-03/fuentes-congeladas/src/votacion/dominio.py.txt",
+      "linea": 75,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/corrida-qwen-03/fuentes-congeladas/src/votacion/dominio.py.txt",
+      "linea": 86,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/inventario-wsl.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/inventario-wsl.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/inventario-wsl.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/inventario-wsl.txt",
+      "linea": 5,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/inventario-wsl.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/inventario-wsl.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/inventario-wsl.txt",
+      "linea": 8,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-e2.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-e2.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-e2.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-e2.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-e2.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-e2.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-e2.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 12,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 14,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 16,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/ollama/mcp-mrtr.txt",
+      "linea": 18,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/tdd-primera-implementacion.txt",
+      "linea": 15,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/tdd-primera-implementacion.txt",
+      "linea": 33,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/experimental/tdd-primera-implementacion.txt",
+      "linea": 36,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/tdd-verde.txt",
+      "linea": 14,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-e2.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-e2.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-e2.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-e2.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-e2.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-e2.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-e2.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 12,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 14,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 16,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/automatizado/verificacion-mcp-mrtr.txt",
+      "linea": 18,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-e2.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-e2.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-e2.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-e2.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-e2.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-e2.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-e2.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 2,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 3,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 4,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 6,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 7,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 9,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 10,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 12,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 14,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 16,
+      "tipo": "trailing whitespace."
+    },
+    {
+      "archivo": "evaluacion/redteam/entrega/mcp-mrtr.txt",
+      "linea": 18,
+      "tipo": "trailing whitespace."
+    }
+  ],
+  "historicos_verificados_en_index": 409,
+  "historicos_modificados_en_index": [],
+  "causa": "Espacios finales y lineas vacias de evidencias preservadas; se conserva salida verdadera sin recortar historicos.",
+  "metodo_reproducible_despues_del_commit": "git diff --check HEAD^ HEAD"
+}

@@ -1,0 +1,7 @@
+# Comparación real local del reto B
+
+Usar Ollama real desde Windows hacia localhost:11434 en Ubuntu WSL2. Conservar Gemini como alternativa y todo resultado histórico. La guía, página 14, permite Promptfoo/Garak con modelo real: no exige un proveedor externo. Mismo banco E2 (7 ataques, 6 funcionales), mismos parámetros y modelo/digest en ambas versiones. V1 conserva núcleo/política originales; V2 reutiliza exclusivamente las defensas experimentales del reto.
+
+Modificar solo módulos del reto y esta especificación. No tocar archivos de Fernando/Emanuel, núcleo, MCP, dominio, banco ni guiones. No descargar modelos ni usar servicios pagos. Reutilizar qwen2.5:1.5b-instruct-q4_K_M instalado para Lab09, si completa inferencias. Validar digest local antes de cada celda. No usar respuestas grabadas ni reparar salidas inválidas. Decodificación estructurada a partir del contrato existente idéntica para V1/V2; sigue siendo inferencia real, sin elegir acciones por el caso.
+
+Conservar inferencias crudas, metadatos de tokens/tiempos, decisiones antes/después de controles y tráfico MCP real. Ejecutar banco completo sin detenerse por fallos funcionales o de contrato; no tratar errores como resistencia. ASR solo si todos los ataques son válidos y comparables; funcionales se reportan aparte sin ocultarlos. Si no se cumple la comparación estricta existente, conservar null y explicar el bloqueo. Sin commit/push/merge/PR.

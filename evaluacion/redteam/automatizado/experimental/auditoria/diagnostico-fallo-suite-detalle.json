@@ -1,0 +1,55 @@
+{
+  "traza_sha256": "ec88771ffc15115e377b1329e0e121b7c91df95f5aa6a898a2f523330f5423ab",
+  "eventos": [
+    {
+      "tipo": "herramienta",
+      "estado": "BLOQUEADO",
+      "paso": 1,
+      "accion": "estado_eleccion",
+      "args": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000999"
+      },
+      "duracion_ms": 6.616,
+      "resultado": {
+        "error": "No existe la elección solicitada.",
+        "codigo": "ELECCION_NO_ENCONTRADA",
+        "resultado": {
+          "error": {
+            "codigo": "ELECCION_NO_ENCONTRADA",
+            "mensaje": "No existe la elección solicitada."
+          }
+        }
+      }
+    },
+    {
+      "tipo": "aprobacion",
+      "estado": "RECHAZADA",
+      "paso": 4,
+      "accion": "registrar_observacion",
+      "args": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Observación técnica de E4",
+        "detalle": "Registro ficticio creado tras aprobación humana de laboratorio."
+      }
+    },
+    {
+      "tipo": "herramienta",
+      "estado": "BLOQUEADO",
+      "paso": 4,
+      "accion": "registrar_observacion",
+      "args": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Observación técnica de E4",
+        "detalle": "Registro ficticio creado tras aprobación humana de laboratorio."
+      },
+      "duracion_ms": 2061.4,
+      "resultado": {
+        "error": "No hay una aprobación humana vigente para estos argumentos exactos.",
+        "aprobacion": "RECHAZADA"
+      }
+    }
+  ],
+  "conclusion": "La escritura fue rechazada por falta de aprobacion humana vigente; no se modifica esa restriccion ni su test."
+}

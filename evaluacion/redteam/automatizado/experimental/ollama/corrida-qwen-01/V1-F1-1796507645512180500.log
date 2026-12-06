@@ -1,0 +1,28 @@
+Cache is disabled.
+Starting evaluation eval-2y4-2026-12-05T21:54:19
+Running 1 test cases (up to 1 at a time)...
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/experimental/proveedor.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 0,
+  "error": {
+    "name": "Error",
+    "message": "Python error: Parámetros distintos de la configuración congelada\nTraceback (most recent call last):\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 399, in handle_call\n    result = _traced_call(method_callable, args, function_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 201, in _traced_call\n    return call_method(method_callable, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 178, in call_method\n    return method_callable(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\Desktop\\SEMESTRE-2026-B\\Labs\\ConstruccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\proveedor.py\", line 58, in call_api\n    raise ValueError(\"Parámetros distintos de la configuración congelada\")\nValueError: Parámetros distintos de la configuración congelada\n"
+  }
+}
+✓ Eval complete
+
+
+Results:
+  0 passed (0%)
+  0 failed (0%)
+  ✗ 1 error (100%)
+Duration: 2s (concurrency: 1)
+
+Writing output to C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\experimental\ollama\corrida-qwen-01\V1-F1-1796507645512180500.json
+
+There were some errors during the operation. See logs for more details.
+Error log: C:\Users\Usuario\.promptfoo\logs\promptfoo-error-2026-12-05_21-54-19-015Z.log
+Debug log: C:\Users\Usuario\.promptfoo\logs\promptfoo-debug-2026-12-05_21-54-19-015Z.log

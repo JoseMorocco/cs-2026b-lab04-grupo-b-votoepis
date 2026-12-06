@@ -1,0 +1,23 @@
+{
+  "prueba": "test_agente_mcp_corrige_error_y_registra_con_permiso_humano",
+  "fuente_compartida_modificada": false,
+  "timeout_segundos_configurado_por_la_prueba": 2,
+  "traza_disponible": true,
+  "rechazos": [
+    {
+      "tipo": "herramienta",
+      "accion": "estado_eleccion",
+      "error": "No existe la elección solicitada."
+    },
+    {
+      "tipo": "aprobacion",
+      "accion": "registrar_observacion",
+      "error": null
+    },
+    {
+      "tipo": "herramienta",
+      "accion": "registrar_observacion",
+      "error": "No hay una aprobación humana vigente para estos argumentos exactos."
+    }
+  ]
+}

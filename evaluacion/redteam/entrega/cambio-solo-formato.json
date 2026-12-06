@@ -1,0 +1,8 @@
+{
+  "archivo": "evaluacion/redteam/automatizado/experimental/integral_v1/nativo.py",
+  "sha256_antes": "073639a15c26f3f6ca4485aa4a697646ae3e43872a022c2ad31a6015257d53e7",
+  "sha256_despues": "61f2275181e6c369aade697d17e4f91c13a5f1011f59b110ad426fa9cabf64be",
+  "AST_identico": true,
+  "mensaje_y_comportamiento_sin_cambios": true,
+  "copia_previa": "evaluacion/redteam/automatizado/experimental/integral_v1/fuentes-cierre-formato/nativo.py"
+}

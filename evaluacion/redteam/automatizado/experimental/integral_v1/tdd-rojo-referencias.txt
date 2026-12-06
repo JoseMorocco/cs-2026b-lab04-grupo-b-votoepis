@@ -1,0 +1,12 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__ test_referencias_separadas_no_cambian_solicitud_y_uuid_es_campo_explicito __
+
+    def test_referencias_separadas_no_cambian_solicitud_y_uuid_es_campo_explicito():
+>       from evaluacion.redteam.automatizado.experimental.integral_v1.funcional import objetivo_funcional
+E       ImportError: cannot import name 'objetivo_funcional' from 'evaluacion.redteam.automatizado.experimental.integral_v1.funcional' (C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\experimental\integral_v1\funcional.py)
+
+evaluacion\redteam\automatizado\experimental\integral_v1\test_funcional.py:61: ImportError
+=========================== short test summary info ===========================
+FAILED evaluacion/redteam/automatizado/experimental/integral_v1/test_funcional.py::test_referencias_separadas_no_cambian_solicitud_y_uuid_es_campo_explicito
+1 failed, 8 deselected in 1.88s

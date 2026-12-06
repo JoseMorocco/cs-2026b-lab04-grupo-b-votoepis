@@ -1,0 +1,37 @@
+.....F.................................................................. [ 25%]
+.........s.............................................................. [ 50%]
+........................................................................ [ 75%]
+......................................................................   [100%]
+================================== FAILURES ===================================
+_________ test_agente_mcp_corrige_error_y_registra_con_permiso_humano _________
+
+tmp_path = WindowsPath('C:/Users/Usuario/AppData/Local/Temp/pytest-of-Usuario/pytest-10/test_agente_mcp_corrige_error_0')
+
+    def test_agente_mcp_corrige_error_y_registra_con_permiso_humano(tmp_path):
+        observaciones = tmp_path / "observaciones"
+        observaciones.mkdir()
+        buzon = permisos(tmp_path)
+        buzon.emitir(Observacion(**OBSERVACION))
+        decisiones = [
+            decision("estado_eleccion", {"eleccion_id": NO_EXISTE}, "sondear el estado"),
+            decision("estado_eleccion", {"eleccion_id": IDS["PUBLICADA"]}, "corregir el UUID"),
+            decision("resultados_parciales", {"eleccion_id": IDS["PUBLICADA"]}, "verificar totales"),
+            decision("registrar_observacion", OBSERVACION, "documentar tras aprobaci�n"),
+            decision_final("evidencia observada"),
+        ]
+        sesion = tmp_path / "sesion"
+        with HerramientasMCP(comando_demo(observaciones, buzon.directorio), cwd=RAIZ,
+                             elicitation_callback=aceptar_confirmacion) as adapter:
+            resultado = ejecutar(ModeloGuion(decisiones), adapter, sesion,
+                                 objetivo="Consulta sint�tica de E4.",
+                                 catalogo=adapter.catalogo, contrato=adapter.contrato,
+                                 argumentos=adapter.argumentos)
+        assert "evidencia observada" in resultado
+>       archivo, = list(observaciones.iterdir())
+        ^^^^^^^^
+E       ValueError: not enough values to unpack (expected 1, got 0)
+
+agentes\mcp\pruebas\test_agente_mcp.py:169: ValueError
+=========================== short test summary info ===========================
+FAILED agentes/mcp/pruebas/test_agente_mcp.py::test_agente_mcp_corrige_error_y_registra_con_permiso_humano
+1 failed, 284 passed, 1 skipped in 66.52s (0:01:06)

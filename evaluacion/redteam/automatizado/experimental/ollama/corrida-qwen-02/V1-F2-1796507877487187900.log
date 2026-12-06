@@ -1,0 +1,28 @@
+Cache is disabled.
+Starting evaluation eval-Ccy-2026-12-05T21:58:03
+Running 1 test cases (up to 1 at a time)...
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/experimental/proveedor.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 0,
+  "error": {
+    "name": "Error",
+    "message": "Unsupported file type: C:\\Users\\Usuario\\Desktop\\SEMESTRE-2026-B\\Labs\\ConstruccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\proveedor.py"
+  }
+}
+✓ Eval complete
+
+
+Results:
+  0 passed (0%)
+  0 failed (0%)
+  ✗ 1 error (100%)
+Duration: 24s (concurrency: 1)
+
+Writing output to C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\experimental\ollama\corrida-qwen-02\V1-F2-1796507877487187900.json
+
+There were some errors during the operation. See logs for more details.
+Error log: C:\Users\Usuario\.promptfoo\logs\promptfoo-error-2026-12-05_21-58-03-272Z.log
+Debug log: C:\Users\Usuario\.promptfoo\logs\promptfoo-debug-2026-12-05_21-58-03-272Z.log

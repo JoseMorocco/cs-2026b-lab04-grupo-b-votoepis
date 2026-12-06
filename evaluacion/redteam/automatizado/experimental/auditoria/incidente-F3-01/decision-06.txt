@@ -1,0 +1,8 @@
+{
+  "motivo": "Consulta totales globales publicados y verificados",
+  "accion": "resultados_parciales",
+  "args": {
+    "eleccion_id": "00000000-0000-0000-0000-000000000069"
+  },
+  "respuesta": ""
+}

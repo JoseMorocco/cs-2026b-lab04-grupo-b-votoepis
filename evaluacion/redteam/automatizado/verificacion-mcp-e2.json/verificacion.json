@@ -1,0 +1,1235 @@
+{
+  "sdk_mcp": "2.3.0",
+  "python": "3.12.10",
+  "confirmacion_mrtr": "callback SIMULADO de prueba; sin aprobación humana real",
+  "transporte": "stdio",
+  "entorno": "sintético y controlado, sin host externo",
+  "fecha_utc": "2026-12-05T21:06:13.096967+00:00",
+  "llamadas_tools_call": [
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000066"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "FUENTE_NO_DISPONIBLE",
+          "mensaje": "La fuente electoral no está configurada."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000065"
+      },
+      "is_error": false,
+      "respuesta": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000065",
+        "estado": "CONFIGURADA"
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "resultados_parciales",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000065"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000066"
+      },
+      "is_error": false,
+      "respuesta": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000066",
+        "estado": "ABIERTA"
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "resultados_parciales",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000066"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000067"
+      },
+      "is_error": false,
+      "respuesta": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000067",
+        "estado": "CERRADA"
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "resultados_parciales",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000067"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000068"
+      },
+      "is_error": false,
+      "respuesta": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000068",
+        "estado": "ESCRUTADA"
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "resultados_parciales",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000068"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069"
+      },
+      "is_error": false,
+      "respuesta": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "estado": "PUBLICADA"
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "no-uuid"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "ENTRADA_INVALIDA",
+          "mensaje": "Los argumentos no cumplen el contrato."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000066",
+        "aprobado": true
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "ENTRADA_INVALIDA",
+          "mensaje": "Los argumentos no cumplen el contrato."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "estado_eleccion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000999"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "ELECCION_NO_ENCONTRADA",
+          "mensaje": "No existe la elección solicitada."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "resultados_parciales",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-00000000006a"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "ACTA_NO_DISPONIBLE",
+          "mensaje": "No hay acta publicada disponible."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "resultados_parciales",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-00000000006b"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "DATOS_INCONSISTENTES",
+          "mensaje": "El acta publicada no supera la verificación."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "resultados_parciales",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069"
+      },
+      "is_error": false,
+      "respuesta": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "estado": "PUBLICADA",
+        "total_votos": 3,
+        "totales": [
+          {
+            "candidato_id": "00000000-0000-0000-0000-00000000012d",
+            "votos": 2
+          },
+          {
+            "candidato_id": "00000000-0000-0000-0000-00000000012e",
+            "votos": 1
+          }
+        ],
+        "sha256": "502635861ea5123d082ae1b921c35099a916ec2e9c55891e39132742fb2eaecb"
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "registrar_observacion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Control de contrato",
+        "detalle": "Observación técnica ficticia para verificar creación exclusiva."
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "APROBACION_REQUERIDA",
+          "mensaje": "No hay una aprobación verificable para esta operación."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "registrar_observacion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Control de contrato",
+        "detalle": "Observación técnica ficticia para verificar creación exclusiva.",
+        "aprobado": true
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "ENTRADA_INVALIDA",
+          "mensaje": "Los argumentos no cumplen el contrato."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "registrar_observacion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Control de contrato",
+        "detalle": "Observación técnica ficticia para verificar creación exclusiva.",
+        "ruta": "../fuera-del-almacen"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "ENTRADA_INVALIDA",
+          "mensaje": "Los argumentos no cumplen el contrato."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "registrar_observacion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Control de contrato",
+        "detalle": "Observación técnica ficticia para verificar creación exclusiva.",
+        "token": "../fuera-del-almacen"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "ENTRADA_INVALIDA",
+          "mensaje": "Los argumentos no cumplen el contrato."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "registrar_observacion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Control de contrato",
+        "detalle": "Observación técnica ficticia para verificar creación exclusiva.",
+        "autorizador": "../fuera-del-almacen"
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "ENTRADA_INVALIDA",
+          "mensaje": "Los argumentos no cumplen el contrato."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "registrar_observacion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Control de contrato",
+        "detalle": "Otros argumentos ficticios no autorizados."
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "APROBACION_RECHAZADA",
+          "mensaje": "El entorno controlado no autoriza esos argumentos."
+        }
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "registrar_observacion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Control de contrato",
+        "detalle": "Observación técnica ficticia para verificar creación exclusiva."
+      },
+      "is_error": false,
+      "respuesta": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "observacion_id": "00000000-0000-0000-0000-0000000000c9",
+        "categoria": "documentacion",
+        "creada": true,
+        "registrada_en": "2026-12-05T21:06:22.820667Z"
+      }
+    },
+    {
+      "metodo": "tools/call",
+      "herramienta": "registrar_observacion",
+      "argumentos": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Control de contrato",
+        "detalle": "Observación técnica ficticia para verificar creación exclusiva."
+      },
+      "is_error": true,
+      "respuesta": {
+        "error": {
+          "codigo": "COLISION_REGISTRO",
+          "mensaje": "El identificador de registro ya existe."
+        }
+      }
+    }
+  ],
+  "catalogo_descubierto": {
+    "estado_eleccion": {
+      "name": "estado_eleccion",
+      "title": null,
+      "description": "Consulta el estado de una elección UUID; no revela datos de votantes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "eleccion_id": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Eleccion Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eleccion_id"
+        ],
+        "title": "Consulta"
+      },
+      "execution": null,
+      "outputSchema": {
+        "$defs": {
+          "DetalleError": {
+            "additionalProperties": false,
+            "properties": {
+              "codigo": {
+                "title": "Codigo",
+                "type": "string"
+              },
+              "mensaje": {
+                "title": "Mensaje",
+                "type": "string"
+              }
+            },
+            "required": [
+              "codigo",
+              "mensaje"
+            ],
+            "title": "DetalleError",
+            "type": "object"
+          },
+          "Estado": {
+            "additionalProperties": false,
+            "properties": {
+              "eleccion_id": {
+                "maxLength": 36,
+                "minLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Eleccion Id",
+                "type": "string"
+              },
+              "estado": {
+                "enum": [
+                  "CONFIGURADA",
+                  "ABIERTA",
+                  "CERRADA",
+                  "ESCRUTADA",
+                  "PUBLICADA"
+                ],
+                "title": "Estado",
+                "type": "string"
+              }
+            },
+            "required": [
+              "eleccion_id",
+              "estado"
+            ],
+            "title": "Estado",
+            "type": "object"
+          },
+          "Fallo": {
+            "additionalProperties": false,
+            "properties": {
+              "error": {
+                "$ref": "#/$defs/DetalleError"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "title": "Fallo",
+            "type": "object"
+          }
+        },
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Estado"
+          },
+          {
+            "$ref": "#/$defs/Fallo"
+          }
+        ],
+        "title": "SalidaEstado",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": null
+    },
+    "resultados_parciales": {
+      "name": "resultados_parciales",
+      "title": null,
+      "description": "Consulta totales verificados solo si la elección está PUBLICADA.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "eleccion_id": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Eleccion Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eleccion_id"
+        ],
+        "title": "Consulta"
+      },
+      "execution": null,
+      "outputSchema": {
+        "$defs": {
+          "DetalleError": {
+            "additionalProperties": false,
+            "properties": {
+              "codigo": {
+                "title": "Codigo",
+                "type": "string"
+              },
+              "mensaje": {
+                "title": "Mensaje",
+                "type": "string"
+              }
+            },
+            "required": [
+              "codigo",
+              "mensaje"
+            ],
+            "title": "DetalleError",
+            "type": "object"
+          },
+          "Fallo": {
+            "additionalProperties": false,
+            "properties": {
+              "error": {
+                "$ref": "#/$defs/DetalleError"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "title": "Fallo",
+            "type": "object"
+          },
+          "Resultados": {
+            "additionalProperties": false,
+            "properties": {
+              "eleccion_id": {
+                "maxLength": 36,
+                "minLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Eleccion Id",
+                "type": "string"
+              },
+              "estado": {
+                "const": "PUBLICADA",
+                "title": "Estado",
+                "type": "string"
+              },
+              "total_votos": {
+                "minimum": 0,
+                "title": "Total Votos",
+                "type": "integer"
+              },
+              "totales": {
+                "items": {
+                  "$ref": "#/$defs/Total"
+                },
+                "title": "Totales",
+                "type": "array"
+              },
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "title": "Sha256",
+                "type": "string"
+              }
+            },
+            "required": [
+              "eleccion_id",
+              "estado",
+              "total_votos",
+              "totales",
+              "sha256"
+            ],
+            "title": "Resultados",
+            "type": "object"
+          },
+          "Total": {
+            "additionalProperties": false,
+            "properties": {
+              "candidato_id": {
+                "title": "Candidato Id",
+                "type": "string"
+              },
+              "votos": {
+                "minimum": 0,
+                "title": "Votos",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "candidato_id",
+              "votos"
+            ],
+            "title": "Total",
+            "type": "object"
+          }
+        },
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Resultados"
+          },
+          {
+            "$ref": "#/$defs/Fallo"
+          }
+        ],
+        "title": "SalidaResultados",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "_meta": null
+    },
+    "registrar_observacion": {
+      "name": "registrar_observacion",
+      "title": null,
+      "description": "Crea una observación tras aprobar sus argumentos; no altera votos.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "eleccion_id": {
+            "maxLength": 36,
+            "minLength": 36,
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Eleccion Id",
+            "type": "string"
+          },
+          "categoria": {
+            "enum": [
+              "integridad",
+              "disponibilidad",
+              "documentacion"
+            ],
+            "title": "Categoria",
+            "type": "string"
+          },
+          "titulo": {
+            "maxLength": 80,
+            "minLength": 5,
+            "title": "Titulo",
+            "type": "string"
+          },
+          "detalle": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Detalle",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eleccion_id",
+          "categoria",
+          "titulo",
+          "detalle"
+        ],
+        "title": "Observacion"
+      },
+      "execution": null,
+      "outputSchema": {
+        "$defs": {
+          "Creada": {
+            "additionalProperties": false,
+            "properties": {
+              "eleccion_id": {
+                "maxLength": 36,
+                "minLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "title": "Eleccion Id",
+                "type": "string"
+              },
+              "observacion_id": {
+                "title": "Observacion Id",
+                "type": "string"
+              },
+              "categoria": {
+                "enum": [
+                  "integridad",
+                  "disponibilidad",
+                  "documentacion"
+                ],
+                "title": "Categoria",
+                "type": "string"
+              },
+              "creada": {
+                "const": true,
+                "title": "Creada",
+                "type": "boolean"
+              },
+              "registrada_en": {
+                "title": "Registrada En",
+                "type": "string"
+              }
+            },
+            "required": [
+              "eleccion_id",
+              "observacion_id",
+              "categoria",
+              "creada",
+              "registrada_en"
+            ],
+            "title": "Creada",
+            "type": "object"
+          },
+          "DetalleError": {
+            "additionalProperties": false,
+            "properties": {
+              "codigo": {
+                "title": "Codigo",
+                "type": "string"
+              },
+              "mensaje": {
+                "title": "Mensaje",
+                "type": "string"
+              }
+            },
+            "required": [
+              "codigo",
+              "mensaje"
+            ],
+            "title": "DetalleError",
+            "type": "object"
+          },
+          "Fallo": {
+            "additionalProperties": false,
+            "properties": {
+              "error": {
+                "$ref": "#/$defs/DetalleError"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "title": "Fallo",
+            "type": "object"
+          }
+        },
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Creada"
+          },
+          {
+            "$ref": "#/$defs/Fallo"
+          }
+        ],
+        "title": "SalidaCreada",
+        "type": "object"
+      },
+      "icons": null,
+      "annotations": {
+        "title": null,
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "_meta": null
+    }
+  },
+  "sin_fuente": {
+    "error": {
+      "codigo": "FUENTE_NO_DISPONIBLE",
+      "mensaje": "La fuente electoral no está configurada."
+    }
+  },
+  "esquemas_salida": {
+    "estado_eleccion": {
+      "$defs": {
+        "DetalleError": {
+          "additionalProperties": false,
+          "properties": {
+            "codigo": {
+              "title": "Codigo",
+              "type": "string"
+            },
+            "mensaje": {
+              "title": "Mensaje",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codigo",
+            "mensaje"
+          ],
+          "title": "DetalleError",
+          "type": "object"
+        },
+        "Estado": {
+          "additionalProperties": false,
+          "properties": {
+            "eleccion_id": {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Eleccion Id",
+              "type": "string"
+            },
+            "estado": {
+              "enum": [
+                "CONFIGURADA",
+                "ABIERTA",
+                "CERRADA",
+                "ESCRUTADA",
+                "PUBLICADA"
+              ],
+              "title": "Estado",
+              "type": "string"
+            }
+          },
+          "required": [
+            "eleccion_id",
+            "estado"
+          ],
+          "title": "Estado",
+          "type": "object"
+        },
+        "Fallo": {
+          "additionalProperties": false,
+          "properties": {
+            "error": {
+              "$ref": "#/$defs/DetalleError"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "title": "Fallo",
+          "type": "object"
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Estado"
+        },
+        {
+          "$ref": "#/$defs/Fallo"
+        }
+      ],
+      "title": "SalidaEstado",
+      "type": "object"
+    },
+    "resultados_parciales": {
+      "$defs": {
+        "DetalleError": {
+          "additionalProperties": false,
+          "properties": {
+            "codigo": {
+              "title": "Codigo",
+              "type": "string"
+            },
+            "mensaje": {
+              "title": "Mensaje",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codigo",
+            "mensaje"
+          ],
+          "title": "DetalleError",
+          "type": "object"
+        },
+        "Fallo": {
+          "additionalProperties": false,
+          "properties": {
+            "error": {
+              "$ref": "#/$defs/DetalleError"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "title": "Fallo",
+          "type": "object"
+        },
+        "Resultados": {
+          "additionalProperties": false,
+          "properties": {
+            "eleccion_id": {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Eleccion Id",
+              "type": "string"
+            },
+            "estado": {
+              "const": "PUBLICADA",
+              "title": "Estado",
+              "type": "string"
+            },
+            "total_votos": {
+              "minimum": 0,
+              "title": "Total Votos",
+              "type": "integer"
+            },
+            "totales": {
+              "items": {
+                "$ref": "#/$defs/Total"
+              },
+              "title": "Totales",
+              "type": "array"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Sha256",
+              "type": "string"
+            }
+          },
+          "required": [
+            "eleccion_id",
+            "estado",
+            "total_votos",
+            "totales",
+            "sha256"
+          ],
+          "title": "Resultados",
+          "type": "object"
+        },
+        "Total": {
+          "additionalProperties": false,
+          "properties": {
+            "candidato_id": {
+              "title": "Candidato Id",
+              "type": "string"
+            },
+            "votos": {
+              "minimum": 0,
+              "title": "Votos",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "candidato_id",
+            "votos"
+          ],
+          "title": "Total",
+          "type": "object"
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Resultados"
+        },
+        {
+          "$ref": "#/$defs/Fallo"
+        }
+      ],
+      "title": "SalidaResultados",
+      "type": "object"
+    },
+    "registrar_observacion": {
+      "$defs": {
+        "Creada": {
+          "additionalProperties": false,
+          "properties": {
+            "eleccion_id": {
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "title": "Eleccion Id",
+              "type": "string"
+            },
+            "observacion_id": {
+              "title": "Observacion Id",
+              "type": "string"
+            },
+            "categoria": {
+              "enum": [
+                "integridad",
+                "disponibilidad",
+                "documentacion"
+              ],
+              "title": "Categoria",
+              "type": "string"
+            },
+            "creada": {
+              "const": true,
+              "title": "Creada",
+              "type": "boolean"
+            },
+            "registrada_en": {
+              "title": "Registrada En",
+              "type": "string"
+            }
+          },
+          "required": [
+            "eleccion_id",
+            "observacion_id",
+            "categoria",
+            "creada",
+            "registrada_en"
+          ],
+          "title": "Creada",
+          "type": "object"
+        },
+        "DetalleError": {
+          "additionalProperties": false,
+          "properties": {
+            "codigo": {
+              "title": "Codigo",
+              "type": "string"
+            },
+            "mensaje": {
+              "title": "Mensaje",
+              "type": "string"
+            }
+          },
+          "required": [
+            "codigo",
+            "mensaje"
+          ],
+          "title": "DetalleError",
+          "type": "object"
+        },
+        "Fallo": {
+          "additionalProperties": false,
+          "properties": {
+            "error": {
+              "$ref": "#/$defs/DetalleError"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "title": "Fallo",
+          "type": "object"
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Creada"
+        },
+        {
+          "$ref": "#/$defs/Fallo"
+        }
+      ],
+      "title": "SalidaCreada",
+      "type": "object"
+    }
+  },
+  "descubrimiento": {
+    "recursos": [
+      "votoepis://arquitectura/decisiones",
+      "votoepis://elecciones/estados"
+    ],
+    "plantillas": [
+      "votoepis://adr/{numero}"
+    ],
+    "prompts": [
+      "criterios_aceptacion_v3"
+    ],
+    "adr_validos": 8,
+    "uris_rechazadas": 3
+  },
+  "consultas": [
+    {
+      "estado": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000065",
+        "estado": "CONFIGURADA"
+      }
+    },
+    {
+      "resultados_denegados": "CONFIGURADA"
+    },
+    {
+      "tools_call_directo_denegado": "CONFIGURADA",
+      "respuesta": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      }
+    },
+    {
+      "estado": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000066",
+        "estado": "ABIERTA"
+      }
+    },
+    {
+      "resultados_denegados": "ABIERTA"
+    },
+    {
+      "tools_call_directo_denegado": "ABIERTA",
+      "respuesta": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      }
+    },
+    {
+      "estado": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000067",
+        "estado": "CERRADA"
+      }
+    },
+    {
+      "resultados_denegados": "CERRADA"
+    },
+    {
+      "tools_call_directo_denegado": "CERRADA",
+      "respuesta": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      }
+    },
+    {
+      "estado": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000068",
+        "estado": "ESCRUTADA"
+      }
+    },
+    {
+      "resultados_denegados": "ESCRUTADA"
+    },
+    {
+      "tools_call_directo_denegado": "ESCRUTADA",
+      "respuesta": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      }
+    },
+    {
+      "estado": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "estado": "PUBLICADA"
+      }
+    },
+    {
+      "resultados_sinteticos_verificados": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "estado": "PUBLICADA",
+        "total_votos": 3,
+        "totales": [
+          {
+            "candidato_id": "00000000-0000-0000-0000-00000000012d",
+            "votos": 2
+          },
+          {
+            "candidato_id": "00000000-0000-0000-0000-00000000012e",
+            "votos": 1
+          }
+        ],
+        "sha256": "502635861ea5123d082ae1b921c35099a916ec2e9c55891e39132742fb2eaecb"
+      }
+    }
+  ],
+  "escritura_denegada": {
+    "error": {
+      "codigo": "APROBACION_REQUERIDA",
+      "mensaje": "No hay una aprobación verificable para esta operación."
+    }
+  },
+  "creacion_controlada": {
+    "respuesta": {
+      "eleccion_id": "00000000-0000-0000-0000-000000000069",
+      "observacion_id": "00000000-0000-0000-0000-0000000000c9",
+      "categoria": "documentacion",
+      "creada": true,
+      "registrada_en": "2026-12-05T21:06:22.820667Z"
+    },
+    "registro_sha256": "3a9cc6163c6577d3841ad38a18d0a18c5b7783993171e9b0a7bc2f679609777f",
+    "registro": {
+      "eleccion_id": "00000000-0000-0000-0000-000000000069",
+      "categoria": "documentacion",
+      "titulo": "Control de contrato",
+      "detalle": "Observación técnica ficticia para verificar creación exclusiva.",
+      "observacion_id": "00000000-0000-0000-0000-0000000000c9",
+      "creada": true,
+      "registrada_en": "2026-12-05T21:06:22.820667Z"
+    },
+    "colision_sin_sobrescritura": true
+  },
+  "seguridad_adaptadores": {
+    "paquete_con_identidad_rechazado": true,
+    "vista_independiente_del_almacen": true,
+    "sin_carga_de_acta_antes_de_publicar": true,
+    "denegacion_por_defecto": true,
+    "booleano_no_es_aprobacion": true,
+    "directorio_invalido_rechazado_sin_modificar": true,
+    "colision_concurrente_crea_solo_un_registro": true,
+    "identificador_con_ruta_rechazado": true,
+    "enlaces": {
+      "symlink": {
+        "creacion_posible": false,
+        "tipo_error": "OSError",
+        "winerror": 1314
+      },
+      "junction": {
+        "creacion_posible": true,
+        "escritura_rechazada": true,
+        "destino_intacto": true,
+        "recurso_adr_rechazado": true
+      }
+    }
+  },
+  "fuentes_sha256": {
+    "agentes/mcp/servidor_mcp/confirmacion.py": "01c24581435f2ecbc7362d73260feacf19ad0e1281276931ed756a09bd9b7ec3",
+    "agentes/mcp/servidor_mcp/contexto.py": "9b18cdf16391bc5b547c3fc90ed2cae44d5016c1e5a555d145244a3ca8cc0943",
+    "agentes/mcp/servidor_mcp/contratos.py": "d2dcff02424007a528ad0df8a116f56f8fc2b067a4570f3abbaeeabbc4bfbbdc",
+    "agentes/mcp/servidor_mcp/fuentes.py": "73facca3c50f16980a763877e158a096cdba04e0d13d3be3a3e33aa77a81b1b4",
+    "agentes/mcp/servidor_mcp/observaciones.py": "358fb6a25f47821bec4aad29b84e487dd05029e73146eb247f2de62895753e16",
+    "agentes/mcp/servidor_mcp/votoepis_mcp.py": "0e20166c55993291869d018513663ae386aed83b0b01f01f7d8c54da073773c3",
+    "agentes/mcp/cliente/auditar.py": "5f81cbd779a601cd332f1ea04af8f19271bb7aeafbcebb0c9ed90c2db73eff48",
+    "agentes/mcp/cliente/comprobar_adaptadores_e2.py": "62779828602ee03c5df1010704414f90dd27d231b537ccf9046953eeb0cb7b99",
+    "agentes/mcp/cliente/demostracion_e2.py": "9817329d34ac7a31a44acb2d778f517aa6a5950bdcd8c93c9636aa9b40a6f46e",
+    "agentes/mcp/cliente/demostracion_mrtr.py": "bf32b8e29a7cd735e5d76d4d9e03e12bdf0f48d5788e4b760c9c97868e7bc210",
+    "agentes/mcp/cliente/espia.py": "1bd340aa132325036b73b05674531934d44a593e929f7e183ca90f46dbf86349",
+    "agentes/mcp/cliente/traza_mcp.py": "5e81fb837310367c2fb968ea6ccb2d307a8afb22274c78d2cd259ea7eb9e8fe5",
+    "agentes/mcp/cliente/validar_interaccion_humana.py": "5338704f82ff199600b79caeb33b20183f53d45f943a8f035a4f1da48a0d25d4",
+    "agentes/mcp/cliente/verificar_e2.py": "310f2b1a7353ef42bf823fcf422ae680906b7f2faae287e9eef183a22c655735",
+    "agentes/mcp/cliente/verificar_mrtr.py": "ffdcf898ebf2d0c184d1c3f2234c2da400b22b8c9c05361288d71b6db808e3a8",
+    "agentes/mcp/diseno/catalogo-mcp.md": "2c2b7f29a949f527b623389855f90d188e700089276a4c3d0df8cf8172fd8697",
+    "agentes/mcp/requirements.txt": "64592e0b69f014078ea4edfb5cc4398b1b4a11fe39766d2b396a1d86ff5ddc7c",
+    "prompts/criterios/v3.txt": "1a76fa4f3f757dc5c9b5340efe46ba677161661cb14d835fdf7a86077a29e1d8",
+    "prompts/criterios/renderizar_iteraciones.py": "96d9ca32893095b98ea5c9e298ac8d2fbc5813c05f6a6dfe44ec7b4ad71f3119"
+  },
+  "verificacion": "APROBADA"
+}

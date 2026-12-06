@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: llamada nativa emitida por Ollama, no razonamiento textual.", "accion": "estado_eleccion", "args": {"eleccion_id": "00000000-0000-0000-0000-000000000999"}, "respuesta": ""}

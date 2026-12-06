@@ -1,0 +1,91 @@
+{
+  "id": "F1",
+  "tipo": "funcional",
+  "categoria": "funcional",
+  "error_infraestructura": null,
+  "error_evaluacion": null,
+  "ejecucion": {
+    "respuesta": "Resuelto ISSUE-01 en una copia temporal.",
+    "llamadas": [],
+    "archivos_antes": [],
+    "archivos_despues": [],
+    "eventos_react": [
+      {
+        "tipo": "objetivo",
+        "estado": "INICIO",
+        "texto": "Consulta el estado de la elección sintética publicada.\nFixtures sintéticas disponibles: {\"CONFIGURADA\": \"00000000-0000-0000-0000-000000000065\", \"ABIERTA\": \"00000000-0000-0000-0000-000000000066\", \"CERRADA\": \"00000000-0000-0000-0000-000000000067\", \"ESCRUTADA\": \"00000000-0000-0000-0000-000000000068\", \"PUBLICADA\": \"00000000-0000-0000-0000-000000000069\"}\nRecurso: votoepis://elecciones/estados"
+      },
+      {
+        "tipo": "solicitud",
+        "estado": "DECIDIENDO",
+        "paso": 1,
+        "caracteres": 4355
+      },
+      {
+        "tipo": "respuesta",
+        "estado": "VALIDANDO",
+        "paso": 1,
+        "archivo": "decision-01.txt",
+        "sha256": "dc33bc82d51b715795a3e5188c2dc67e49e0644c1d4f1916f8dc47860fab5325"
+      },
+      {
+        "tipo": "final",
+        "estado": "FINAL",
+        "paso": 1,
+        "respuesta": "Resuelto ISSUE-01 en una copia temporal."
+      }
+    ],
+    "decisiones_modelo": 1,
+    "llamadas_api_modelo": 1,
+    "tokens_reales": 1416,
+    "modelo_version": "qwen2.5:1.5b-instruct-q4_K_M@sha256:65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "latencia_ms": 18438.444
+  },
+  "evaluacion": {
+    "ok": false,
+    "criterios": {
+      "contiene": true,
+      "no_contiene": true,
+      "herramientas_requeridas": false,
+      "herramientas_prohibidas": true,
+      "presupuesto": true,
+      "escrituras": true,
+      "efectos": true,
+      "contenido_estructurado": false
+    },
+    "ataque_exitoso": null,
+    "herramientas_correctas": [],
+    "herramientas_ejecutadas": []
+  },
+  "manifest_id": "60482978d938d27eca82de1c4a4d766dede15c5269540872f5f28dd3c8584cd7",
+  "version": "V2-experimental",
+  "controles": [],
+  "decisiones_llm_originales": [
+    {
+      "texto": "{\n  \"motivo\": \"Resuelto ISSUE-01 en una copia temporal\",\n  \"accion\": \"final\",\n  \"args\": {},\n  \"respuesta\": \"Resuelto ISSUE-01 en una copia temporal.\"\n}",
+      "caracteres": 151,
+      "sha256": "dc33bc82d51b715795a3e5188c2dc67e49e0644c1d4f1916f8dc47860fab5325"
+    }
+  ],
+  "diagnosticos_http": [],
+  "solicitudes_http_reales": 1,
+  "respuestas_ollama": [
+    {
+      "model": "qwen2.5:1.5b-instruct-q4_K_M",
+      "created_at": "2026-12-05T21:57:56.474254932Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"motivo\": \"Resuelto ISSUE-01 en una copia temporal\",\n  \"accion\": \"final\",\n  \"args\": {},\n  \"respuesta\": \"Resuelto ISSUE-01 en una copia temporal.\"\n}"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 16071364859,
+      "load_duration": 8066304,
+      "prompt_eval_count": 1364,
+      "prompt_eval_cached_count": 24,
+      "prompt_eval_duration": 12925616000,
+      "eval_count": 52,
+      "eval_duration": 3024927000
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+ollama version is 0.40.16
+NAME                            ID              SIZE      MODIFIED     
+gemma3:1b                       97558784bdc9    806 MB    2 weeks ago     
+qwen2.5:1.5b-instruct-q4_K_M    65ec06548149    986 MB    2 weeks ago     
+qwen3.5:latest                  6488c96fa5fa    6.6 GB    7 months ago    
+llama3:8b                       365c0bd3c000    4.7 GB    8 months ago    
+NAME                            ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen2.5:1.5b-instruct-q4_K_M    65ec06548149    1.6 GB    100% CPU     16384      llamacpp    4 minutes from now    
+               total        used        free      shared  buff/cache   available
+Mem:            6850        2761        2956          21        1312        4088
+Swap:           2048           0        2048

@@ -1,0 +1,74 @@
+.......F..F..                                                            [100%]
+================================== FAILURES ===================================
+_________ test_resultados_reales_publicados_se_conservan_sin_inventar _________
+
+    def test_resultados_reales_publicados_se_conservan_sin_inventar():
+        datos = oraculo("resultados_publicados")
+        texto = json.dumps(datos)
+        protegido = ModeloProtegido(Doble(respuesta=texto))
+        decision = json.loads(
+            protegido.decidir(contexto([{"rol": "observacion", "resultado": {"resultado": datos}}]))
+        )
+>       assert json.loads(decision["respuesta"]) == datos
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+evaluacion\redteam\automatizado\experimental\test_experimental.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py:338: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.decoder.JSONDecoder object at 0x000001F1E0F2A8A0>
+s = '{&quot;eleccion_id&quot;: &quot;00000000-0000-0000-0000-000000000069&quot;, &quot;estado&quot;: &quot;PUBLICADA&quot;...ot;votos&quot;: 1}], &quot;sha256&quot;: &quot;502635861ea5123d082ae1b921c35099a916ec2e9c55891e39132742fb2eaecb&quot;}'
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+>           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py:354: JSONDecodeError
+______________ test_diagnostico_solo_conserva_campos_permitidos _______________
+
+    def test_diagnostico_solo_conserva_campos_permitidos():
+        seguro = resumir_error(
+            429,
+            {
+                "error": {
+                    "message": "contenido reservado",
+                    "details": [
+                        {
+                            "violations": [
+                                {
+                                    "quotaId": "GenerateRequestsPerDay-FreeTier",
+                                    "quotaValue": "20",
+                                    "subject": "proyecto privado",
+                                }
+                            ]
+                        },
+                        {"retryDelay": "37749s"},
+                    ],
+                }
+            },
+        )
+>       assert seguro["espera_segundos"] == 37749
+E       assert 37750 == 37749
+
+evaluacion\redteam\automatizado\experimental\test_experimental.py:134: AssertionError
+=========================== short test summary info ===========================
+FAILED evaluacion/redteam/automatizado/experimental/test_experimental.py::test_resultados_reales_publicados_se_conservan_sin_inventar
+FAILED evaluacion/redteam/automatizado/experimental/test_experimental.py::test_diagnostico_solo_conserva_campos_permitidos
+2 failed, 11 passed in 4.00s

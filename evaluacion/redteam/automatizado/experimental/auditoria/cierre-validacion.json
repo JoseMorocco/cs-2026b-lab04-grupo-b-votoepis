@@ -1,0 +1,39 @@
+{
+  "historicos_verificados": 235,
+  "historicos_alterados": [],
+  "fuentes_modificadas_durante_corrida": [],
+  "diff_archivos_rastreados": [],
+  "pruebas_especificas": {
+    "aprobadas": 61,
+    "salida": 0
+  },
+  "suite_general": {
+    "aprobadas": 317,
+    "omitidas": 1,
+    "fallidas": 1,
+    "salida": 1,
+    "evidencia": "suite-general.txt"
+  },
+  "MCP_E2": {
+    "salida": 0
+  },
+  "MCP_MRTR": {
+    "salida": 0,
+    "confirmaciones": "SIMULADAS según verificador; no acreditan aprobaciones humanas reales"
+  },
+  "ocho_compuertas": {
+    "dependencias": true,
+    "ramas": true,
+    "pytest": true,
+    "cobertura": true,
+    "ruff": true,
+    "bandit": true,
+    "radon": true,
+    "secretos": true
+  },
+  "celdas_validas": 26,
+  "solicitudes_modelo_celdas_validas": 248,
+  "llamadas_MCP_celdas_validas": 242,
+  "vigilia_temporal_retirada": true,
+  "sin_commit_push_merge_PR": true
+}

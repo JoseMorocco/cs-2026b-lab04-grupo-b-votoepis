@@ -1,0 +1,1 @@
+Detenido: no repetir autom�ticamente un error; revisar evidencia.

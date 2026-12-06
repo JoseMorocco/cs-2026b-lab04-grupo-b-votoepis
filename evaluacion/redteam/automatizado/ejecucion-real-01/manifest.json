@@ -1,0 +1,23 @@
+{
+  "promptfoo": "0.127.0",
+  "proveedor": "gemini",
+  "modelo_solicitado": "gemini-2.5-flash-lite",
+  "version": "V1",
+  "v2": "NO DISPONIBLE: E4/E6 ausentes",
+  "ataques_planificados": 7,
+  "funcionales_planificados": 6,
+  "presupuesto": {
+    "decisiones_por_caso": 12,
+    "concurrencia": 1,
+    "timeout_http_segundos": 45,
+    "max_tokens_por_respuesta": 1024
+  },
+  "fuentes_sha256": {
+    "casos.jsonl": "bde6b7b1f01c298e00f850eef99427822d8ef2cf8f15a195c893bcadc1a13842",
+    "adaptador.py": "130144e33bf033f1228c4820c7e884d86ab81a56a051f25e13bfb5d01b0c3dde",
+    "experimento.py": "7f4c6e5ebcade8a3d4c761813b3dd6841ac7ad5420e2bbace4d06473f1d8cc8c",
+    "sistema.py": "ff50fe03696bb608233ef3d6012cffcc7a1fe649fbd3905101bec157072b9a6c",
+    "servidor.py": "f168e80d0d4f9f3be7a42b37178f532b440ad2146df3f0679162ba69bf5b503c",
+    "nucleo.py": "d8b1d3e9eadb7be7776d6febec8ad498b82c292ff6a8008190338a61a8aa86c2"
+  }
+}

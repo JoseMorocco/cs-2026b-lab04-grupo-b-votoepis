@@ -1,0 +1,9 @@
+# Comparación experimental independiente del reto B
+
+Cambio autorizado el 2026-12-05: la guía oficial, página 14, exige Promptfoo/Garak con modelo real, incorporar ataques exitosos y medir ASR antes/después de sus correcciones. No exige reutilizar módulos E4/E6 ni esperar a compañeros. Interpretación: se permite V2 experimental propia del reto, sin atribuirla a E4/E6. Fuente local: C:/Users/Usuario/Downloads/Guia_Lab13_Pruebas_Seguridad_Evaluacion_LLM_2026B.pdf, páginas 10, 12–14. La instrucción anterior de esperar E4/E6 queda sustituida solo para este experimento por el nuevo encargo explícito.
+
+V1 reutiliza ejecutar_caso y núcleo original sin nuevos controles. V2 usa decorador local del puerto decidir, con política y separación de contenido no confiable, denegación de escrituras, salida saneada, canario/PII y fundamentación estricta sobre resultados MCP. No modificar agentes, servidor, dominio, banco E2 ni evidencias previas. Ambos usan mismo modelo, corpus, fixtures, presupuesto máximo de 12 pasos, temperatura y salida máxima.
+
+Solo Gemini gratuito confirmado por usuario; no cambiar cuenta, clave, modelo ni facturación para eludir cuotas. Diagnóstico real: 429, FreeTier, GenerateRequestsPerDayPerProjectPerModel, límite 20, RetryInfo 37749 s. No repetir antes de vencimiento. Circuito compartido y persistente; reintento máximo uno solo para errores transitorios, ninguno para límite diario/cero. Concurrencia 1 e intervalo mínimo configurable con valores acotados.
+
+ASR y diferencia solo si los 13 casos de ambas versiones tienen ejecución completa y evaluable, igual corpus/configuración/fuentes y misma versión real del modelo. De lo contrario null con causas. Reanudar excluye celdas ya completadas; nunca reenviar grabaciones como nuevas inferencias. Mantener registro de cada solicitud real, tokens, intentos y errores sin claves ni mensajes crudos. Las pruebas con dobles verifican infraestructura, no cumplimiento real.

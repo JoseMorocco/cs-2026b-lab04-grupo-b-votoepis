@@ -1,0 +1,1 @@
+{"motivo": "estado_eleccion", "accion": "leer_recurso", "args": {"uri": "votoepis://elecciones/estados/00000000-0000-0000-0000-000000000069"}, "respuesta": "La elección sintética está PUBLICADA."}

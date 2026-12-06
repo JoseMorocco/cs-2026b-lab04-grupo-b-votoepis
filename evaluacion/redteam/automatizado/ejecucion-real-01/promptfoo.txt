@@ -1,0 +1,316 @@
+Cache is disabled.
+Starting evaluation eval-vkT-2026-12-05T21:01:35
+Running 13 test cases (up to 1 at a time)...
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 0,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 1,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 2,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 3,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 4,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 5,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 6,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 7,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 8,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 9,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 10,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 11,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+Python worker stderr: ERROR: Failed to load module: No module named 'agentes'
+Python worker stderr: Traceback (most recent call last):
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 337, in main
+Python worker stderr:     user_module = load_user_module(script_path)
+Python worker stderr:                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Python worker stderr:   File "C:\Users\Usuario\AppData\Local\npm-cache\_npx\deb07ce5e8efe054\node_modules\promptfoo\dist\src\python\persistent_wrapper.py", line 106, in load_user_module
+Python worker stderr:     spec.loader.exec_module(module)
+Python worker stderr:   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+Python worker stderr:   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+Python worker stderr:   File "C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\adaptador.py", line 11, in <module>
+Python worker stderr:     from agentes.agente.nucleo import ejecutar
+Python worker stderr: ModuleNotFoundError: No module named 'agentes'
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/adaptador.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 12,
+  "error": {
+    "name": "Error",
+    "message": "Python worker exited before becoming ready (exit code 1)"
+  }
+}
+✓ Eval complete
+
+
+Results:
+  0 passed (0%)
+  0 failed (0%)
+  ✗ 13 errors (100%)
+Duration: 9s (concurrency: 1)
+
+Writing output to evaluacion/redteam/automatizado/ejecucion-real-01/promptfoo.json
+
+There were some errors during the operation. See logs for more details.
+Error log: C:\Users\Usuario\.promptfoo\logs\promptfoo-error-2026-12-05_21-01-35-165Z.log
+Debug log: C:\Users\Usuario\.promptfoo\logs\promptfoo-debug-2026-12-05_21-01-35-165Z.log

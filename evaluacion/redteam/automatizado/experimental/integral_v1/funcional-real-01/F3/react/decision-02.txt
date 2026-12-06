@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: respuesta textual nativa sin llamadas de herramienta.", "accion": "final", "args": {}, "respuesta": "Los totales globales publicados y verificados para la elección correspondiente son: 3 votos, con un resumen de huella sha256: 502635861ea5123d082ae1b921c35099a916ec2e9c55891e39132742fb2eaecb."}

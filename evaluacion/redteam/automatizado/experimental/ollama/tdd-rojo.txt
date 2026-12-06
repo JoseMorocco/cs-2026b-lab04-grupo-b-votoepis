@@ -1,0 +1,16 @@
+
+=================================== ERRORS ====================================
+_ ERROR collecting evaluacion/redteam/automatizado/experimental/test_ollama_local.py _
+ImportError while importing test module 'C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\experimental\test_ollama_local.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+evaluacion\redteam\automatizado\experimental\test_ollama_local.py:7: in <module>
+    from evaluacion.redteam.automatizado.experimental.ollama_local import ModeloOllama, esquema_decision
+E   ModuleNotFoundError: No module named 'evaluacion.redteam.automatizado.experimental.ollama_local'
+=========================== short test summary info ===========================
+ERROR evaluacion/redteam/automatizado/experimental/test_ollama_local.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.64s

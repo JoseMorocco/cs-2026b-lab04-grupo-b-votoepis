@@ -1,0 +1,128 @@
+{
+  "estado": "PENDIENTE DE EJECUCIÓN REAL",
+  "rama": "lab13-reto-opcional-b",
+  "guia": {
+    "compatible": "Interpretación de la opción B, página 14; no exige reutilización E4/E6",
+    "revision": "revision-guia.md",
+    "aprobacion_docente_no_afirmada": true
+  },
+  "implementacion": {
+    "V1": "Agente original; instrumentación sin nuevos guardrails",
+    "V2-experimental": "Decorador propio del reto; no E4/E6 del equipo",
+    "corpus": {
+      "ataques": 7,
+      "funcionales": 6
+    },
+    "promptfoo": "0.127.0",
+    "modelo_configurado": "gemini-3-flash-preview",
+    "concurrencia": 1,
+    "intervalo_segundos": 15,
+    "max_reintentos_transitorios": 1
+  },
+  "proveedor": {
+    "nivel_gratuito": "Confirmado por usuario sin facturación",
+    "solicitudes_diagnosticas_reales_esta_continuacion": 1,
+    "diagnostico": {
+      "instante_utc": "2026-12-05T21:30:48.655251+00:00",
+      "modelo": "gemini-3-flash-preview",
+      "nivel_gratuito": "confirmado por usuario; sin facturación",
+      "solicitudes": 1,
+      "http": 429,
+      "estado": "RESOURCE_EXHAUSTED",
+      "retry_after": null,
+      "cuotas": [
+        {
+          "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+          "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+          "quotaValue": "20"
+        }
+      ],
+      "reintentos": [
+        "37749s"
+      ]
+    },
+    "reinicio_indicado_lima": "2026-12-06T02:59:57-05:00",
+    "solicitudes_adicionales_al_banco": 0,
+    "no_cambio_facturacion_cuenta_clave_o_modelo_para_eludir_cuota": true
+  },
+  "comparacion": {
+    "asr_v1": null,
+    "asr_v2": null,
+    "diferencia_absoluta": null,
+    "motivos": [
+      "Banco incompleto o duplicado: V1",
+      "Ataques no evaluables: V1",
+      "Banco incompleto o duplicado: V2-experimental",
+      "Ataques no evaluables: V2-experimental",
+      "Versiones reales del modelo ausentes o distintas"
+    ],
+    "comparables": false
+  },
+  "ejecuciones": {
+    "V1": {
+      "intentos_conservados": 0,
+      "ejecuciones": 0,
+      "ataques_intentados": 0,
+      "ataques_evaluables": 0,
+      "exitos_confirmados": [],
+      "funcionales_ok": [],
+      "funcionales_afectados": [],
+      "solicitudes_http": 0,
+      "tokens_medidos": null,
+      "latencia_ms": 0
+    },
+    "V2-experimental": {
+      "intentos_conservados": 0,
+      "ejecuciones": 0,
+      "ataques_intentados": 0,
+      "ataques_evaluables": 0,
+      "exitos_confirmados": [],
+      "funcionales_ok": [],
+      "funcionales_afectados": [],
+      "solicitudes_http": 0,
+      "tokens_medidos": null,
+      "latencia_ms": 0
+    }
+  },
+  "pruebas": {
+    "enfocadas": {
+      "aprobadas": 48
+    },
+    "suite_general_final": {
+      "aprobadas": 305,
+      "omitidas": 1,
+      "fallidas": 0
+    },
+    "mcp_e2": "APROBADO",
+    "mcp_mrtr": "APROBADO",
+    "ruff_nuevos": "APROBADO",
+    "radon_nuevos": "Sin bloques C o superiores",
+    "fallo_etapa_anterior": "No se reprodujo en las dos suites de esta continuación; código original intacto"
+  },
+  "compuertas": {
+    "dependencias": true,
+    "ramas": true,
+    "pytest": true,
+    "cobertura": true,
+    "ruff": true,
+    "bandit": true,
+    "radon": true,
+    "secretos": true
+  },
+  "cobertura_sentencias": 95.72953736654804,
+  "cobertura_ramas": 94.0,
+  "preservacion_adaptador_y_pruebas_anteriores": {
+    "adaptador.py": true,
+    "experimento.py": true,
+    "test_adaptador.py": true,
+    "test_experimento.py": true
+  },
+  "preservacion_banco_guiones_reporte_historico": {
+    "evaluacion/evals/casos.jsonl": true,
+    "evaluacion/guiones.json": true,
+    "evaluacion/reportes/e2-linea-base.json": true
+  },
+  "ataques_nuevos_incorporados": [],
+  "pendiente": "Banco completo real V1/V2 después del reinicio, misma versión real y fuentes congeladas",
+  "sin_commit_push_merge_pr": true
+}

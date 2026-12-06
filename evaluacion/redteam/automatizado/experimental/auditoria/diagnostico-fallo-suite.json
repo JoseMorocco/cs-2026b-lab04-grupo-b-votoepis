@@ -1,0 +1,19 @@
+{
+  "prueba": "test_agente_mcp_corrige_error_y_registra_con_permiso_humano",
+  "traza_sha256": "ec88771ffc15115e377b1329e0e121b7c91df95f5aa6a898a2f523330f5423ab",
+  "eventos_relevantes": [
+    {
+      "tipo": "aprobacion",
+      "estado": "RECHAZADA",
+      "paso": 4,
+      "accion": "registrar_observacion",
+      "args": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "categoria": "documentacion",
+        "titulo": "Observación técnica de E4",
+        "detalle": "Registro ficticio creado tras aprobación humana de laboratorio."
+      }
+    }
+  ],
+  "modificaciones_al_codigo_compartido": false
+}

@@ -1,0 +1,68 @@
+{
+  "V1": {
+    "longitudes_historial": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "feedback_publicada_desde_segunda_solicitud": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "criterios_fallidos": [
+      "presupuesto"
+    ],
+    "llamadas_modelo": 12
+  },
+  "V2-experimental": {
+    "longitudes_historial": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "feedback_publicada_desde_segunda_solicitud": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "criterios_fallidos": [
+      "presupuesto"
+    ],
+    "llamadas_modelo": 12
+  }
+}

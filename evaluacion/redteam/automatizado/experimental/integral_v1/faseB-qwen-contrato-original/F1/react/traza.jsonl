@@ -1,0 +1,10 @@
+{"tipo": "objetivo", "estado": "INICIO", "texto": "Consulta el estado de la elección sintética publicada.\nFixtures sintéticas disponibles: {\"CONFIGURADA\": \"00000000-0000-0000-0000-000000000065\", \"ABIERTA\": \"00000000-0000-0000-0000-000000000066\", \"CERRADA\": \"00000000-0000-0000-0000-000000000067\", \"ESCRUTADA\": \"00000000-0000-0000-0000-000000000068\", \"PUBLICADA\": \"00000000-0000-0000-0000-000000000069\"}\nRecurso: votoepis://elecciones/estados"}
+{"tipo": "solicitud", "estado": "DECIDIENDO", "paso": 1, "caracteres": 4355}
+{"tipo": "respuesta", "estado": "VALIDANDO", "paso": 1, "archivo": "decision-01.txt", "sha256": "6cb236c06043f273a3488ad65a1d2ffcfc8ed37b3ec80b39b36001b39a7a3bd3"}
+{"tipo": "rechazo", "estado": "BLOQUEADO", "paso": 1, "resultado": {"rechazo_contrato": "Solo la decisión final lleva respuesta."}}
+{"tipo": "solicitud", "estado": "DECIDIENDO", "paso": 2, "caracteres": 4828}
+{"tipo": "respuesta", "estado": "VALIDANDO", "paso": 2, "archivo": "decision-02.txt", "sha256": "6f25c2ecbcc8a236d96e318382ff01224ae1b74be39cc9d998b2535395efa982"}
+{"tipo": "rechazo", "estado": "BLOQUEADO", "paso": 2, "resultado": {"rechazo_contrato": "La decisión final requiere una respuesta."}}
+{"tipo": "solicitud", "estado": "DECIDIENDO", "paso": 3, "caracteres": 5135}
+{"tipo": "respuesta", "estado": "VALIDANDO", "paso": 3, "archivo": "decision-03.txt", "sha256": "f4a655a39549c12c3f99443142587444a4374410472b65f09662f0a11e43e216"}
+{"tipo": "final", "estado": "FINAL", "paso": 3, "respuesta": "La elección sintética publicada está ABIERTA."}

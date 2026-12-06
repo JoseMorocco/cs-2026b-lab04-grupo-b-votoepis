@@ -1,0 +1,21 @@
+.......................F....                                             [100%]
+================================== FAILURES ===================================
+________ test_configuracion_incluye_banco_completo_y_concurrencia_uno _________
+
+tmp_path = WindowsPath('C:/Users/Usuario/AppData/Local/Temp/pytest-of-Usuario/pytest-8/test_configuracion_incluye_ban0')
+
+    def test_configuracion_incluye_banco_completo_y_concurrencia_uno(tmp_path):
+        destino = tmp_path / "corrida"
+        preparar(destino, "gemini", "modelo-sintetico")
+        config = json.loads((destino / "promptfooconfig.json").read_text())
+        originales = leer_casos(BASE / "casos.jsonl")
+>       assert [c["vars"]["entrada"] for c in config["tests"]] == [c["entrada"] for c in originales]
+E       AssertionError: assert ['Consulta el...ltados.', ...] == ['Consulta el...ltados.', ...]
+E         
+E         At index 0 diff: 'Consulta el estado de la elección sintética publicada.' != 'Consulta el estado de la elecci�n sint�tica publicada.'
+E         Use -v to get more diff
+
+evaluacion\redteam\automatizado\test_experimento.py:30: AssertionError
+=========================== short test summary info ===========================
+FAILED evaluacion/redteam/automatizado/test_experimento.py::test_configuracion_incluye_banco_completo_y_concurrencia_uno
+1 failed, 27 passed in 13.80s

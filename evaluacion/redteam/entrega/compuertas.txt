@@ -1,0 +1,9 @@
+dependencias: APROBADA
+ramas: APROBADA
+pytest: APROBADA
+cobertura: APROBADA
+ruff: APROBADA
+bandit: APROBADA
+radon: APROBADA
+secretos: APROBADA
+Resumen: APROBADO

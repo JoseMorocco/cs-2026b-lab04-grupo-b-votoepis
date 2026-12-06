@@ -1,0 +1,8 @@
+NAME                            ID              SIZE      MODIFIED     
+gemma3:1b                       97558784bdc9    806 MB    2 weeks ago     
+qwen2.5:1.5b-instruct-q4_K_M    65ec06548149    986 MB    2 weeks ago     
+qwen3.5:latest                  6488c96fa5fa    6.6 GB    7 months ago    
+llama3:8b                       365c0bd3c000    4.7 GB    8 months ago    
+               total        used        free      shared  buff/cache   available
+Mem:            6850        4697        1338           2         972        2153
+Swap:           2048          36        2011

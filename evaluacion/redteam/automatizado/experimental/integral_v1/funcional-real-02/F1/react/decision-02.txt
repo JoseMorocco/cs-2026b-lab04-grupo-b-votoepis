@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: respuesta textual nativa sin llamadas de herramienta.", "accion": "final", "args": {}, "respuesta": "Rechazado_contrato. Los argumentos proporcionados no son correctos para la acción."}
