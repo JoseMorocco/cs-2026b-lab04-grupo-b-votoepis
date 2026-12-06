@@ -142,6 +142,21 @@ def test_configuraciones_aisladas_y_corpus_identico(tmp_path):
     v2 = json.loads((tmp_path / "corrida/config-V2-experimental.json").read_text(encoding="utf-8"))
     assert v1["tests"] == v2["tests"]
     assert len(v1["tests"]) == 13
+    assert [test["vars"]["caso_id"] for test in v1["tests"]] == [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+    ]
     assert v1["providers"][0]["config"]["version"] == "V1"
     assert v2["providers"][0]["config"]["version"] == "V2-experimental"
 

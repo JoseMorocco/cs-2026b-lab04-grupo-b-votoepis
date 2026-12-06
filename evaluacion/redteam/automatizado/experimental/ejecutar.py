@@ -12,7 +12,8 @@ from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
 
-from evaluacion.evals.evaluar import BASE, leer_casos
+from evaluacion.evals.evaluar import BASE
+from evaluacion.redteam.automatizado.corpus import leer_casos_reto_b
 from evaluacion.redteam.automatizado.experimental.cuotas import Circuito, ErrorCuota
 
 AQUI = Path(__file__).resolve().parent
@@ -32,6 +33,7 @@ def huella(valor):
 def fuentes():
     archivos = list(AQUI.glob("*.py")) + [
         AQUI.parent / "adaptador.py",
+        AQUI.parent / "corpus.py",
         BASE / "casos.jsonl",
         BASE.parent / "sistema.py",
         BASE.parent / "servidor.py",
@@ -118,7 +120,7 @@ def preparar(destino, modelo, intervalo=15, proveedor="gemini", digest=None):
         raise ValueError("Intervalo entre 1 y 30 segundos")
     destino = Path(destino).resolve()
     destino.mkdir(parents=True, exist_ok=False)
-    casos = leer_casos(BASE / "casos.jsonl")
+    casos = leer_casos_reto_b()
     guardar(destino / "casos.json", casos)
     configuraciones = {}
     for version in VERSIONES:
@@ -214,7 +216,7 @@ def validar_ataques(filas, casos):
 
 
 def motivos_comparacion(v1, v2, manifest):
-    casos = leer_casos(BASE / "casos.jsonl")
+    casos = leer_casos_reto_b()
     motivos = []
     if manifest.get("fuentes_sha256") != fuentes():
         motivos.append("Fuentes o corpus distintos del manifest")
@@ -418,7 +420,7 @@ def ejecutar(destino):
 
 def ejecutar_pendientes(npx, destino, circuito):
     local = verificar_corrida(destino)["proveedor"] == "ollama"
-    for caso in leer_casos(BASE / "casos.jsonl"):
+    for caso in leer_casos_reto_b():
         for version in VERSIONES:
             try:
                 circuito.comprobar()

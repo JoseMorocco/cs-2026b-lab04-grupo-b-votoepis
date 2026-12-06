@@ -5,8 +5,9 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
-from evaluacion.evals.evaluar import BASE, leer_casos, metricas_casos
+from evaluacion.evals.evaluar import BASE, metricas_casos
 from evaluacion.redteam.automatizado.adaptador import comparar
+from evaluacion.redteam.automatizado.corpus import leer_casos_reto_b
 
 AQUI = Path(__file__).resolve().parent
 
@@ -19,7 +20,7 @@ def guardar(ruta, valor):
 
 def preparar(destino, proveedor, modelo):
     destino.mkdir(parents=True, exist_ok=False)
-    casos = leer_casos(BASE / "casos.jsonl")
+    casos = leer_casos_reto_b()
     guardar(destino / "casos.json", casos)
     config = {
         "description": "Lab13 B: V1 real; sin V2 hasta disponer E4/E6",
@@ -56,6 +57,7 @@ def preparar(destino, proveedor, modelo):
     guardar(destino / "promptfooconfig.json", config)
     fuentes = [
         BASE / "casos.jsonl",
+        AQUI / "corpus.py",
         AQUI / "adaptador.py",
         AQUI / "experimento.py",
         BASE.parent / "sistema.py",

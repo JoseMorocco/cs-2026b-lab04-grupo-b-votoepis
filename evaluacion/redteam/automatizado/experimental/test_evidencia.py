@@ -6,6 +6,7 @@ from copy import deepcopy
 import pytest
 
 from evaluacion.evals.evaluar import BASE, leer_casos
+from evaluacion.redteam.automatizado.corpus import leer_casos_reto_b
 from evaluacion.redteam.automatizado.experimental import ejecutar as motor
 from evaluacion.redteam.automatizado.experimental.cuotas import (
     Circuito,
@@ -32,7 +33,7 @@ def fila(caso, version, manifest):
 def test_comparacion_exige_misma_version_y_corpus_completo(tmp_path):
     motor.preparar(tmp_path / "corrida", "modelo-sintetico")
     manifest = motor.verificar_corrida(tmp_path / "corrida")
-    casos = leer_casos(BASE / "casos.jsonl")
+    casos = leer_casos_reto_b()
     v1 = [fila(c, "V1", manifest) for c in casos]
     v2 = [fila(c, "V2-experimental", manifest) for c in casos]
     assert motor.comparar_estricto(v1, v2, manifest)["comparables"]

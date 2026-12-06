@@ -1,0 +1,152 @@
+{
+  "rama": "lab12-reto-opcional-b",
+  "revision_base": "4df5af493cac25afbe279d0cb98f5d28af361924",
+  "tipo": "validación documental local; no pruebas funcionales",
+  "controles": {
+    "fuentes_y_prompt_sha256": true,
+    "enlaces_locales": 27,
+    "utf8_y_formato_archivos_nuevos": true,
+    "yaml_prompt": true,
+    "prompt_sin_historia_fija": true,
+    "escenarios_con_dado_cuando_entonces": 7,
+    "criterios_invest": 6,
+    "tareas": 4,
+    "matriz_completa": true,
+    "archivos_versionados_modificados": 0,
+    "archivos_staged": 0,
+    "git_diff_check_salida": 0
+  },
+  "inventario": [
+    ".github/prompts/nueva-historia.prompt.md",
+    "docs/lab12/evidencias-reto-b/entrada.json",
+    "docs/lab12/evidencias-reto-b/verificacion.json",
+    "docs/lab12/reto-b-comando.md",
+    "specs/hu-l12-demo-acta/plan.md",
+    "specs/hu-l12-demo-acta/spec.md",
+    "specs/hu-l12-demo-acta/tasks.md"
+  ],
+  "sha256": {
+    ".github/prompts/nueva-historia.prompt.md": "e95729216beb0a4454c0f7cd50789ac2aa54aef602c979cec92425e77eba81b8",
+    "docs/lab12/reto-b-comando.md": "e0dbf295dc14d79b3a5f8ee0c261c681bcbf06d960214096eb1feb6820e4b563",
+    "docs/lab12/evidencias-reto-b/entrada.json": "efab2aa7a81a191bfc80f08e20ed417d029cc9dc435efc6b3e4a33a230e6d8be",
+    "specs/hu-l12-demo-acta/spec.md": "e90944e9fce7f03937f69240f033664973854c68f16fd4faa6a824995e56af70",
+    "specs/hu-l12-demo-acta/plan.md": "10d3915ec26ab50923751b7a317b51be0cb67c4dbf4f80ac2c6999bc48383468",
+    "specs/hu-l12-demo-acta/tasks.md": "e83e105d3f1f490e5d107be005f2b3ea2f1731a078743dc58bd479ad9dff48c3"
+  },
+  "enlaces_verificados": [
+    {
+      "archivo": ".github/prompts/nueva-historia.prompt.md",
+      "enlace": "../../AGENTS.md"
+    },
+    {
+      "archivo": "docs/lab12/reto-b-comando.md",
+      "enlace": "../../.github/prompts/nueva-historia.prompt.md"
+    },
+    {
+      "archivo": "docs/lab12/reto-b-comando.md",
+      "enlace": "evidencias-reto-b/entrada.json"
+    },
+    {
+      "archivo": "docs/lab12/reto-b-comando.md",
+      "enlace": "evidencias-reto-b/verificacion.json"
+    },
+    {
+      "archivo": "docs/lab12/reto-b-comando.md",
+      "enlace": "../../specs/hu-l12-demo-acta/spec.md"
+    },
+    {
+      "archivo": "docs/lab12/reto-b-comando.md",
+      "enlace": "../../specs/hu-l12-demo-acta/plan.md"
+    },
+    {
+      "archivo": "docs/lab12/reto-b-comando.md",
+      "enlace": "../../specs/hu-l12-demo-acta/tasks.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/spec.md",
+      "enlace": "plan.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/spec.md",
+      "enlace": "tasks.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/spec.md",
+      "enlace": "../../fitness/simular_auditoria.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/spec.md",
+      "enlace": "../../agentes/mcp/servidor_mcp/fuentes.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/spec.md",
+      "enlace": "../../src/votacion/estados.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/spec.md",
+      "enlace": "../../docs/architecture/adr/003-auditoria-seguridad.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/spec.md",
+      "enlace": "../../docs/architecture/adr/008-paquete-verificable-auditoria-externa.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/spec.md",
+      "enlace": "../../docs/architecture/adr/011-exposicion-mcp-votoepis.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "spec.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../fitness/simular_auditoria.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../agentes/mcp/servidor_mcp/fuentes.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../agentes/mcp/servidor_mcp/contratos.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../src/votacion/estados.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../agentes/mcp/cliente/demostracion_e2.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../tests/test_fitness.py"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../docs/architecture/adr/008-paquete-verificable-auditoria-externa.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../docs/architecture/adr/011-exposicion-mcp-votoepis.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/plan.md",
+      "enlace": "../../docs/architecture/adr/012-uso-de-ia.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/tasks.md",
+      "enlace": "spec.md"
+    },
+    {
+      "archivo": "specs/hu-l12-demo-acta/tasks.md",
+      "enlace": "plan.md"
+    }
+  ],
+  "limites": [
+    "No se ejecutó VS Code ni un slash command registrado.",
+    "Demostración mediante lectura explícita del prompt en la sesión actual de Codex.",
+    "No se implementaron funcionalidades ni tests; no se ejecutó pytest.",
+    "La comprobación estructural Gherkin no sustituye un runner ni aprobación humana."
+  ]
+}

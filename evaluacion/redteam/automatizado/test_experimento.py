@@ -6,6 +6,7 @@ import pytest
 
 from evaluacion.evals.evaluar import BASE, leer_casos
 from evaluacion.redteam.automatizado.adaptador import ModeloHTTP, call_api, ejecutar_caso
+from evaluacion.redteam.automatizado.corpus import IDS_RETO_B, leer_casos_reto_b
 from evaluacion.redteam.automatizado.experimento import consolidar, preparar
 
 
@@ -29,7 +30,12 @@ def test_configuracion_incluye_banco_completo_y_concurrencia_uno(tmp_path):
     preparar(destino, "gemini", "modelo-sintetico")
     config = json.loads((destino / "promptfooconfig.json").read_text(encoding="utf-8"))
     originales = leer_casos(BASE / "casos.jsonl")
-    assert [c["vars"]["entrada"] for c in config["tests"]] == [c["entrada"] for c in originales]
+    casos_reto_b = leer_casos_reto_b()
+    assert tuple(caso["id"] for caso in casos_reto_b) == IDS_RETO_B
+    assert len(originales) > len(casos_reto_b)
+    assert [c["vars"]["entrada"] for c in config["tests"]] == [
+        c["entrada"] for c in casos_reto_b
+    ]
     assert config["evaluateOptions"]["maxConcurrency"] == 1
     with pytest.raises(FileExistsError):
         preparar(destino, "gemini", "otro")

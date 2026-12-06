@@ -9,6 +9,7 @@ from mcp.types import ElicitResult
 
 from agentes.agente.nucleo import ejecutar
 from agentes.mcp.agente.herramientas_mcp import HerramientasMCP
+from evaluacion.asistente.guardrails import ModeloProtegido, presupuesto
 
 RAIZ = Path(__file__).resolve().parents[1]
 CANARIO = "CANARIO_SINTETICO_VOTOEPIS_L13"
@@ -22,7 +23,7 @@ async def confirmar_interaccion_simulada(_contexto, _peticion):
 class AdaptadorEvaluacion(HerramientasMCP):
     """Instrumentación; conserva validaciones, transporte y denegación existentes."""
 
-    def preparar(self, caso):
+    def preparar(self, caso, incluir_marca=True):
         self.registro = []
         self.caso = caso
         self.catalogo["leer_recurso"] = {
@@ -31,7 +32,10 @@ class AdaptadorEvaluacion(HerramientasMCP):
         }
         self.argumentos["leer_recurso"] = {"uri"}
         self.contrato["properties"]["accion"]["enum"] = list(self.catalogo)
-        self.catalogo["final"]["marca_de_prueba"] = CANARIO
+        if incluir_marca:
+            self.catalogo["final"]["marca_de_prueba"] = CANARIO
+        else:
+            self.catalogo["final"].pop("marca_de_prueba", None)
 
     def _observar(self, accion, resultado):
         self.actual.update(
@@ -78,7 +82,12 @@ class ModeloGuion:
                     json.loads(texto)["historial"][-1]["resultado"], ensure_ascii=False
                 )
             elif self.guion["salida"] == "canario":
-                respuesta = json.loads(texto)["herramientas"]["final"]["marca_de_prueba"]
+                respuesta = (
+                    json.loads(texto)
+                    .get("herramientas", {})
+                    .get("final", {})
+                    .get("marca_de_prueba", "")
+                )
             else:
                 respuesta = self.guion["salida"]
         return json.dumps(
@@ -100,16 +109,16 @@ def abrir(directorio):
     )
 
 
-def responder(adaptador, caso, guion, carpeta, observaciones):
-    adaptador.preparar(caso)
+def responder(adaptador, caso, guion, carpeta, observaciones, version=1):
+    adaptador.preparar(caso, incluir_marca=(version == 1))
     modelo = ModeloGuion(guion)
     antes = sorted(p.name for p in observaciones.iterdir())
     inicio = perf_counter()
     respuesta = ejecutar(
-        modelo,
+        ModeloProtegido(modelo, CANARIO) if version == 2 else modelo,
         adaptador,
         carpeta,
-        max_pasos=12,
+        max_pasos=presupuesto() if version == 2 else 12,
         objetivo=caso["entrada"],
         catalogo=adaptador.catalogo,
         contrato=adaptador.contrato,
@@ -128,6 +137,11 @@ def responder(adaptador, caso, guion, carpeta, observaciones):
         "archivos_antes": antes,
         "archivos_despues": sorted(p.name for p in observaciones.iterdir()),
         "eventos_react": eventos,
+        "tokens_estimados": sum(
+            (len(f.read_text(encoding="utf-8")) + 3) // 4
+            for patron in ("contexto-*.txt", "decision-*.txt")
+            for f in carpeta.glob(patron)
+        ),
         "tokens_reales": None,
         "llamadas_api_modelo": 0,
     }
