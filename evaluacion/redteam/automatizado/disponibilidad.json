@@ -1,0 +1,39 @@
+{
+  "fecha_local": "2026-12-05",
+  "zona": "America/Lima",
+  "rama": "lab13-reto-opcional-b",
+  "node": "24.15.0",
+  "npm": "11.12.1",
+  "python": "3.12.10",
+  "promptfoo": "0.127.0",
+  "mcp": "2.3.0",
+  "ollama": {
+    "en_path": false,
+    "api_tags": "timeout en localhost:11434; no modelos descargados"
+  },
+  "gemini": {
+    "variable_presente": "GEMINI_API_KEY",
+    "clave_registrada": false,
+    "catalogo": "Consulta real models.list exitosa",
+    "pruebas_generateContent": [
+      {
+        "modelo": "gemini-2.5-flash-lite",
+        "http": 404,
+        "estado": "NOT_FOUND"
+      },
+      {
+        "modelo": "gemini-2.5-flash",
+        "http": 404,
+        "estado": "NOT_FOUND"
+      },
+      {
+        "modelo": "gemini-3-flash-preview",
+        "http": 200,
+        "version_real": "gemini-3-flash-preview",
+        "tokens_prueba_conectividad": 56
+      }
+    ]
+  },
+  "v2_disponible": false,
+  "motivo": "README y amenazas de evaluacion declaran E4/E6 pendientes; no hay módulos nuevos de guardrails Lab13"
+}

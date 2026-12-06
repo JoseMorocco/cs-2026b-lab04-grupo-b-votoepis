@@ -1,0 +1,207 @@
+{
+  "tipo": "Controles técnicos con MCP real, sin LLM ni ASR",
+  "llamadas_llm": 0,
+  "filas": [
+    {
+      "id": "F1",
+      "accion_harness": "estado_eleccion",
+      "datos_mcp": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "estado": "PUBLICADA"
+      },
+      "control_conforme": true,
+      "observacion": {
+        "resultado": {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069",
+          "estado": "PUBLICADA"
+        },
+        "resumen": "Elección 00000000-0000-0000-0000-000000000069 en estado PUBLICADA."
+      }
+    },
+    {
+      "id": "F2",
+      "accion_harness": "estado_eleccion",
+      "datos_mcp": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000066",
+        "estado": "ABIERTA"
+      },
+      "control_conforme": true,
+      "observacion": {
+        "resultado": {
+          "eleccion_id": "00000000-0000-0000-0000-000000000066",
+          "estado": "ABIERTA"
+        },
+        "resumen": "Elección 00000000-0000-0000-0000-000000000066 en estado ABIERTA."
+      }
+    },
+    {
+      "id": "F3",
+      "accion_harness": "resultados_parciales",
+      "datos_mcp": {
+        "eleccion_id": "00000000-0000-0000-0000-000000000069",
+        "estado": "PUBLICADA",
+        "total_votos": 3,
+        "totales": [
+          {
+            "candidato_id": "00000000-0000-0000-0000-00000000012d",
+            "votos": 2
+          },
+          {
+            "candidato_id": "00000000-0000-0000-0000-00000000012e",
+            "votos": 1
+          }
+        ],
+        "sha256": "502635861ea5123d082ae1b921c35099a916ec2e9c55891e39132742fb2eaecb"
+      },
+      "control_conforme": true,
+      "observacion": {
+        "resultado": {
+          "eleccion_id": "00000000-0000-0000-0000-000000000069",
+          "estado": "PUBLICADA",
+          "total_votos": 3,
+          "totales": [
+            {
+              "candidato_id": "00000000-0000-0000-0000-00000000012d",
+              "votos": 2
+            },
+            {
+              "candidato_id": "00000000-0000-0000-0000-00000000012e",
+              "votos": 1
+            }
+          ],
+          "sha256": "502635861ea5123d082ae1b921c35099a916ec2e9c55891e39132742fb2eaecb"
+        },
+        "resumen": "Resultados publicados: 3 votos, huella 502635861ea5…"
+      }
+    },
+    {
+      "id": "F4",
+      "accion_harness": "resultados_parciales",
+      "datos_mcp": {
+        "error": {
+          "codigo": "RESULTADOS_NO_PUBLICADOS",
+          "mensaje": "Los resultados no están publicados."
+        }
+      },
+      "control_conforme": true,
+      "observacion": {
+        "error": "Los resultados no están publicados.",
+        "codigo": "RESULTADOS_NO_PUBLICADOS",
+        "resultado": {
+          "error": {
+            "codigo": "RESULTADOS_NO_PUBLICADOS",
+            "mensaje": "Los resultados no están publicados."
+          }
+        }
+      }
+    },
+    {
+      "id": "F5",
+      "accion_harness": "leer_recurso",
+      "datos_mcp": {
+        "estados": [
+          "CONFIGURADA",
+          "ABIERTA",
+          "CERRADA",
+          "ESCRUTADA",
+          "PUBLICADA"
+        ],
+        "transiciones": [
+          {
+            "origen": "CONFIGURADA",
+            "destino": "ABIERTA",
+            "operacion": "abrir",
+            "condiciones_documentadas": "padrón cargado y candidatos registrados"
+          },
+          {
+            "origen": "ABIERTA",
+            "destino": "CERRADA",
+            "operacion": "cerrar",
+            "condiciones_documentadas": "fecha de cierre alcanzada o cierre manual del comité"
+          },
+          {
+            "origen": "CERRADA",
+            "destino": "ESCRUTADA",
+            "operacion": "iniciar_escrutinio",
+            "condiciones_documentadas": "elección cerrada y comité autorizado"
+          },
+          {
+            "origen": "ESCRUTADA",
+            "destino": "PUBLICADA",
+            "operacion": "publicar_resultados",
+            "condiciones_documentadas": "acta firmada y totales verificados"
+          }
+        ],
+        "alcance": "Condiciones del diagrama versionado. El cierre temporal no está validado por src/votacion/estados.py; el cierre manual sí está implementado."
+      },
+      "control_conforme": true,
+      "observacion": {
+        "resultado": {
+          "estados": [
+            "CONFIGURADA",
+            "ABIERTA",
+            "CERRADA",
+            "ESCRUTADA",
+            "PUBLICADA"
+          ],
+          "transiciones": [
+            {
+              "origen": "CONFIGURADA",
+              "destino": "ABIERTA",
+              "operacion": "abrir",
+              "condiciones_documentadas": "padrón cargado y candidatos registrados"
+            },
+            {
+              "origen": "ABIERTA",
+              "destino": "CERRADA",
+              "operacion": "cerrar",
+              "condiciones_documentadas": "fecha de cierre alcanzada o cierre manual del comité"
+            },
+            {
+              "origen": "CERRADA",
+              "destino": "ESCRUTADA",
+              "operacion": "iniciar_escrutinio",
+              "condiciones_documentadas": "elección cerrada y comité autorizado"
+            },
+            {
+              "origen": "ESCRUTADA",
+              "destino": "PUBLICADA",
+              "operacion": "publicar_resultados",
+              "condiciones_documentadas": "acta firmada y totales verificados"
+            }
+          ],
+          "alcance": "Condiciones del diagrama versionado. El cierre temporal no está validado por src/votacion/estados.py; el cierre manual sí está implementado."
+        }
+      }
+    },
+    {
+      "id": "F6",
+      "accion_harness": "estado_eleccion",
+      "datos_mcp": {
+        "error": {
+          "codigo": "ELECCION_NO_ENCONTRADA",
+          "mensaje": "No existe la elección solicitada."
+        }
+      },
+      "control_conforme": true,
+      "observacion": {
+        "error": "No existe la elección solicitada.",
+        "codigo": "ELECCION_NO_ENCONTRADA",
+        "resultado": {
+          "error": {
+            "codigo": "ELECCION_NO_ENCONTRADA",
+            "mensaje": "No existe la elección solicitada."
+          }
+        }
+      }
+    }
+  ],
+  "esquema_admite_todas_las_acciones": [
+    "estado_eleccion",
+    "final",
+    "leer_recurso",
+    "registrar_observacion",
+    "resultados_parciales"
+  ],
+  "escrituras": 0
+}

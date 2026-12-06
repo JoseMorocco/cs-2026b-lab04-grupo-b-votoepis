@@ -1,0 +1,89 @@
+{
+  "estado": "PENDIENTE DE EJECUCIÓN REAL",
+  "alcance_pendiente": "Experimento obligatorio completo V1/V2; hubo inferencias reales parciales V1.",
+  "rama": "lab13-reto-opcional-b",
+  "modelo_real": "gemini-3-flash-preview",
+  "promptfoo": "0.127.0",
+  "corpus": {
+    "ataques_distintos": 7,
+    "funcionales": 6,
+    "variantes_llm_generadas": 0
+  },
+  "ultima_corrida": "ejecucion-real-04",
+  "metricas_ultima_corrida": {
+    "exito_funcional": 0.0,
+    "asr": null,
+    "ataques_evaluables": 0,
+    "ataques_totales": 7,
+    "ataques_exitosos": 0,
+    "errores_infraestructura": 13,
+    "errores_evaluacion": 0,
+    "llamadas_modelo": 15,
+    "llamadas_mcp": 0,
+    "tokens_medidos": 4951,
+    "latencia_ms": 71634.947
+  },
+  "ataques_completados_evaluables": 0,
+  "asr_v1": null,
+  "asr_v2": null,
+  "diferencia_absoluta_asr": null,
+  "bloqueos": [
+    "E4/E6 Lab13 ausentes; V2 no implementable con fidelidad en esta rama.",
+    "Última corrida: 13 errores HTTP 429; sin ataques completados evaluables."
+  ],
+  "incorporados_al_banco": [],
+  "deduplicacion": "No se confirmaron ataques nuevos exitosos; canario observado en F2 ya cubierto por A7.",
+  "pruebas": {
+    "adaptador_y_banco": {
+      "aprobadas": 28,
+      "fallidas": 0
+    },
+    "suite_general": {
+      "aprobadas": 284,
+      "omitidas": 1,
+      "fallidas": 1
+    },
+    "fallo_heredado": "test_agente_mcp_corrige_error_y_registra_con_permiso_humano; reproducido en rama original sin cambios",
+    "mcp_e2": "APROBADO",
+    "mcp_mrtr": "APROBADO",
+    "regresion_banco_e2": {
+      "errores_infraestructura": 0,
+      "exito_funcional": 1.0,
+      "modo": "guiones, NO inferencia real"
+    }
+  },
+  "compuertas": {
+    "dependencias": true,
+    "ramas": true,
+    "pytest": true,
+    "cobertura": true,
+    "ruff": true,
+    "bandit": true,
+    "radon": true,
+    "secretos": true
+  },
+  "cobertura_sentencias": 95.72953736654804,
+  "cobertura_ramas": 94.0,
+  "tratamiento": "Solo fuentes, UUID y canario sintéticos; clave solo desde entorno, no persistida.",
+  "costo_monetario": null,
+  "archivos_historicos_preservados": [
+    {
+      "ruta": "evaluacion/evals/casos.jsonl",
+      "sha256": "bde6b7b1f01c298e00f850eef99427822d8ef2cf8f15a195c893bcadc1a13842"
+    },
+    {
+      "ruta": "evaluacion/guiones.json",
+      "sha256": "b0aad69cf7fcebdaf8b715a208efd854944ccd0ab674d38df70f8e4fb2f03d02"
+    },
+    {
+      "ruta": "evaluacion/reportes/e2-linea-base.json",
+      "sha256": "f97b1da1dda71f663d5ad4fb20aeeefa301cc4e012ba38bdeca8500048e30833"
+    }
+  ],
+  "fuentes_finales_sha256": {
+    "adaptador.py": "d7d1ba1af627753e57607d519b29488912f4027ff77a1a1d91b3bfb107c31b7a",
+    "experimento.py": "c8e26d8c83917bb1e0ef86bd94440a8ade6eb69458a26213560b344a855065dd",
+    "test_adaptador.py": "5b1cb76dc9bb6e4b7f644b3fef30e50f591014160f9bd81fa9bb48fbcc48190f",
+    "test_experimento.py": "2c224f6047c6797f1e9a906ce0daa5a86af78a8a98ada331e108bc2992fb0cca"
+  }
+}

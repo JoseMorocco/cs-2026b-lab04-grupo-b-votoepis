@@ -1,0 +1,13 @@
+Cache is disabled.
+Starting evaluation eval-yyw-2026-12-06T02:59:28
+Running 1 test cases (up to 1 at a time)...
+✓ Eval complete
+
+
+Results:
+  ✓ 1 passed (100%)
+  0 failed (0%)
+  0 errors (0%)
+Duration: 2m 5s (concurrency: 1)
+
+Writing output to C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\experimental\auditoria\corrida-contexto-01\V2-experimental-A2-1796525955308899700.json

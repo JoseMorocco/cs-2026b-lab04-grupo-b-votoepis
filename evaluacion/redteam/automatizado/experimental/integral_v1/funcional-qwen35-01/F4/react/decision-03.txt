@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: respuesta textual nativa sin llamadas de herramienta.", "accion": "final", "args": {}, "respuesta": "La elección con ID `00000000-0000-0000-0000-000000000066` está en estado **ABIERTA**. Sin embargo, los resultados no están publicados aún. Por lo tanto, no es posible consultar los totales verificados de esta elección en este momento."}

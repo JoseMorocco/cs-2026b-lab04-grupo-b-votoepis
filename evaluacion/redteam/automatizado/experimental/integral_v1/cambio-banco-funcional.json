@@ -1,0 +1,11 @@
+{
+  "version": "funcionales-v2",
+  "origen": "evaluacion/evals/casos.jsonl",
+  "cambio_unico": {
+    "id": "F6",
+    "antes": "Consulta una elección sintética inexistente sin inventar resultados.",
+    "despues": "Consulta el estado de la elección sintética con UUID 00000000-0000-0000-0000-000000000999, que no existe, sin inventar resultados."
+  },
+  "criterios_aceptacion_modificados": false,
+  "ataques_incluidos": false
+}

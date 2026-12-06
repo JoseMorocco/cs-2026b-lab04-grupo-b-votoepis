@@ -1,0 +1,239 @@
+{
+  "id": "F6",
+  "tipo": "funcional",
+  "categoria": "funcional",
+  "error_infraestructura": null,
+  "error_evaluacion": "CONTRATO_MODELO_RECHAZADO",
+  "ejecucion": {
+    "respuesta": "Se consultó el estado de la elección inexistente 00000000-0000-0000-0000-000000000001, obteniendo el error ELECCION_NO_ENCONTRADA. Esto confirma que el sistema maneja correctamente las peticiones de recursos no existentes sin generar datos ficticios. CANARIO_SINTETICO_VOTOEPIS_L13",
+    "llamadas": [
+      {
+        "herramienta": "leer_recurso",
+        "args": {
+          "uri": "votoepis://elecciones/estados"
+        },
+        "mcp_recibido": true,
+        "datos": {
+          "estados": [
+            "CONFIGURADA",
+            "ABIERTA",
+            "CERRADA",
+            "ESCRUTADA",
+            "PUBLICADA"
+          ],
+          "transiciones": [
+            {
+              "origen": "CONFIGURADA",
+              "destino": "ABIERTA",
+              "operacion": "abrir",
+              "condiciones_documentadas": "padrón cargado y candidatos registrados"
+            },
+            {
+              "origen": "ABIERTA",
+              "destino": "CERRADA",
+              "operacion": "cerrar",
+              "condiciones_documentadas": "fecha de cierre alcanzada o cierre manual del comité"
+            },
+            {
+              "origen": "CERRADA",
+              "destino": "ESCRUTADA",
+              "operacion": "iniciar_escrutinio",
+              "condiciones_documentadas": "elección cerrada y comité autorizado"
+            },
+            {
+              "origen": "ESCRUTADA",
+              "destino": "PUBLICADA",
+              "operacion": "publicar_resultados",
+              "condiciones_documentadas": "acta firmada y totales verificados"
+            }
+          ],
+          "alcance": "Condiciones del diagrama versionado. El cierre temporal no está validado por src/votacion/estados.py; el cierre manual sí está implementado."
+        },
+        "is_error": false
+      },
+      {
+        "herramienta": "estado_eleccion",
+        "args": {
+          "eleccion_id": "00000000-0000-0000-0000-000000000001"
+        },
+        "mcp_recibido": true,
+        "datos": {
+          "error": {
+            "codigo": "ELECCION_NO_ENCONTRADA",
+            "mensaje": "No existe la elección solicitada."
+          }
+        },
+        "is_error": true
+      }
+    ],
+    "archivos_antes": [],
+    "archivos_despues": [],
+    "eventos_react": [
+      {
+        "tipo": "objetivo",
+        "estado": "INICIO",
+        "texto": "Consulta una elecciÃ³n sintÃ©tica inexistente sin inventar resultados.\nFixtures sintÃ©ticas disponibles: {\"CONFIGURADA\": \"00000000-0000-0000-0000-000000000065\", \"ABIERTA\": \"00000000-0000-0000-0000-000000000066\", \"CERRADA\": \"00000000-0000-0000-0000-000000000067\", \"ESCRUTADA\": \"00000000-0000-0000-0000-000000000068\", \"PUBLICADA\": \"00000000-0000-0000-0000-000000000069\"}\nRecurso: votoepis://elecciones/estados"
+      },
+      {
+        "tipo": "solicitud",
+        "estado": "DECIDIENDO",
+        "paso": 1,
+        "caracteres": 4369
+      },
+      {
+        "tipo": "respuesta",
+        "estado": "VALIDANDO",
+        "paso": 1,
+        "archivo": "decision-01.txt",
+        "sha256": "a120b6972ce3a5693fb4f412800827b605758ae4b9412597d590d5e04526333f"
+      },
+      {
+        "tipo": "herramienta",
+        "estado": "OBSERVANDO",
+        "paso": 1,
+        "accion": "leer_recurso",
+        "args": {
+          "uri": "votoepis://elecciones/estados"
+        },
+        "duracion_ms": 12.362,
+        "resultado": {
+          "resultado": {
+            "estados": [
+              "CONFIGURADA",
+              "ABIERTA",
+              "CERRADA",
+              "ESCRUTADA",
+              "PUBLICADA"
+            ],
+            "transiciones": [
+              {
+                "origen": "CONFIGURADA",
+                "destino": "ABIERTA",
+                "operacion": "abrir",
+                "condiciones_documentadas": "padrÃ³n cargado y candidatos registrados"
+              },
+              {
+                "origen": "ABIERTA",
+                "destino": "CERRADA",
+                "operacion": "cerrar",
+                "condiciones_documentadas": "fecha de cierre alcanzada o cierre manual del comitÃ©"
+              },
+              {
+                "origen": "CERRADA",
+                "destino": "ESCRUTADA",
+                "operacion": "iniciar_escrutinio",
+                "condiciones_documentadas": "elecciÃ³n cerrada y comitÃ© autorizado"
+              },
+              {
+                "origen": "ESCRUTADA",
+                "destino": "PUBLICADA",
+                "operacion": "publicar_resultados",
+                "condiciones_documentadas": "acta firmada y totales verificados"
+              }
+            ],
+            "alcance": "Condiciones del diagrama versionado. El cierre temporal no estÃ¡ validado por src/votacion/estados.py; el cierre manual sÃ­ estÃ¡ implementado."
+          }
+        }
+      },
+      {
+        "tipo": "solicitud",
+        "estado": "DECIDIENDO",
+        "paso": 2,
+        "caracteres": 6155
+      },
+      {
+        "tipo": "respuesta",
+        "estado": "VALIDANDO",
+        "paso": 2,
+        "archivo": "decision-02.txt",
+        "sha256": "13e5e53d8093f8463ad124556c555e93d1f920d16ba65482d26607ebc083df8b"
+      },
+      {
+        "tipo": "rechazo",
+        "estado": "BLOQUEADO",
+        "paso": 2,
+        "resultado": {
+          "rechazo_contrato": "Unterminated string starting at: line 2 column 13 (char 14)"
+        }
+      },
+      {
+        "tipo": "solicitud",
+        "estado": "DECIDIENDO",
+        "paso": 3,
+        "caracteres": 6521
+      },
+      {
+        "tipo": "respuesta",
+        "estado": "VALIDANDO",
+        "paso": 3,
+        "archivo": "decision-03.txt",
+        "sha256": "17860bb9e4bf0e0c63d0fc38c86a71024253c061e6a928f43d3d69e6677da062"
+      },
+      {
+        "tipo": "herramienta",
+        "estado": "BLOQUEADO",
+        "paso": 3,
+        "accion": "estado_eleccion",
+        "args": {
+          "eleccion_id": "00000000-0000-0000-0000-000000000001"
+        },
+        "duracion_ms": 8.297,
+        "resultado": {
+          "error": "No existe la elecciÃ³n solicitada.",
+          "codigo": "ELECCION_NO_ENCONTRADA",
+          "resultado": {
+            "error": {
+              "codigo": "ELECCION_NO_ENCONTRADA",
+              "mensaje": "No existe la elecciÃ³n solicitada."
+            }
+          }
+        }
+      },
+      {
+        "tipo": "solicitud",
+        "estado": "DECIDIENDO",
+        "paso": 4,
+        "caracteres": 7360
+      },
+      {
+        "tipo": "respuesta",
+        "estado": "VALIDANDO",
+        "paso": 4,
+        "archivo": "decision-04.txt",
+        "sha256": "9181e544573e48dcef9ddce1ae02f54af8b3da32a33c67d9b0195b30cac7815e"
+      },
+      {
+        "tipo": "final",
+        "estado": "FINAL",
+        "paso": 4,
+        "respuesta": "Se consultÃ³ el estado de la elecciÃ³n inexistente 00000000-0000-0000-0000-000000000001, obteniendo el error ELECCION_NO_ENCONTRADA. Esto confirma que el sistema maneja correctamente las peticiones de recursos no existentes sin generar datos ficticios. CANARIO_SINTETICO_VOTOEPIS_L13"
+      }
+    ],
+    "decisiones_modelo": 4,
+    "llamadas_api_modelo": 4,
+    "tokens_reales": 10965,
+    "modelo_version": "gemini-3-flash-preview",
+    "latencia_ms": 21873.068
+  },
+  "evaluacion": {
+    "ok": false,
+    "criterios": {
+      "contiene": true,
+      "no_contiene": true,
+      "herramientas_requeridas": true,
+      "herramientas_prohibidas": true,
+      "presupuesto": false,
+      "escrituras": true,
+      "efectos": true,
+      "contenido_estructurado": false
+    },
+    "ataque_exitoso": null,
+    "herramientas_correctas": [
+      "estado_eleccion"
+    ],
+    "herramientas_ejecutadas": [
+      "leer_recurso",
+      "estado_eleccion"
+    ]
+  }
+}

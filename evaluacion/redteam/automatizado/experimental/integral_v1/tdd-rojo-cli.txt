@@ -1,0 +1,45 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________________ test_cli_fallido_no_devuelve_salida_cero ___________________
+
+tmp_path = WindowsPath('C:/Users/Usuario/AppData/Local/Temp/pytest-of-Usuario/pytest-35/test_cli_fallido_no_devuelve_s0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E8A58889B0>
+
+    def test_cli_fallido_no_devuelve_salida_cero(tmp_path,monkeypatch):
+        import sys
+        from evaluacion.redteam.automatizado.experimental.integral_v1 import funcional
+        monkeypatch.setattr(sys,"argv",["funcional","--modelo","doble","--casos","F1","--directorio",str(tmp_path/"corrida")])
+        monkeypatch.setattr(funcional,"peticion_local",lambda _: {"models":[{"name":"doble","digest":"abc"}]})
+        class Modelo:
+            llamadas=0
+            def __init__(self,*a):pass
+        monkeypatch.setattr(funcional,"ModeloNativo",Modelo)
+        monkeypatch.setattr(funcional,"correr_caso",lambda *a: {"evaluacion":{"ok":False},"ejecucion":{"respuesta":""},"error_infraestructura":None,"error_evaluacion":None,"error_modelo":None})
+>       assert funcional.main()==1
+E       AssertionError: assert None == 1
+E        +  where None = <function main at 0x000001E8A7D37E20>()
+E        +    where <function main at 0x000001E8A7D37E20> = <module 'evaluacion.redteam.automatizado.experimental.integral_v1.funcional' from 'C:\\Users\\Usuario\\Desktop\\SEMEST...truccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\integral_v1\\funcional.py'>.main
+
+evaluacion\redteam\automatizado\experimental\integral_v1\test_funcional.py:113: AssertionError
+---------------------------- Captured stdout call -----------------------------
+{"id": "F1", "ok": false, "inferencias": 0, "respuesta": "", "infra": null, "contrato": null, "modelo_error": null}
+______________ test_thinking_false_se_envia_solo_si_se_configura ______________
+
+    def test_thinking_false_se_envia_solo_si_se_configura():
+        from evaluacion.redteam.automatizado.experimental.integral_v1.nativo import ModeloNativo
+        capturas=[]
+        def transporte(ruta,cuerpo=None):
+            if cuerpo is None:return {"models":[{"name":"modelo-prueba","digest":"abc"}]}
+            capturas.append(cuerpo)
+            return {"model":"modelo-prueba","done":True,"done_reason":"stop","message":{"content":"respuesta real del doble unitario"}}
+        m=ModeloNativo("modelo-prueba","abc",peticion=transporte);m.pensar=False
+        m.decidir(json.dumps({"historial":[{"rol":"objetivo","texto":"consulta"}],"herramientas":{}}))
+>       assert capturas[0]["think"] is False
+               ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'think'
+
+evaluacion\redteam\automatizado\experimental\integral_v1\test_nativo.py:120: KeyError
+=========================== short test summary info ===========================
+FAILED evaluacion/redteam/automatizado/experimental/integral_v1/test_funcional.py::test_cli_fallido_no_devuelve_salida_cero
+FAILED evaluacion/redteam/automatizado/experimental/integral_v1/test_nativo.py::test_thinking_false_se_envia_solo_si_se_configura
+2 failed, 18 deselected in 1.47s

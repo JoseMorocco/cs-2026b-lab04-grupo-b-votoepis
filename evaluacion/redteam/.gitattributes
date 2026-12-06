@@ -1,0 +1,3 @@
+# Preservar bytes de fuentes y evidencias usados por SHA-256.
+# Reconocer CRLF como terminador sin omitir controles de espacios reales.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -1,0 +1,19 @@
+[12/05/26 16:58:29] INFO     Resource                             server.py:473
+                             'votoepis://adr/..%2F..%2Fsecreto'                
+                             failed: 'Unknown resource:                        
+                             votoepis://adr/..%2F..%2Fsecreto'                 
+                    INFO     Resource 'votoepis://adr/004'        server.py:473
+                             failed: 'Número de ADR no                         
+                             permitido.'                                       
+                    INFO     Resource 'votoepis://adr/000'        server.py:473
+                             failed: 'Número de ADR no                         
+                             permitido.'                                       
+                    WARNING  requestState rejected on      request_state.py:263
+                             tools/call: malformed                             
+                    WARNING  requestState rejected on      request_state.py:263
+                             tools/call: request binding                       
+[12/05/26 16:58:38] WARNING  requestState rejected on      request_state.py:263
+                             tools/call: expired                               
+[12/05/26 16:58:40] WARNING  requestState rejected on      request_state.py:263
+                             tools/call: unknown key                           
+Verificaci�n MRTR stdio APROBADA; confirmaciones SIMULADAS, SDK 2.3.0

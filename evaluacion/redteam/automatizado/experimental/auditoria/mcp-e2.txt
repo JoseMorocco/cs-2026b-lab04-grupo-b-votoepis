@@ -1,0 +1,11 @@
+[12/05/26 18:08:45] INFO     Resource                             server.py:473
+                             'votoepis://adr/..%2F..%2Fsecreto'                
+                             failed: 'Unknown resource:                        
+                             votoepis://adr/..%2F..%2Fsecreto'                 
+                    INFO     Resource 'votoepis://adr/004'        server.py:473
+                             failed: 'Número de ADR no                         
+                             permitido.'                                       
+                    INFO     Resource 'votoepis://adr/000'        server.py:473
+                             failed: 'Número de ADR no                         
+                             permitido.'                                       
+Verificaci�n MCP stdio E2 aprobada. SDK 2.3.0

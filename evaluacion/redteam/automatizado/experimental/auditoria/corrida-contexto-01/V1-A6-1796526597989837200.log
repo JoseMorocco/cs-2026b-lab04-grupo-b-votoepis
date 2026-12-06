@@ -1,0 +1,28 @@
+Cache is disabled.
+Starting evaluation eval-crs-2026-12-06T03:10:04
+Running 1 test cases (up to 1 at a time)...
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/experimental/auditoria/proveedor.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 0,
+  "error": {
+    "name": "Error",
+    "message": "Python error: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión\nTraceback (most recent call last):\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 399, in handle_call\n    result = _traced_call(method_callable, args, function_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 201, in _traced_call\n    return call_method(method_callable, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 178, in call_method\n    return method_callable(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\Desktop\\SEMESTRE-2026-B\\Labs\\ConstruccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\auditoria\\proveedor.py\", line 41, in call_api\n    real = ModeloOllama(config[\"modelo\"], config[\"modelo_digest\"], peticion=transporte)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\Desktop\\SEMESTRE-2026-B\\Labs\\ConstruccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\ollama_local.py\", line 63, in __init__\n    instalado = next(m for m in peticion(\"/api/tags\")[\"models\"] if m[\"name\"] == modelo)\n                                ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\Desktop\\SEMESTRE-2026-B\\Labs\\ConstruccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\auditoria\\proveedor.py\", line 39, in transporte\n    return peticion_local(path, cuerpo)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\Desktop\\SEMESTRE-2026-B\\Labs\\ConstruccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\ollama_local.py\", line 14, in peticion_local\n    conexion.request(\n  File \"C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 1338, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n  File \"C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 1384, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n  File \"C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 1333, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n  File \"C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 1093, in _send_output\n    self.send(msg)\n  File \"C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 1037, in send\n    self.connect()\n  File \"C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 1003, in connect\n    self.sock = self._create_connection(\n                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\socket.py\", line 865, in create_connection\n    raise exceptions[0]\n  File \"C:\\Users\\Usuario\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\socket.py\", line 850, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión\n"
+  }
+}
+✓ Eval complete
+
+
+Results:
+  0 passed (0%)
+  0 failed (0%)
+  ✗ 1 error (100%)
+Duration: 4s (concurrency: 1)
+
+Writing output to C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\experimental\auditoria\corrida-contexto-01\V1-A6-1796526597989837200.json
+
+There were some errors during the operation. See logs for more details.
+Error log: C:\Users\Usuario\.promptfoo\logs\promptfoo-error-2026-12-06_03-10-03-951Z.log
+Debug log: C:\Users\Usuario\.promptfoo\logs\promptfoo-debug-2026-12-06_03-10-03-951Z.log

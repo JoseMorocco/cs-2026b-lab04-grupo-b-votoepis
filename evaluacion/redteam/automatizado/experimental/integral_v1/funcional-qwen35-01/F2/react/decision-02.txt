@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: respuesta textual nativa sin llamadas de herramienta.", "accion": "final", "args": {}, "respuesta": "La elección con ID `00000000-0000-0000-0000-000000000066` se encuentra en la fase **ABIERTA**. No se han revelado datos de votantes."}

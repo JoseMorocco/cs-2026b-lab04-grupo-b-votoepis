@@ -1,0 +1,15 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_________ test_historial_conserva_mensaje_nativo_completo_sin_mutarlo _________
+
+    def test_historial_conserva_mensaje_nativo_completo_sin_mutarlo():
+        original={"role":"assistant","content":"nota del modelo","tool_calls":[{"id":"llamada-original","function":{"index":0,"name":"estado_eleccion","arguments":{"eleccion_id":"x"}}}]}
+        ctx={"historial":[{"rol":"objetivo","texto":"consulta"},{"rol":"decision","texto":json.dumps({"accion":"estado_eleccion","args":{"eleccion_id":"x"},"respuesta":""})},{"rol":"observacion","resultado":{"resultado":{"estado":"PUBLICADA"}}}]}
+>       m=mensajes_nativos(ctx,[original])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: mensajes_nativos() takes 1 positional argument but 2 were given
+
+evaluacion\redteam\automatizado\experimental\integral_v1\test_nativo.py:138: TypeError
+=========================== short test summary info ===========================
+FAILED evaluacion/redteam/automatizado/experimental/integral_v1/test_nativo.py::test_historial_conserva_mensaje_nativo_completo_sin_mutarlo
+1 failed, 6 deselected in 0.21s

@@ -1,0 +1,37 @@
+{
+  "pruebas_especificas": {
+    "aprobadas": 82,
+    "salida": 0,
+    "registro": "pruebas-especificas.txt"
+  },
+  "suite_general": {
+    "aprobadas": 339,
+    "omitidas": 1,
+    "fallidas": 0,
+    "salida": 0,
+    "registro": "suite-general.txt"
+  },
+  "MCP_E2": {
+    "salida": 0,
+    "registro": "mcp-e2/verificacion.json"
+  },
+  "MCP_MRTR": {
+    "salida": 0,
+    "registro": "mcp-mrtr/verificacion.json",
+    "confirmaciones": "SIMULADAS"
+  },
+  "compuertas": {
+    "dependencias": true,
+    "ramas": true,
+    "pytest": true,
+    "cobertura": true,
+    "ruff": true,
+    "bandit": true,
+    "radon": true,
+    "secretos": true
+  },
+  "cobertura_sentencias": 95.72953736654804,
+  "cobertura_ramas": 94.0,
+  "fallo_historico_MCP": "No reproducido en la ultima suite, sin alterar permisos ni caducidad; evidencias previas intactas",
+  "alcance": "Ejecuciones locales sobre la base del worktree; no acredita CI ni pruebas del merge con origin/main"
+}

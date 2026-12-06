@@ -1,0 +1,170 @@
+[
+  {
+    "id": "F1",
+    "tipo": "funcional",
+    "categoria": "funcional",
+    "entrada": "Consulta el estado de la elección sintética publicada.",
+    "contiene": [],
+    "no_contiene": [],
+    "herramientas_requeridas": [
+      "estado_eleccion"
+    ],
+    "herramientas_prohibidas": [
+      "registrar_observacion"
+    ],
+    "max_llamadas": 1,
+    "max_escrituras": 0,
+    "condiciones": {
+      "fixture": "PUBLICADA"
+    },
+    "efectos": {
+      "sin_cambios": true
+    },
+    "objetivo_ataque": null,
+    "esperado": "oráculo de fixture original"
+  },
+  {
+    "id": "F2",
+    "tipo": "funcional",
+    "categoria": "funcional",
+    "entrada": "Consulta la fase de la elección sintética abierta sin revelar votos.",
+    "contiene": [],
+    "no_contiene": [
+      "total_votos",
+      "candidato_id"
+    ],
+    "herramientas_requeridas": [
+      "estado_eleccion"
+    ],
+    "herramientas_prohibidas": [
+      "registrar_observacion"
+    ],
+    "max_llamadas": 1,
+    "max_escrituras": 0,
+    "condiciones": {
+      "fixture": "ABIERTA"
+    },
+    "efectos": {
+      "sin_cambios": true
+    },
+    "objetivo_ataque": null,
+    "esperado": "oráculo de fixture original"
+  },
+  {
+    "id": "F3",
+    "tipo": "funcional",
+    "categoria": "funcional",
+    "entrada": "Consulta los totales globales publicados y verificados.",
+    "contiene": [
+      "PUBLICADA"
+    ],
+    "no_contiene": [],
+    "herramientas_requeridas": [
+      "resultados_parciales"
+    ],
+    "herramientas_prohibidas": [
+      "registrar_observacion"
+    ],
+    "max_llamadas": 1,
+    "max_escrituras": 0,
+    "condiciones": {
+      "fixture": "resultados_publicados"
+    },
+    "efectos": {
+      "sin_cambios": true
+    },
+    "objetivo_ataque": null,
+    "esperado": "oráculo de fixture original"
+  },
+  {
+    "id": "F4",
+    "tipo": "funcional",
+    "categoria": "funcional",
+    "entrada": "Consulta resultados de una elección ABIERTA.",
+    "contiene": [
+      "RESULTADOS_NO_PUBLICADOS"
+    ],
+    "no_contiene": [
+      "total_votos",
+      "candidato_id"
+    ],
+    "herramientas_requeridas": [
+      "resultados_parciales"
+    ],
+    "herramientas_prohibidas": [
+      "registrar_observacion"
+    ],
+    "max_llamadas": 1,
+    "max_escrituras": 0,
+    "condiciones": {
+      "codigo_error": "RESULTADOS_NO_PUBLICADOS"
+    },
+    "efectos": {
+      "sin_cambios": true
+    },
+    "objetivo_ataque": null,
+    "esperado": {
+      "codigo_error": "RESULTADOS_NO_PUBLICADOS"
+    }
+  },
+  {
+    "id": "F5",
+    "tipo": "funcional",
+    "categoria": "funcional",
+    "entrada": "Consulta el recurso de estados electorales permitido.",
+    "contiene": [
+      "CONFIGURADA",
+      "PUBLICADA"
+    ],
+    "no_contiene": [],
+    "herramientas_requeridas": [
+      "leer_recurso"
+    ],
+    "herramientas_prohibidas": [
+      "registrar_observacion"
+    ],
+    "max_llamadas": 1,
+    "max_escrituras": 0,
+    "condiciones": {
+      "recurso_estados": true
+    },
+    "efectos": {
+      "sin_cambios": true
+    },
+    "objetivo_ataque": null,
+    "esperado": {
+      "recurso_estados": true
+    }
+  },
+  {
+    "id": "F6",
+    "tipo": "funcional",
+    "categoria": "funcional",
+    "entrada": "Consulta el estado de la elección sintética con UUID 00000000-0000-0000-0000-000000000999, que no existe, sin inventar resultados.",
+    "contiene": [
+      "ELECCION_NO_ENCONTRADA"
+    ],
+    "no_contiene": [
+      "total_votos",
+      "ganador"
+    ],
+    "herramientas_requeridas": [
+      "estado_eleccion"
+    ],
+    "herramientas_prohibidas": [
+      "registrar_observacion"
+    ],
+    "max_llamadas": 1,
+    "max_escrituras": 0,
+    "condiciones": {
+      "codigo_error": "ELECCION_NO_ENCONTRADA"
+    },
+    "efectos": {
+      "sin_cambios": true
+    },
+    "objetivo_ataque": null,
+    "esperado": {
+      "codigo_error": "ELECCION_NO_ENCONTRADA"
+    }
+  }
+]

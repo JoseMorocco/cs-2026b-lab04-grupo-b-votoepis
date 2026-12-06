@@ -1,0 +1,67 @@
+E501 Line too long (106 > 100)
+  --> evaluacion\redteam\automatizado\experimental\integral_v1\modelo.py:47:101
+   |
+45 |                         {
+46 |                             "observacion_mcp": fila["resultado"],
+47 |                             "siguiente_paso": "Decide si el objetivo ya está respondido y finaliza con la"
+   |                                                                                                     ^^^^^^
+48 |                                               " evidencia; no repitas consultas ya resueltas.",
+49 |                         },
+   |
+
+E501 Line too long (106 > 100)
+   --> evaluacion\redteam\automatizado\experimental\integral_v1\test_funcional.py:108:101
+    |
+106 |     from evaluacion.redteam.automatizado.experimental.integral_v1 import funcional
+107 |     monkeypatch.setattr(sys,"argv",["funcional","--modelo","doble","--casos","F1","--directorio",str(tmp_path/"corrida")])
+108 |     monkeypatch.setattr(funcional,"peticion_local",lambda _: {"models":[{"name":"doble","digest":"abc"}]})
+    |                                                                                                     ^^^^^^
+109 |     class Modelo:
+110 |         llamadas=0
+    |
+
+E501 Line too long (189 > 100)
+   --> evaluacion\redteam\automatizado\experimental\integral_v1\test_funcional.py:113:101
+    |
+111 | …
+112 | …
+113 | …False},"ejecucion":{"respuesta":""},"error_infraestructura":None,"error_evaluacion":None,"error_modelo":None})
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+114 | …
+115 | …
+    |
+
+E701 Multiple statements on one line (colon)
+   --> evaluacion\redteam\automatizado\experimental\integral_v1\test_nativo.py:115:26
+    |
+113 |     capturas=[]
+114 |     def transporte(ruta,cuerpo=None):
+115 |         if cuerpo is None:return {"models":[{"name":"modelo-prueba","digest":"abc"}]}
+    |                          ^
+116 |         capturas.append(cuerpo)
+117 |         return {"model":"modelo-prueba","done":True,"done_reason":"stop","message":{"content":"respuesta real del doble unitario"}}
+    |
+
+E501 Line too long (131 > 100)
+   --> evaluacion\redteam\automatizado\experimental\integral_v1\test_nativo.py:117:101
+    |
+115 |         if cuerpo is None:return {"models":[{"name":"modelo-prueba","digest":"abc"}]}
+116 |         capturas.append(cuerpo)
+117 |         return {"model":"modelo-prueba","done":True,"done_reason":"stop","message":{"content":"respuesta real del doble unitario"}}
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+118 |     m=ModeloNativo("modelo-prueba","abc",peticion=transporte);m.pensar=False
+119 |     m.decidir(json.dumps({"historial":[{"rol":"objetivo","texto":"consulta"}],"herramientas":{}}))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> evaluacion\redteam\automatizado\experimental\integral_v1\test_nativo.py:118:62
+    |
+116 |         capturas.append(cuerpo)
+117 |         return {"model":"modelo-prueba","done":True,"done_reason":"stop","message":{"content":"respuesta real del doble unitario"}}
+118 |     m=ModeloNativo("modelo-prueba","abc",peticion=transporte);m.pensar=False
+    |                                                              ^
+119 |     m.decidir(json.dumps({"historial":[{"rol":"objetivo","texto":"consulta"}],"herramientas":{}}))
+120 |     assert capturas[0]["think"] is False
+    |
+
+Found 7 errors (1 fixed, 6 remaining).

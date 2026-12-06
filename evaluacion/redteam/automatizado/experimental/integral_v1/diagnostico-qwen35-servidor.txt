@@ -1,0 +1,18 @@
+               total        used        free      shared  buff/cache   available
+Mem:            6850        6774          91           2         125          75
+Swap:           2048        1516         531
+slot   operator(): id  0 | task 69 | cached n_tokens = 1151, memory_seq_rm [1151, end)
+slot create_check: id  0 | task 69 | superseding context checkpoint at n_tokens = 1151
+slot create_check: id  0 | task 69 | created context checkpoint 2 of 32 (pos_min = 1150, pos_max = 1150, n_tokens = 1151, size = 50.251 MiB)
+slot print_timing: id  0 | task 69 | prompt processing, n_tokens =    184, progress = 1.00, t =  10.39 s / 17.70 tokens per second
+slot   operator(): id  0 | task 69 | cached n_tokens = 1335, memory_seq_rm [1335, end)
+slot init_sampler: id  0 | task 69 | init sampler, took 0.62 ms, tokens: text = 1339, total = 1339
+slot create_check: id  0 | task 69 | created context checkpoint 3 of 32 (pos_min = 1334, pos_max = 1334, n_tokens = 1335, size = 50.251 MiB)
+[GIN] 2026/12/05 - 23:27:52 | 200 |   23.88s |       127.0.0.1 | POST     "/api/chat"
+slot print_timing: id  0 | task 69 | prompt eval time =   11560.50 ms /   188 tokens (   61.49 ms per token,    16.26 tokens per second)
+slot print_timing: id  0 | task 69 |        eval time =   11822.25 ms /    51 tokens (  236.44 ms per token,     4.23 tokens per second)
+slot print_timing: id  0 | task 69 |       total time =   23382.75 ms /   239 tokens
+slot print_timing: id  0 | task 69 |    graphs reused =        113
+slot print_timing: id  0 | task 69 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot      release: id  0 | task 69 | stop processing: n_tokens = 1389, truncated = 0
+srv  update_slots: all slots are idle

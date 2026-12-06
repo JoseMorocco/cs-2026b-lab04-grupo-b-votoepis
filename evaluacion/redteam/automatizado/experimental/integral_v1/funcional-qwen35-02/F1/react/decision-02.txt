@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: respuesta textual nativa sin llamadas de herramienta.", "accion": "final", "args": {}, "respuesta": "La elección con ID `00000000-0000-0000-0000-000000000069` se encuentra en estado **PUBLICADA**."}

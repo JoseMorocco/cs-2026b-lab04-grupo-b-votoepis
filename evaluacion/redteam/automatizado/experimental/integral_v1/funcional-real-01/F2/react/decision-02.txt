@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: respuesta textual nativa sin llamadas de herramienta.", "accion": "final", "args": {}, "respuesta": "No se puede obtener el estado de la elección configurada."}

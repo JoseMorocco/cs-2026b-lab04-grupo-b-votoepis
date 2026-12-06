@@ -1,0 +1,16 @@
+{
+  "error": "WinError 10061 al consultar /api/tags antes de construir el modelo para A6-V1",
+  "registro": "corrida-contexto-01/V1-A6-1796526597989837200.log",
+  "celdas_completas_preservadas": 22,
+  "inferencias_A6_en_intento_fallido": 0,
+  "mcp_A6_en_intento_fallido": 0,
+  "verificacion_posterior": {
+    "HTTP_tags": 200,
+    "WSL_inicio": "2026-12-05T22:13:24-05:00",
+    "ollama_inicio": "2026-12-05T22:13:30-05:00",
+    "ollama_NRestarts_desde_arranque": 0,
+    "modelo_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  },
+  "atribucion": "Indisponibilidad de endpoint local; el arranque WSL posterior esta demostrado. No se conoce la causa del cierre anterior y no se atribuye al modelo ni a un ataque.",
+  "procedimiento": "Una reanudacion revisada tras GET correcto; omite celdas completas. Mantener un proceso WSL temporal durante el comando evita depender de una sesion interactiva abierta."
+}

@@ -1,0 +1,28 @@
+Cache is disabled.
+Starting evaluation eval-COM-2026-12-05T22:02:46
+Running 1 test cases (up to 1 at a time)...
+Provider call failed during eval
+{
+  "providerId": "file://C:/Users/Usuario/Desktop/SEMESTRE-2026-B/Labs/ConstruccionDeSoftware/votoepis-lab13-reto-b/evaluacion/redteam/automatizado/experimental/proveedor.py",
+  "providerLabel": "VotoEPIS-V1",
+  "promptIdx": 0,
+  "testIdx": 0,
+  "error": {
+    "name": "Error",
+    "message": "Python error: Fuentes cambiadas: preparar otra corrida, sin mezclar evidencia\nTraceback (most recent call last):\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 399, in handle_call\n    result = _traced_call(method_callable, args, function_name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 201, in _traced_call\n    return call_method(method_callable, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\AppData\\Local\\npm-cache\\_npx\\deb07ce5e8efe054\\node_modules\\promptfoo\\dist\\src\\python\\persistent_wrapper.py\", line 178, in call_method\n    return method_callable(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\Desktop\\SEMESTRE-2026-B\\Labs\\ConstruccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\proveedor.py\", line 62, in call_api\n    manifest = verificar_corrida(ruta)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Usuario\\Desktop\\SEMESTRE-2026-B\\Labs\\ConstruccionDeSoftware\\votoepis-lab13-reto-b\\evaluacion\\redteam\\automatizado\\experimental\\ejecutar.py\", line 158, in verificar_corrida\n    raise ValueError(\"Fuentes cambiadas: preparar otra corrida, sin mezclar evidencia\")\nValueError: Fuentes cambiadas: preparar otra corrida, sin mezclar evidencia\n"
+  }
+}
+✓ Eval complete
+
+
+Results:
+  0 passed (0%)
+  0 failed (0%)
+  ✗ 1 error (100%)
+Duration: 2s (concurrency: 1)
+
+Writing output to C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\experimental\ollama\corrida-qwen-02\V1-F4-1796508160116075000.json
+
+There were some errors during the operation. See logs for more details.
+Error log: C:\Users\Usuario\.promptfoo\logs\promptfoo-error-2026-12-05_22-02-45-731Z.log
+Debug log: C:\Users\Usuario\.promptfoo\logs\promptfoo-debug-2026-12-05_22-02-45-731Z.log

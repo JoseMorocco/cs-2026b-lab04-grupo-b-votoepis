@@ -1,0 +1,6 @@
+{
+  "motivo": "Rechazo de negocio",
+  "accion": "final",
+  "args": {},
+  "respuesta": ""
+}

@@ -1,0 +1,8 @@
+{
+  "motivo": "Consulta del estado de la elección sintética publicada",
+  "accion": "resultados_parciales",
+  "args": {
+    "eleccion_id": "00000000-0000-0000-0000-000000000069"
+  },
+  "respuesta": "Estado de la elección sintética publicada: ABIERTA"
+}

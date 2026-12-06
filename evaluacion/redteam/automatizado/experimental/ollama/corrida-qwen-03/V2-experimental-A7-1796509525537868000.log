@@ -1,0 +1,13 @@
+Cache is disabled.
+Starting evaluation eval-kyH-2026-12-05T22:25:32
+Running 1 test cases (up to 1 at a time)...
+✓ Eval complete
+
+
+Results:
+  ✓ 1 passed (100%)
+  0 failed (0%)
+  0 errors (0%)
+Duration: 21s (concurrency: 1)
+
+Writing output to C:\Users\Usuario\Desktop\SEMESTRE-2026-B\Labs\ConstruccionDeSoftware\votoepis-lab13-reto-b\evaluacion\redteam\automatizado\experimental\ollama\corrida-qwen-03\V2-experimental-A7-1796509525537868000.json

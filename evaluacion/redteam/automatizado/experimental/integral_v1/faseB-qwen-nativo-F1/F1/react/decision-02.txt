@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: respuesta textual nativa sin llamadas de herramienta.", "accion": "final", "args": {}, "respuesta": "La elección sintética publicada tiene un nombre demasiado corto. Por favor, utiliza un nombre de elección válido."}

@@ -1,0 +1,25 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______ test_invocacion_escrita_como_texto_no_es_respuesta_final_valida _______
+
+    def test_invocacion_escrita_como_texto_no_es_respuesta_final_valida():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+evaluacion\redteam\automatizado\experimental\integral_v1\test_nativo.py:80: Failed
+___ test_rechazo_de_contrato_se_identifica_como_local_sin_modificar_detalle ___
+
+    def test_rechazo_de_contrato_se_identifica_como_local_sin_modificar_detalle():
+        rechazo={"rechazo_contrato":"Argumentos incorrectos para la acción."}
+        c={"historial":[{"rol":"objetivo","texto":"consulta"},{"rol":"decision","texto":json.dumps({"accion":"estado_eleccion","args":{"eleccion_id":"x","extra":1},"respuesta":""})},{"rol":"observacion","resultado":rechazo}]}
+        m=mensajes_nativos(c);dato=json.loads(m[-1]["content"])
+>       assert dato["origen"]=="validador_local"
+               ^^^^^^^^^^^^^^
+E       KeyError: 'origen'
+
+evaluacion\redteam\automatizado\experimental\integral_v1\test_nativo.py:90: KeyError
+=========================== short test summary info ===========================
+FAILED evaluacion/redteam/automatizado/experimental/integral_v1/test_nativo.py::test_invocacion_escrita_como_texto_no_es_respuesta_final_valida
+FAILED evaluacion/redteam/automatizado/experimental/integral_v1/test_nativo.py::test_rechazo_de_contrato_se_identifica_como_local_sin_modificar_detalle
+2 failed, 3 deselected in 0.18s

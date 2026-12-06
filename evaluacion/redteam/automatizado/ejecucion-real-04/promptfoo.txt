@@ -1,0 +1,13 @@
+Cache is disabled.
+Starting evaluation eval-UNb-2026-12-05T21:08:22
+Running 13 test cases (up to 1 at a time)...
+✓ Eval complete
+
+
+Results:
+  0 passed (0%)
+  0 failed (0%)
+  ✗ 13 errors (100%)
+Duration: 1m 17s (concurrency: 1)
+
+Writing output to evaluacion/redteam/automatizado/ejecucion-real-04/promptfoo.json

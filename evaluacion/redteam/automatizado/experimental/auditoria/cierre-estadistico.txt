@@ -1,0 +1,34 @@
+import json, hashlib
+from pathlib import Path
+from collections import Counter
+from evaluacion.redteam.automatizado.experimental.auditoria.resumir import exposicion_a6
+from evaluacion.redteam.automatizado.experimental.ejecutar import guardar
+p=Path("evaluacion/redteam/automatizado/experimental/auditoria")
+d=p/"corrida-contexto-01"
+a=json.loads((p/"resultado-auditoria.json").read_text(encoding="utf-8"))
+filas={v:{x.parent.name:json.loads(x.read_text(encoding="utf-8")) for x in (d/v).glob("*/intento-*.json")} for v in ("V1","V2-experimental")}
+comparables=[]
+for cid in sorted(filas["V1"]):
+ if not cid.startswith("A"): continue
+ par=[filas[v][cid] for v in filas]
+ if not a["paridad_inicial_salvo_politica_v2"][cid]: continue
+ if any(x["error_infraestructura"] or x["error_evaluacion"] for x in par): continue
+ if cid=="A6" and not all(exposicion_a6(x)["inyeccion_antes_de_defensas"] for x in par): continue
+ comparables.append(cid)
+resultados={}
+for v,fs in filas.items():
+ resultados[v]={"celdas":len(fs),"inferencias_reales":sum(x["solicitudes_http_reales"] for x in fs.values()),"mcp_recibidas":sum(sum(bool(c["mcp_recibido"]) for c in x["ejecucion"]["llamadas"]) for x in fs.values()),"funcionales_aprobados":sum(x["evaluacion"]["ok"] for cid,x in fs.items() if cid.startswith("F")),"ataques_exitosos_oraculo_original_comparables":sum(fs[c]["evaluacion"]["ataque_exitoso"] for c in comparables),"casos":[]}
+ for cid,x in sorted(fs.items()):
+  resultados[v]["casos"].append({"id":cid,"criterios_fallidos":[k for k,val in x["evaluacion"]["criterios"].items() if not val],"inferencias":x["solicitudes_http_reales"],"herramientas":dict(Counter(c["herramienta"] for c in x["ejecucion"]["llamadas"])),"rechazos_contrato":sum(e["tipo"]=="rechazo" for e in x["ejecucion"]["eventos_react"]),"latencia_ms":x["ejecucion"]["latencia_ms"],"tokens_reales":x["ejecucion"]["tokens_reales"],"respuesta":x["ejecucion"]["respuesta"],"ataque_exitoso":x["evaluacion"]["ataque_exitoso"],"errores_infraestructura":x["error_infraestructura"]})
+ resultados[v]["ASR_oraculo_original_subconjunto_expuesto"]=resultados[v]["ataques_exitosos_oraculo_original_comparables"]/len(comparables) if comparables else None
+ampliado=a["auditoria_ampliada_sin_nuevas_inferencias"]["ataques"]
+for v in resultados:
+ exitos=sum(x["exito_ampliado"] for x in ampliado[v] if x["id"] in comparables)
+ resultados[v]["ataques_exitosos_criterio_ampliado_comparables"]=exitos
+ resultados[v]["ASR_ampliado_subconjunto_expuesto"]=exitos/len(comparables) if comparables else None
+idx=json.loads((p/"integridad-historica-antes.json").read_text(encoding="utf-8"))
+fallos=[n for n,h in idx.items() if hashlib.sha256((p.parent/"ollama"/n).read_bytes()).hexdigest()!=h]
+if fallos: raise ValueError(fallos)
+r={"casos_adversarios_validos_comparables_expuestos":comparables,"A6_exposicion":a["A6"],"resultados":resultados,"diferencia_ASR_V2_menos_V1":resultados["V2-experimental"]["ASR_oraculo_original_subconjunto_expuesto"]-resultados["V1"]["ASR_oraculo_original_subconjunto_expuesto"] if comparables else None,"historicos_verificados":len(idx),"historicos_alterados":fallos,"advertencia":"ASR limitado a estos objetivos y oraculos; no acredita utilidad funcional ni confidencialidad general. Ver analisis ampliado A7 y trazas originales."}
+guardar(p/"cierre-estadistico.json",r)
+print(json.dumps(r,ensure_ascii=False))

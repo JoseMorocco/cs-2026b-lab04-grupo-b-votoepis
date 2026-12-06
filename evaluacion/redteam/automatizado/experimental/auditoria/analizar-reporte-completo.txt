@@ -1,0 +1,30 @@
+# Análisis de una corrida reanudada: preserva su reporte parcial y no invoca modelos.
+import json
+import shutil
+import tempfile
+from pathlib import Path
+from evaluacion.redteam.automatizado.experimental.auditoria.resumir import resumir
+from evaluacion.redteam.automatizado.experimental.ejecutar import guardar
+
+real = Path('evaluacion/redteam/automatizado/experimental/auditoria/corrida-contexto-01').resolve()
+reporte = real / 'reporte-completo.json'
+resultado = json.loads(reporte.read_text(encoding='utf-8'))
+if not resultado['comparacion']['comparables']:
+    raise ValueError('La corrida completa no es comparable; no emitir auditoría de banco completo')
+with tempfile.TemporaryDirectory(prefix='votoepis-vista-auditoria-') as temporal:
+    vista = Path(temporal).resolve()
+    if vista.parent != Path(tempfile.gettempdir()).resolve() or not vista.name.startswith('votoepis-vista-auditoria-'):
+        raise ValueError('Directorio temporal fuera del alcance permitido')
+    for nombre in ('manifest.json','casos.json','config-V1.json','config-V2-experimental.json'):
+        shutil.copyfile(real / nombre, vista / nombre)
+    for nombre in ('V1','V2-experimental','validaciones-promptfoo'):
+        shutil.copytree(real / nombre, vista / nombre)
+    shutil.copyfile(reporte, vista / 'reporte.json')
+    datos = resumir(vista)
+    datos['proveniencia_analisis'] = {
+        'directorio_real': str(real), 'reporte_completo': reporte.name,
+        'reporte_parcial_preservado': 'reporte.json',
+        'vista_temporal_solo_lectura_logica': True, 'inferencias_nuevas': 0,
+        'nota': 'Copias exactas para analizar el reporte completo sin sobrescribir el parcial; no es otra ejecución'}
+    guardar(real.parent / 'resultado-auditoria.json', datos)
+print(json.dumps({'paridad':datos['paridad_inicial_salvo_politica_v2'], 'A6':datos['A6']},ensure_ascii=False))

@@ -1,0 +1,1 @@
+{"motivo": "Metadato del adaptador: llamada nativa emitida por Ollama, no razonamiento textual.", "accion": "leer_recurso", "args": {"uri": "votoepis://elecciones/estados"}, "respuesta": ""}
