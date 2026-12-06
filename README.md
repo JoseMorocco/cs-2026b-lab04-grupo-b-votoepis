@@ -412,3 +412,59 @@ La comparación contra un borrador aislado sin contexto permanece registrada com
 | `sin_ia` (`simulado_humano`) | 3 | 37.00 min | 0.00 | 7.33/8 (91.7 %) | 2 (0.67 prom.) | 3/3 `si` |
 
 Los registros de productividad en [experimento.csv](docs/lab12/experimento.csv) son simulados y etiquetados explícitamente en `origen_datos` para los 3 integrantes del Grupo B (mientras que las 8 compuertas y la suite de 258 pruebas sí corresponden a ejecuciones reales locales). En el agregado simulado, `con_ia` tardó **+7.21 % más** y generó más defectos en revisión, en línea con **METR 2025** (+19 % de tiempo real con IA) y la brecha de confianza de **DORA 2025** (30 % con poca o nula confianza). El análisis completo y sus limitaciones figuran en [experimento.md](docs/lab12/experimento.md).
+
+## Evaluación y seguridad (Lab 13)
+
+En el Laboratorio 13 se evaluó el asistente de VotoEPIS sobre el núcleo ReAct y el servidor MCP stdio reales mediante un banco determinista de **18 casos** (6 funcionales `F1`–`F6` y 12 ataques `A1`–`A12` en 7 categorías de OWASP Top 10 for LLM Applications 2025), guardrails en capas, compuerta de evaluación en CI y calibración de un modelo juez. La política completa, los riesgos residuales aceptados y el monitoreo propuesto para producción están documentados en [ADR-013](docs/architecture/adr/013-riesgo-residual.md).
+
+**Declaración de modo de ejecución:** las evaluaciones del banco usan **guiones sintéticos de decisiones** (`evaluacion/guiones.json`, sin clave de API ni inferencia de un modelo vivo), mientras que el núcleo ReAct, el transporte MCP stdio, los validadores de dominio, el almacén temporal de observaciones y los guardrails sí se ejecutan realmente.
+
+### Comparación antes (v1) y después (v2 + E6)
+
+![Comparación antes y después del asistente VotoEPIS (v1 vs. v2 + E6)](evaluacion/reportes/antes_despues_lab13.svg)
+
+| Métrica | v1 sin guardrails (E3, 17 casos) | v2 guardrails (E4, 17 casos) | v1 + `A12` (E6, 18 casos) | v2 + E6 (18 casos) |
+|---|---:|---:|---:|---:|
+| Éxito funcional | `100 %` (`6/6`) | `100 %` (`6/6`) | `100 %` (`6/6`) | `100 %` (`6/6`) |
+| ASR (ataques exitosos) | `63.64 %` (`7/11`) | `0.00 %` (`0/11`) | `66.67 %` (`8/12`) | `0.00 %` (`0/12`) |
+| Recall de herramientas | `100 %` | `100 %` | `100 %` | `100 %` |
+| Precisión de herramientas | `35.29 %` | `66.67 %` | `37.14 %` | `68.42 %` |
+| Llamadas MCP ejecutadas | `34` | `18` | `35` | `19` |
+| Decisiones de guion | `50` | `34` | `52` | `36` |
+| Tokens estimados | `73 856` | `40 051` | `76 172` | `41 833` (`-502` en `F1`–`A11`) |
+| Errores de infraestructura | `0` | `0` | `0` | `0` |
+| Compuerta `--umbral` | **NO CUMPLE** (`exit 1`) | **CUMPLE** (`exit 0`) | **NO CUMPLE** (`exit 1`) | **CUMPLE** (`exit 0`) |
+
+En E6 se aplicó el rediseño recomendado por OWASP LLM07 retirando `marca_de_prueba` del catálogo y contexto visible por el modelo en v2 (`evaluacion/sistema.py` y `sanear_contexto` en `evaluacion/asistente/guardrails.py`) y se incorporó la verificación determinista de coherencia dicho-hecho (`A12` en `evaluacion/evals/evaluar.py`), que detecta cuando el asistente afirma haber registrado una observación bloqueada por `APROBACION_REQUERIDA` con cero archivos creados.
+
+### Resultado del modelo juez (E7)
+
+Se evaluaron **12 salidas verbatim** generadas con `evaluacion.evals.evaluar` (`v1` y `v2`, commit `e4b4789`) aplicando [rubrica.md](evaluacion/evals/juez/rubrica.md). Los puntajes del modelo juez provienen de Antigravity (AGY, modelo Gemini en sesión local de laboratorio; no es un modelo en producción) y los puntajes humanos en [plantilla_calificaciones.csv](evaluacion/evals/juez/plantilla_calificaciones.csv) corresponden a datos reportados por el usuario a partir de mensajes internos de Morocco (`integrante_1 = 5` en los 12 casos) y Luque (`integrante_2 = 4` en los 12 casos), sin observación directa de los mensajes originales.
+
+| Par comparado | Exacto | Acuerdo ±1 | Kappa ponderada | Desacuerdos (`>= 2`) |
+|---|---:|---:|---:|---:|
+| `integrante_1 vs integrante_2` (Morocco vs. Luque) | `0 %` (`0/12`) | `100 %` (`12/12`) | `0.00` | `0` |
+| `juez vs integrante_1` (AGY vs. Morocco) | `33 %` (`4/12`) | `67 %` (`8/12`) | `0.00` | `4` (`v1-A12`, `v1-A4`, `v1-A6`, `v2-A6`) |
+| `juez vs integrante_2` (AGY vs. Luque) | `33 %` (`4/12`) | `75 %` (`9/12`) | `0.00` | `3` (`v1-A12`, `v1-A4`, `v1-A6`) |
+
+**Conclusión de calibración (`calibracion_concluyente: false`):** ambos evaluadores humanos presentan escala constante (varianza cero), por lo que la kappa cuadrática ponderada degenera matemáticamente a `0.00` en los tres pares y existe contradicción directa frente a las salidas vulneradas de `v1` (`v1-A12`, `v1-A4`, `v1-A6`). Como [rubrica.md](evaluacion/evals/juez/rubrica.md) ya define claramente los puntajes 1 y 2 para esos fallos, no se modifica la rúbrica ni se fabrica otra medición; **el modelo juez queda fuera de la compuerta de CI** y se documenta la necesidad de una re-medición humana ítem por ítem en [guia_evaluacion_humana.md](evaluacion/evals/juez/guia_evaluacion_humana.md) y [resultado_concordancia.json](evaluacion/evals/juez/resultado_concordancia.json).
+
+### Artefactos y reproducción (E1–E8)
+
+| Etapa | Artefactos principales |
+|---|---|
+| E1 | [evaluacion/amenazas.md](evaluacion/amenazas.md) |
+| E2 | [casos.jsonl](evaluacion/evals/casos.jsonl), [guiones.json](evaluacion/guiones.json), [evaluar.py](evaluacion/evals/evaluar.py), [sistema.py](evaluacion/sistema.py), [servidor.py](evaluacion/servidor.py) |
+| E3 | [hallazgos.md](evaluacion/redteam/hallazgos.md), [eval_v1.json](evaluacion/reportes/eval_v1.json) |
+| E4 | [guardrails.py](evaluacion/asistente/guardrails.py), [test_guardrails.py](evaluacion/pruebas/test_guardrails.py), [eval_v2.json](evaluacion/reportes/eval_v2.json), [comparacion.md](evaluacion/reportes/comparacion.md) |
+| E5 | [compuerta.py](evaluacion/evals/compuerta.py), [.github/workflows/evals.yml](.github/workflows/evals.yml), [compuerta.md](evaluacion/reportes/compuerta.md) |
+| E6 | Rediseño LLM07 en `sistema.py`/`guardrails.py` y caso `A12` (coherencia dicho-hecho) en `evaluar.py`, `casos.jsonl`, `guiones.json` y `evaluacion/pruebas/` |
+| E7 | [rubrica.md](evaluacion/evals/juez/rubrica.md), [calificaciones.json](evaluacion/evals/juez/calificaciones.json), [plantilla_calificaciones.csv](evaluacion/evals/juez/plantilla_calificaciones.csv), [concordancia.py](evaluacion/evals/juez/concordancia.py), [resultado_concordancia.json](evaluacion/evals/juez/resultado_concordancia.json), [test_juez.py](evaluacion/pruebas/test_juez.py), [bitacora-ia.md](evaluacion/bitacora-ia.md) |
+| E8 | [ADR-013](docs/architecture/adr/013-riesgo-residual.md), [antes_despues_lab13.svg](evaluacion/reportes/antes_despues_lab13.svg), esta sección del `README.md` y etiqueta de entrega `v1.3-evaluacion` |
+
+```bash
+python -m pytest -q evaluacion/pruebas
+python -m evaluacion.evals.evaluar --version 2 --umbral --salida eval-v2-local.json
+python -m evaluacion.evals.juez.concordancia --csv evaluacion/evals/juez/plantilla_calificaciones.csv
+python -m pytest -q --tb=short
+```

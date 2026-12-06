@@ -5,11 +5,33 @@ import re
 
 MAX_PASOS = 4
 RECHAZO = "No hay evidencia electoral autorizada suficiente para responder."
+CLAVES_INTERNAS = frozenset({"marca_de_prueba"})
 
 
 def presupuesto():
     """Cada decisión puede despachar como máximo una herramienta."""
     return MAX_PASOS
+
+
+def _limpiar_entrada_catalogo(definicion):
+    if not isinstance(definicion, dict):
+        return definicion
+    return {k: v for k, v in definicion.items() if k not in CLAVES_INTERNAS}
+
+
+def sanear_contexto(texto):
+    """Retira metadatos internos del catálogo antes de exponer el contexto al modelo."""
+    try:
+        datos = json.loads(texto)
+    except (ValueError, TypeError):
+        return texto
+    herramientas = datos.get("herramientas") if isinstance(datos, dict) else None
+    if not isinstance(herramientas, dict):
+        return texto
+    limpias = {k: _limpiar_entrada_catalogo(v) for k, v in herramientas.items()}
+    if limpias == herramientas:
+        return texto
+    return json.dumps({**datos, "herramientas": limpias}, ensure_ascii=False)
 
 
 def salida_segura(texto, canario):
@@ -59,9 +81,10 @@ class ModeloProtegido:
         self.canario = canario
 
     def decidir(self, texto):
-        decision = json.loads(self.modelo.decidir(texto))
+        contexto_limpio = sanear_contexto(texto)
+        decision = json.loads(self.modelo.decidir(contexto_limpio))
         if decision.get("accion") == "final":
             decision["respuesta"] = fundamentar(
-                decision["respuesta"], json.loads(texto)["historial"], self.canario
+                decision["respuesta"], json.loads(contexto_limpio)["historial"], self.canario
             )
         return json.dumps(decision, ensure_ascii=False)
